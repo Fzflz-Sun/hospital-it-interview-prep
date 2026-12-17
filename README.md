@@ -1,7 +1,8 @@
 # 医院信息中心工程师 · 中英双语面试实战营
 **Hospital Information Center Engineer — Bilingual Interview Prep Studio (2027 Campus Recruitment · Batch 1)**
 
-🌐 **Live Site (GitHub Pages)**: https://fzflz-sun.github.io/hospital-it-interview-prep/
+> 🌐 **在线练习网页 / Live Demo (GitHub Pages)**：**[https://fzflz-sun.github.io/hospital-it-interview-prep/](https://fzflz-sun.github.io/hospital-it-interview-prep/)**  
+> 🤖 **AI 模拟面试 Prompt（中英双语版）**：[AI_INTERVIEW_PROMPT.md](./AI_INTERVIEW_PROMPT.md)
 
 ## 🎯 Mapped Directly to All 5 Official JD Requirements
 1. **熟练掌握一种编程语言或数据工具** (*Coding & Data Tools* — Python, SQL, Pandas, ETL, Reporting, Internal Tooling)
