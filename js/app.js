@@ -81,9 +81,12 @@
     mockSession: null, // { presetKey, presetName, items: [{question, answer, rating, elapsedSec}], idx, probeShown, hintsShown, finished, qStartTs }
     mockTimerInterval: null,
     mockRemaining: 120,
+    // 6-Minute Post-PPT Sprint simulator
+    sprint6Session: null, // { setName, items: [{question, answer, rating, elapsedSec}], idx, probeShown, answerShown, finished, qElapsed, totalLeft }
+    sprint6Interval: null,
     // Speech recognition
     recognition: null,
-    recordingTarget: null // 'question' | 'mock' | null
+    recordingTarget: null // 'question' | 'mock' | 'sprint6' | null
   };
 
   // ================= UTILITIES =================
@@ -140,6 +143,10 @@
     if (ui.mockTimerInterval) {
       clearInterval(ui.mockTimerInterval);
       ui.mockTimerInterval = null;
+    }
+    if (ui.sprint6Interval) {
+      clearInterval(ui.sprint6Interval);
+      ui.sprint6Interval = null;
     }
     stopVoice();
   }
@@ -219,6 +226,7 @@
     document.getElementById('ui-brand-title').textContent = t('brandTitle');
     document.getElementById('ui-brand-sub').textContent = t('brandSub');
     document.getElementById('nav-dashboard').textContent = t('navDashboard');
+    document.getElementById('nav-sprint6').textContent = t('navSprint6');
     document.getElementById('nav-questions').textContent = t('navQuestions');
     document.getElementById('nav-mock').textContent = t('navMock');
     document.getElementById('nav-domain').textContent = t('navDomain');
@@ -323,7 +331,8 @@
         <h1 class="hero-heading">${bi(I18N.ui.heroHeading)}</h1>
         <p class="hero-desc">${esc(t('heroDesc'))}</p>
         <div class="hero-actions">
-          <button class="btn hero-btn-white" id="hero-start-mock">⏱ ${esc(t('ctaStartMock'))}</button>
+          <button class="btn hero-btn-white" id="hero-start-sprint6">${esc(t('ctaStartSprint6'))}</button>
+          <button class="btn hero-btn-ghost" id="hero-start-mock">⏱ ${esc(t('ctaStartMock'))}</button>
           <button class="btn hero-btn-ghost" id="hero-open-prompt">🤖 ${esc(t('ctaOpenPrompt'))}</button>
           <button class="btn hero-btn-ghost" id="hero-browse-q">💬 ${esc(t('ctaBrowseQ'))}</button>
         </div>
@@ -367,6 +376,336 @@
         </div>
       </section>
     `;
+  }
+
+  // ================= VIEW 1.5: 6-MINUTE POST-PPT Q&A SPRINT =================
+  function startSprint6Session(setId) {
+    stopAllTimersAndVoice();
+    let pool = [];
+    let setName = '';
+    const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+
+    if (setId === 'random') {
+      const q1 = shuffle(QUESTIONS.filter((q) => ['q41', 'q42', 'q36', 'q38'].includes(q.id)))[0];
+      const q2 = shuffle(QUESTIONS.filter((q) => q.track === 'code_data'))[0];
+      const q3 = shuffle(QUESTIONS.filter((q) => ['q32', 'q33', 'q34', 'q35', 'q40', 'q43', 'q07', 'q08'].includes(q.id)))[0];
+      const q4 = shuffle(QUESTIONS.filter((q) => ['q31', 'q37', 'q39', 'q44', 'q18', 'q23'].includes(q.id)))[0];
+      pool = [q1, q2, q3, q4].filter(Boolean);
+      setName = state.lang === 'en' ? 'Random 6-Min Panel Set' : '随机 6 分钟快问实战卷';
+    } else {
+      const found = JD.sprint6Sets.find((s) => s.id === setId) || JD.sprint6Sets[0];
+      pool = found.qIds.map((id) => QUESTIONS.find((q) => q.id === id)).filter(Boolean);
+      setName = I18N.t(found.badge, state.lang);
+    }
+
+    ui.sprint6Session = {
+      setName,
+      items: pool.map((q) => ({ question: q, answer: '', rating: 0, elapsedSec: 0 })),
+      idx: 0,
+      probeShown: false,
+      answerShown: false,
+      finished: false,
+      qElapsed: 0,
+      totalLeft: 360
+    };
+
+    ui.sprint6Interval = setInterval(() => {
+      const sess = ui.sprint6Session;
+      if (!sess || sess.finished) return;
+      sess.totalLeft = Math.max(0, sess.totalLeft - 1);
+      sess.qElapsed += 1;
+
+      const gEl = document.getElementById('s6-global-clock');
+      const qEl = document.getElementById('s6-q-clock');
+      const pEl = document.getElementById('s6-pace-pill');
+      if (gEl) {
+        gEl.textContent = formatTime(sess.totalLeft);
+        gEl.className = 's6-big-clock ' + (sess.totalLeft === 0 ? 'over' : sess.totalLeft <= 60 ? 'warn' : '');
+      }
+      if (qEl) {
+        qEl.textContent = formatTime(sess.qElapsed);
+        qEl.className = 's6-big-clock ' + (sess.qElapsed > 90 ? 'over' : sess.qElapsed > 65 ? 'warn' : '');
+      }
+      if (pEl) {
+        const cls = sess.qElapsed > 90 ? 'over' : sess.qElapsed > 65 ? 'wrap' : 'good';
+        const txt = sess.qElapsed > 90 ? t('s6PaceOver') : sess.qElapsed > 65 ? t('s6PaceWrap') : t('s6PaceGood');
+        pEl.className = 's6-pace-pill ' + cls;
+        pEl.textContent = txt;
+      }
+    }, 1000);
+
+    renderMain();
+  }
+
+  function renderSprint6View() {
+    const sess = ui.sprint6Session;
+    if (!sess) {
+      const blueprintHtml = JD.sprint6Blueprint.map((bp) => `
+        <div class="s6-slot-card">
+          <div class="s6-slot-head">
+            <span class="badge badge-teal">${bp.qNum}</span>
+            <span class="s6-slot-time">${bp.slot}</span>
+          </div>
+          <div style="font-weight:700;font-size:13.8px;margin-bottom:5px;">${bi(bp.title)}</div>
+          <div style="font-size:12.6px;color:var(--text-secondary);">${bi(bp.desc)}</div>
+        </div>
+      `).join('');
+
+      const rulesHtml = JD.sprint6Rules.map((r) => `
+        <div class="s6-rule-item">${bi(r)}</div>
+      `).join('');
+
+      const setsHtml = JD.sprint6Sets.map((s) => `
+        <div class="preset-card">
+          <span class="badge badge-teal">06:00 · 4 Qs</span>
+          <div style="font-size:12px;font-weight:700;color:var(--primary);">${esc(I18N.t(s.badge, state.lang))}</div>
+          <div class="preset-title" style="font-size:15.5px;">${bi(s.title)}</div>
+          <div class="preset-desc">${bi(s.desc)}</div>
+          <button class="btn btn-primary s6-start-btn" data-set-id="${s.id}">🔥 ${esc(t('s6StartSet'))}</button>
+        </div>
+      `).join('');
+
+      return `
+        <section class="s6-banner">
+          <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;">4 MIN PPT + 6 MIN Q&amp;A · 10-MINUTE LIVE FORMAT</span>
+          <h1>🔥 ${esc(t('s6Title'))}</h1>
+          <p>${esc(t('s6Sub'))}</p>
+        </section>
+
+        <div class="s6-blueprint-grid">${blueprintHtml}</div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <strong style="font-size:14.5px;">⚡ ${state.lang === 'en' ? '4 Ironclad Rules for 6-Minute Q&A' : '6 分钟评委提问 · 防超时防翻车 4 条铁律'}</strong>
+          <div class="s6-rules-grid">${rulesHtml}</div>
+        </div>
+
+        <div class="preset-grid" style="margin-top:0;">
+          ${setsHtml}
+          <div class="preset-card">
+            <span class="badge badge-indigo">06:00 · RANDOM 4 Qs</span>
+            <div style="font-size:12px;font-weight:700;color:var(--indigo);">${state.lang === 'en' ? 'Randomized Drill' : '随机高压盲抽卷'}</div>
+            <div class="preset-title" style="font-size:15.5px;">${state.lang === 'en' ? 'Random 4-Slot 6-Min Simulation' : '随机抽取 4 题（实担 + SQL + 医院AI + 动机/应急）'}</div>
+            <div class="preset-desc">${state.lang === 'en' ? 'Generates a fresh 4-question 6-minute gauntlet every click to train improvisation under real time pressure.' : '每次点击随机重组 4 轮高频追问，专门训练临场反应与 75 秒准时收口。'}</div>
+            <button class="btn btn-accent s6-start-btn" data-set-id="random">🎲 ${esc(t('s6StartSet'))}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    if (sess.finished) {
+      const totalUsed = 360 - sess.totalLeft;
+      const rated = sess.items.filter((i) => i.rating > 0);
+      const avg = rated.length ? (rated.reduce((s, i) => s + i.rating, 0) / rated.length).toFixed(1) : '-';
+      const overCnt = sess.items.filter((i) => i.elapsedSec > 90).length;
+
+      return `
+        <div class="mock-stage">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+              <div>
+                <span class="badge badge-emerald">6-MIN SPRINT COMPLETE</span>
+                <h2 style="margin:6px 0 0;">${esc(sess.setName)} · ${state.lang === 'en' ? 'Pacing & Content Debrief' : '节奏与内容复盘'}</h2>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="s6-back-btn">${state.lang === 'en' ? 'Back to Sets' : '返回套卷选择'}</button>
+            </div>
+
+            <div class="report-summary-grid">
+              <div class="stat-card">
+                <div class="stat-label">${state.lang === 'en' ? 'Total Time Used / 06:00' : '总用时 / 06:00'}</div>
+                <div class="stat-value" style="color:${totalUsed > 360 ? 'var(--danger)' : 'var(--primary)'};">${formatTime(totalUsed)}</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">${state.lang === 'en' ? 'Questions > 90s' : '单题超 90 秒题数'}</div>
+                <div class="stat-value" style="color:${overCnt > 0 ? 'var(--warning)' : 'var(--success)'};">${overCnt} <span class="stat-sub">/ ${sess.items.length}</span></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">${state.lang === 'en' ? 'Avg Self-Rating' : '平均自评'}</div>
+                <div class="stat-value">${avg} <span class="stat-sub">/ 5</span></div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:18px;">
+              <button class="btn btn-primary" id="s6-export-prompt-btn" style="width:100%;padding:12px;">
+                🤖 ${esc(t('s6ExportPrompt'))}
+              </button>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              ${sess.items.map((it, idx) => {
+                const paceBadge = it.elapsedSec > 90
+                  ? `<span class="badge badge-red">${it.elapsedSec}s · ${state.lang === 'en' ? 'Over 90s' : '超时'}</span>`
+                  : it.elapsedSec > 65
+                  ? `<span class="badge badge-amber">${it.elapsedSec}s · ${state.lang === 'en' ? 'Tight' : '紧凑'}</span>`
+                  : `<span class="badge badge-emerald">${it.elapsedSec}s · ${state.lang === 'en' ? 'Ideal' : '节奏佳'}</span>`;
+                return `
+                  <div class="info-box" style="margin-bottom:0;">
+                    <div class="info-box-title">
+                      <span>Q${idx + 1} · ${it.question.id.toUpperCase()}</span>
+                      <span style="display:flex;gap:6px;">${paceBadge}<span class="badge badge-teal">${it.rating || '-'}/5</span></span>
+                    </div>
+                    <div style="font-weight:700;margin-bottom:6px;">${bi(it.question.title)}</div>
+                    <div style="font-size:13px;color:var(--text-secondary);white-space:pre-wrap;">${esc(it.answer || (state.lang === 'en' ? '(No notes recorded)' : '（未填写作答笔记）'))}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const cur = sess.items[sess.idx];
+    const q = cur.question;
+    const isLast = sess.idx === sess.items.length - 1;
+    const paceCls = sess.qElapsed > 90 ? 'over' : sess.qElapsed > 65 ? 'wrap' : 'good';
+    const paceTxt = sess.qElapsed > 90 ? t('s6PaceOver') : sess.qElapsed > 65 ? t('s6PaceWrap') : t('s6PaceGood');
+
+    return `
+      <div class="mock-stage">
+        <div class="mock-topbar">
+          <div>
+            <span class="badge badge-teal">${esc(sess.setName)}</span>
+            <strong style="margin-left:8px;">${esc(t('mockProgress').replace('{cur}', sess.idx + 1).replace('{total}', sess.items.length))}</strong>
+          </div>
+          <button class="btn btn-danger-soft btn-sm" id="s6-abort-btn">${esc(t('mockAbortBtn'))}</button>
+        </div>
+
+        <div class="s6-dual-timer">
+          <div class="s6-timer-box">
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);">${esc(t('s6GlobalLeft'))}</div>
+              <div style="font-size:12px;color:var(--text-secondary);">4+6 Hard Limit</div>
+            </div>
+            <div class="s6-big-clock ${sess.totalLeft === 0 ? 'over' : sess.totalLeft <= 60 ? 'warn' : ''}" id="s6-global-clock">${formatTime(sess.totalLeft)}</div>
+          </div>
+          <div class="s6-timer-box">
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);">${esc(t('s6QuestionElapsed'))}</div>
+              <span class="s6-pace-pill ${paceCls}" id="s6-pace-pill">${esc(paceTxt)}</span>
+            </div>
+            <div class="s6-big-clock ${sess.qElapsed > 90 ? 'over' : sess.qElapsed > 65 ? 'warn' : ''}" id="s6-q-clock">${formatTime(sess.qElapsed)}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge badge-blue">${q.req.toUpperCase()}</span>
+            ${freqBadge(q.freq)}
+          </div>
+          <h2 class="q-detail-title">${bi(q.title)}</h2>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <button class="btn btn-soft btn-sm" id="s6-probe-btn">🔍 ${esc(t('mockRevealProbe'))}</button>
+            <button class="btn btn-secondary btn-sm" id="s6-answer-btn">✨ ${esc(t('s6ShortAnswerBtn'))}</button>
+          </div>
+
+          ${sess.probeShown ? `
+            <div class="info-box pitfall">
+              <div class="info-box-title">🔍 ${esc(t('followUpsTitle'))}</div>
+              <ul class="followup-list">
+                ${q.followUps.map((fu) => `<li>${bi(fu)}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+
+          ${sess.answerShown ? `
+            <div class="info-box intent">
+              <div class="info-box-title">✨ ${esc(t('modelAnswerTitle'))}</div>
+              <div class="model-answer-body" style="border-top:none;padding-top:4px;margin-top:0;">${bi(q.answer)}</div>
+            </div>
+          ` : ''}
+
+          <textarea class="notes-area" id="s6-answer-input" style="min-height:130px;" placeholder="${esc(t('notesPlaceholder'))}">${esc(cur.answer)}</textarea>
+
+          <div class="practice-actions" style="margin-top:14px;">
+            <button class="btn btn-secondary btn-sm voice-btn" data-voice-target="sprint6" id="s6-voice-btn">🎙 ${esc(t('voiceStart'))}</button>
+            <div class="rating-group">
+              <span style="font-size:12.5px;color:var(--text-muted);font-weight:600;">${esc(t('mockSelfScoreLabel'))}</span>
+              ${[1, 2, 3, 4, 5].map((n) => `<button class="rate-btn s6-rate-btn ${cur.rating === n ? 'active' : ''}" data-rate="${n}">${n}</button>`).join('')}
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+            <button class="btn btn-primary" id="s6-next-btn">${esc(isLast ? t('mockFinishBtn') : t('mockNextBtn'))}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindSprint6Events() {
+    document.querySelectorAll('.s6-start-btn').forEach((btn) => {
+      btn.addEventListener('click', () => startSprint6Session(btn.dataset.setId));
+    });
+
+    const sess = ui.sprint6Session;
+    if (!sess) return;
+
+    document.getElementById('s6-abort-btn')?.addEventListener('click', () => {
+      stopAllTimersAndVoice();
+      ui.sprint6Session = null;
+      renderMain();
+    });
+    document.getElementById('s6-back-btn')?.addEventListener('click', () => {
+      ui.sprint6Session = null;
+      renderMain();
+    });
+    document.getElementById('s6-export-prompt-btn')?.addEventListener('click', () => {
+      const prompt = PROMPTS.buildSprint6Debrief(sess.setName, sess.items, 360 - sess.totalLeft, state.lang);
+      copyText(prompt);
+    });
+
+    if (sess.finished) return;
+    const cur = sess.items[sess.idx];
+
+    document.getElementById('s6-answer-input')?.addEventListener('input', (e) => {
+      cur.answer = e.target.value;
+    });
+    document.getElementById('s6-probe-btn')?.addEventListener('click', () => {
+      sess.probeShown = !sess.probeShown;
+      renderMain();
+    });
+    document.getElementById('s6-answer-btn')?.addEventListener('click', () => {
+      sess.answerShown = !sess.answerShown;
+      renderMain();
+    });
+    document.querySelectorAll('.s6-rate-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cur.rating = Number(btn.dataset.rate);
+        document.querySelectorAll('.s6-rate-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.rate) === cur.rating));
+      });
+    });
+    document.getElementById('s6-voice-btn')?.addEventListener('click', () => {
+      startOrToggleVoice('sprint6', state.lang === 'en' ? 'en-US' : 'zh-CN', (chunk) => {
+        cur.answer = (cur.answer ? cur.answer + ' ' : '') + chunk;
+        const ta = document.getElementById('s6-answer-input');
+        if (ta) ta.value = cur.answer;
+      });
+    });
+    document.getElementById('s6-next-btn')?.addEventListener('click', () => {
+      stopVoice();
+      cur.elapsedSec = Math.max(1, sess.qElapsed);
+      if (sess.idx < sess.items.length - 1) {
+        sess.idx += 1;
+        sess.probeShown = false;
+        sess.answerShown = false;
+        sess.qElapsed = 0;
+        renderMain();
+      } else {
+        sess.finished = true;
+        if (ui.sprint6Interval) clearInterval(ui.sprint6Interval);
+        const rated = sess.items.filter((i) => i.rating > 0);
+        const avg = rated.length ? (rated.reduce((s, i) => s + i.rating, 0) / rated.length).toFixed(1) : '-';
+        state.mockHistory.push({
+          date: new Date().toLocaleDateString(),
+          preset: `[6-Min] ${sess.setName}`,
+          count: sess.items.length,
+          avgRating: avg
+        });
+        saveState();
+        renderMain();
+      }
+    });
   }
 
   // ================= VIEW 2: QUESTION BANK =================
@@ -987,6 +1326,7 @@
           <div class="form-group">
             <label class="form-label" for="p-mode">${esc(t('cfgMode'))}</label>
             <select class="form-select" id="p-mode">
+              <option value="sprint6" ${cfg.mode === 'sprint6' ? 'selected' : ''}>🔥 6分钟评委高压快问官（4+6 实景模式 · 推荐）</option>
               <option value="panel" ${cfg.mode === 'panel' ? 'selected' : ''}>三合一面试官组（主任+技术+人事 / 3-in-1 Panel）</option>
               <option value="resume" ${cfg.mode === 'resume' ? 'selected' : ''}>★ 简历与项目高压深挖官（Stuverse/NanoGPT/智源/建行）</option>
               <option value="tech" ${cfg.mode === 'tech' ? 'selected' : ''}>硬核技术官（编程/SQL + AI 验证 / Tech & AI）</option>
@@ -1065,6 +1405,9 @@
     if (ui.tab === 'dashboard') {
       root.innerHTML = renderDashboard();
       bindDashboardEvents();
+    } else if (ui.tab === 'sprint6') {
+      root.innerHTML = renderSprint6View();
+      bindSprint6Events();
     } else if (ui.tab === 'questions') {
       root.innerHTML = renderQuestionsView();
       bindQuestionToolbarEvents();
@@ -1082,6 +1425,7 @@
   }
 
   function bindDashboardEvents() {
+    document.getElementById('hero-start-sprint6')?.addEventListener('click', () => switchTab('sprint6'));
     document.getElementById('hero-start-mock')?.addEventListener('click', () => {
       switchTab('mock');
       startMockSession('standard');

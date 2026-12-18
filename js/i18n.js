@@ -12,6 +12,7 @@ window.I18N = {
       dual: '2027 校招（第一批次）· 2027 Campus Recruitment · Code/Data + AI PoC + HIT'
     },
     navDashboard: { zh: '岗位解码', en: 'JD & Plan', dual: '岗位解码 / JD' },
+    navSprint6: { zh: '🔥 6分钟快问', en: '🔥 6-Min Q&A', dual: '🔥 6分钟快问 / 6-Min' },
     navQuestions: { zh: '高频题库', en: 'Questions', dual: '高频题库 / Q&A' },
     navMock: { zh: '全真模拟', en: 'Mock Sim', dual: '全真模拟 / Mock' },
     navDomain: { zh: '医疗IT×AI手册', en: 'HIT × AI Hub', dual: '医疗IT手册 / Hub' },
@@ -33,10 +34,11 @@ window.I18N = {
       dual: '把 5 条岗位要求，练成面试官无法拒绝的现场表达'
     },
     heroDesc: {
-      zh: '紧扣官方 JD 5 大核心信号并深度结合个人履历（ANU 计算机硕士 × 智源 BAAI 实习 × 建行金融系统验收 × Stuverse / NanoGPT / Flow Matching），内置 40 道中英双语真题（含 10 道简历项目专属深挖题）、模拟面试舱、医疗系统架构图谱与定制 AI 对练 Prompt。',
-      en: 'Laser-focused on the 5 official JD signals and personalized to your resume (ANU Master of Computing × BAAI Internship × CCB Banking System UAT × Stuverse / NanoGPT / Flow Matching). Includes 40 bilingual questions (with 10 resume deep-dives), timed mock simulator, hospital IT map, and tailored AI coaching prompts.',
-      dual: '紧扣 5 条官方 JD 并深度定制个人履历（ANU × BAAI × 建行 × Stuverse/NanoGPT），内置 40 道双语真题、模拟舱与定制 AI Prompt。'
+      zh: '紧扣「4分钟 PPT 自我介绍 + 6分钟评委提问」最新考情与官方 5 大要求，深度结合个人履历（ANU 计算机硕士 × 智源 BAAI × 建行验收 × Stuverse / NanoGPT / Flow Matching），内置 44 道双语真题、6 分钟高压快问实战舱、全真模拟与定制 AI Prompt。',
+      en: 'Tailored to the exact 10-minute format (4-min PPT + 6-min Panel Q&A) and all 5 official JD signals, personalized to your resume (ANU Master of Computing × BAAI × CCB UAT × Stuverse / NanoGPT / Flow Matching). Includes 44 bilingual questions, a dedicated 6-minute Q&A sprint simulator, HIT hub, and AI prompts.',
+      dual: '紧扣「4分钟 PPT + 6分钟评委提问」最新考情与个人履历，内置 44 道双语真题、6 分钟高压快问舱与定制 AI Prompt。'
     },
+    ctaStartSprint6: { zh: '🔥 进入 6 分钟快问实战舱', en: '🔥 Launch 6-Min Q&A Sprint', dual: '🔥 6分钟快问实战 / 6-Min Sprint' },
     ctaStartMock: { zh: '开始 15 分钟模拟面试', en: 'Start 15-Min Mock', dual: '开始模拟面试 / Start Mock' },
     ctaOpenPrompt: { zh: '复制 AI 对练 Prompt', en: 'Get AI Coach Prompt', dual: '获取 AI Prompt' },
     ctaBrowseQ: { zh: '进入题库精练', en: 'Browse Question Bank', dual: '题库精练 / Q&A' },
@@ -159,7 +161,31 @@ window.I18N = {
     hitExpNo: { zh: '暂无医院实习（请帮我扬长避短迁移能力）', en: 'None yet (help me bridge transferable skills)', dual: '暂无（需能力迁移）/ No' },
     btnCopyPrompt: { zh: '一键复制完整 Prompt', en: 'Copy Full Prompt', dual: '复制完整 Prompt / Copy' },
     btnDownloadPrompt: { zh: '下载 .md 文件', en: 'Download .md', dual: '下载 .md / Download' },
-    commandsTitle: { zh: '对练中途可用的快捷指令（直接发给 AI）', en: 'Mid-Interview Quick Commands (Send to AI)', dual: '对练快捷指令 / Quick Commands' }
+    commandsTitle: { zh: '对练中途可用的快捷指令（直接发给 AI）', en: 'Mid-Interview Quick Commands (Send to AI)', dual: '对练快捷指令 / Quick Commands' },
+
+    // 6-Minute Sprint Tab
+    s6Title: { zh: '6 分钟评委提问 · 高压快问实战舱（4+6 实景版）', en: '6-Minute Panel Q&A · Live Sprint Simulator (4+6 Format)', dual: '6 分钟评委提问实战舱 · 6-Min Q&A Sprint' },
+    s6Sub: {
+      zh: '针对「4 分钟 PPT 自我介绍 + 6 分钟评委提问」的真实高压节奏设计：全局 06:00（360 秒）硬倒计时 + 单题 90 秒节奏灯，练出 30 秒亮结论、75 秒准时收口的实战肌肉记忆。',
+      en: 'Built specifically for the real 4-min PPT + 6-min Panel Q&A format: global 06:00 countdown + per-question 90s pacing gauge so you lead with the conclusion in 30s and wrap crisply within 75–90s.',
+      dual: '全局 06:00 硬倒计时 + 单题 90 秒节奏灯，专练 PPT 讲完后的 4 轮高频快问快答。'
+    },
+    s6StartSet: { zh: '开始 6 分钟计时实战', en: 'Start 6-Min Sprint', dual: '开始 6 分钟实战 / Start' },
+    s6GlobalLeft: { zh: '6 分钟总剩余', en: '6-Min Total Left', dual: '6分钟总剩余 / Total' },
+    s6QuestionElapsed: { zh: '本题已用时（建议 ≤ 90s）', en: 'Question Time (Target ≤ 90s)', dual: '本题用时 / Pace' },
+    s6PaceGood: { zh: '节奏稳健 · 展开核心证据', en: 'Good pace · Give crisp evidence', dual: '节奏稳健 / Good Pace' },
+    s6PaceWrap: { zh: '已过 65 秒 · 准备一句话收尾', en: 'Past 65s · Start wrapping up', dual: '准备收尾 / Wrap Up' },
+    s6PaceOver: { zh: '已超 90 秒 · 立刻收口留时间给下题！', en: 'Over 90s · Finish now to protect remaining Qs!', dual: '超时提醒 / Over 90s!' },
+    s6ShortAnswerBtn: { zh: '展开 60 秒精简收口示范', en: 'Show 60s Concise Answer', dual: '60秒精简示范 / 60s Answer' },
+    s6ExportPrompt: { zh: '一键复制「6 分钟评委实战 AI 严格打分 Prompt」', en: 'Copy 6-Min Panel AI Grading Prompt', dual: '复制 6 分钟 AI 严格复盘 Prompt' }
+  },
+
+  // Safe inline markdown formatter (escapes HTML first, then renders **bold** and `code`)
+  formatRichText(str) {
+    const escaped = window.I18N.escapeHtml(str || '');
+    return escaped
+      .replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>')
+      .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
   },
 
   // Helper: pick text based on mode ('zh' | 'en' | 'dual')
@@ -179,10 +205,10 @@ window.I18N = {
     const tag = opts.tag || 'div';
     const cls = opts.className || '';
     if (typeof obj === 'string') {
-      return `<${tag} class="${cls}">${window.I18N.escapeHtml(obj)}</${tag}>`;
+      return `<${tag} class="${cls}">${window.I18N.formatRichText(obj)}</${tag}>`;
     }
-    const zh = window.I18N.escapeHtml(obj.zh || '');
-    const en = window.I18N.escapeHtml(obj.en || '');
+    const zh = window.I18N.formatRichText(obj.zh || '');
+    const en = window.I18N.formatRichText(obj.en || '');
     if (m === 'zh') return `<${tag} class="${cls}">${zh}</${tag}>`;
     if (m === 'en') return `<${tag} class="${cls}">${en}</${tag}>`;
     // dual mode

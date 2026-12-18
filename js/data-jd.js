@@ -151,13 +151,72 @@ window.JD_DATA = {
     },
     {
       step: '04',
-      title: { zh: '做 2 场全真模拟 + 用定制 AI Prompt 高压追问', en: 'Run 2 Mocks + Personalized AI Stress Test' },
+      title: { zh: '专攻「🔥 6分钟快问」实战舱 + 定制 AI 追问', en: 'Drill the 🔥 6-Min Q&A Sprint + AI Panel' },
       desc: {
-        zh: '先刷「简历项目深挖面」+「标准综合面」，再复制已预填你个人画像的 AI Prompt 开启语音/文字高压追问。',
-        en: 'Complete the Resume Deep-Dive & Standard Panel mocks, then paste the pre-configured AI Prompt for multi-turn voice/text drills.'
+        zh: '按真实 4+6 考情，先用 360 秒全局倒计时刷完 3 套 6 分钟快问卷，再用 AI 对练的“6 分钟快问高压官”打磨 60-90 秒收口。',
+        en: 'Rehearse the exact 4+6 format: run all 3 timed 360-second Q&A sets, then drill crisp 60–90s answers with the 6-Min AI Panel mode.'
       },
-      actionTab: 'prompt',
+      actionTab: 'sprint6',
       actionFilter: null
+    }
+  ],
+
+  // 4-Minute PPT + 6-Minute Q&A Battle Blueprint
+  sprint6Blueprint: [
+    {
+      slot: '0:00 – 1:30',
+      qNum: 'Q1',
+      title: { zh: '紧盯 PPT 核实“本人实际承担的工作”与演示成果', en: 'Verify Personal Code Ownership & Demo Proof from PPT' },
+      desc: { zh: '评委刚听完 4 分钟 PPT，第 1 问 90% 直接挑你最核心的项目追问“哪行代码是你亲手写的、最难 Bug 怎么解、演示看哪 3 个技术细节”。', en: 'Right after your 4-min PPT, panels almost always probe which exact code/schema you personally wrote and what technical proof your demo shows.' }
+    },
+    {
+      slot: '1:30 – 3:00',
+      qNum: 'Q2',
+      title: { zh: '编程、数据库与数据处理硬核实操', en: 'Coding, PostgreSQL/SQL & Clinical Data Hygiene' },
+      desc: { zh: '紧扣通知“所用语言、数据库、工具”：排查慢查询、CTE + LAG() 窗口函数、脏数据/异常值隔离或 PostgreSQL + pgvector 检索细节。', en: 'Targets the notice’s exact focus on languages, databases & tools: SQL optimization, CTE/window functions, dirty data checks, or pgvector indexing.' }
+    },
+    {
+      slot: '3:00 – 4:30',
+      qNum: 'Q3',
+      title: { zh: 'AI 应用验证 × 医院真实场景与安全红线', en: 'Hospital AI PoC Validation & Privacy Guardrails' },
+      desc: { zh: '考察如何把 Stuverse / NanoGPT 经验迁移到医院：患者数据不出院、PHI 脱敏、幻觉评测与拒答、医生复核闭环、多院区/专科落地切入点。', en: 'Tests transferring Stuverse/NanoGPT skills to hospital IT: on-prem data residency, PHI de-identification, hallucination benchmarks, and clinician-in-the-loop.' }
+    },
+    {
+      slot: '4:30 – 6:00',
+      qNum: 'Q4',
+      title: { zh: '跨界稳定性、临床服务心态与 60 秒收口', en: 'Cross-Domain Fit, Service Mindset & 60s Closer' },
+      desc: { zh: '人事/主任拍板题：英语+建行转计算机为什么选医院、早高峰应急或临床投诉怎么处理、60 秒内给出最有说服力的录用理由。', en: 'Final decision check from Director/HR: cross-domain motivation, frontline service & outage composure, or a tight 60-second closing pitch.' }
+    }
+  ],
+
+  sprint6Rules: [
+    { zh: '① 30 秒亮核心结论：先给“结论 + 分点框架”，再补 1 个具体数据/案例，绝不绕弯铺垫。', en: '① Lead with the answer in 30s: state conclusion + structure first, then 1 crisp example.' },
+    { zh: '② 单题严控 60～90 秒：6 分钟要答 3～4 题，单题超 90 秒容易被打断且挤占高分题时间。', en: '② Cap each answer at 60–90s: rambling past 90s invites interruption and crowds out strong questions.' },
+    { zh: '③ 实事求是不抢功：清晰区分“团队整体”与“本人亲手编写/负责”，遇到边界坦诚承认 + 给补齐方案。', en: '③ Be razor-honest on ownership: separate team scope vs. your own code; own gaps with a concrete plan.' },
+    { zh: '④ 主动扣回医院红线：凡提数据库必提只读库/CDR，凡提 AI 必提数据不出院/PHI 脱敏/医生复核。', en: '④ Anchor hospital red lines: always pair SQL with read replicas/CDR, and AI with on-prem privacy & clinician sign-off.' }
+  ],
+
+  sprint6Sets: [
+    {
+      id: 'set_a',
+      badge: { zh: '套卷 A · 标准 4+6 必考卷', en: 'Set A · Standard 4+6 Core' },
+      title: { zh: 'PPT 实担核查 + SQL 实操 + 医院 RAG 迁移 + 跨界动机', en: 'PPT Ownership + Hospital SQL + RAG Migration + Career Arc' },
+      desc: { zh: '最贴合刚讲完 4 分钟 PPT 后的真实三合一评委提问顺序，强烈建议考前至少刷 2 遍。', en: 'Mirrors the most likely 3-panel question sequence right after your 4-min PPT.' },
+      qIds: ['q41', 'q02', 'q32', 'q31']
+    },
+    {
+      id: 'set_b',
+      badge: { zh: '套卷 B · 技术演示高压卷', en: 'Set B · Tech & Demo Deep-Dive' },
+      title: { zh: '60 秒可演示亮点 + SQL 慢查询 + 医疗幻觉抑制 + 边界压力题', en: '60s Demo Proof + Slow SQL + Hallucination Safety + Gap Probe' },
+      desc: { zh: '如果技术主任和架构骨干主导 6 分钟提问，这套高密度硬核追问专练你的抗压与精准度。', en: 'High-density technical drill for panels led by the IT Director and senior engineers.' },
+      qIds: ['q42', 'q03', 'q08', 'q40']
+    },
+    {
+      id: 'set_c',
+      badge: { zh: '套卷 C · 积水潭场景与收口卷', en: 'Set C · Hospital Ops & Closer' },
+      title: { zh: '多院区/专科 AI 切入 + 早高峰 HIS 卡顿 + 建行验收迁移 + 60 秒终极收口', en: 'Specialty AI Pilot + Peak HIS Outage + CCB Transfer + 60s Closer' },
+      desc: { zh: '聚焦医院真实业务、应急排障、服务意识与最后 60 秒临门一脚收尾。', en: 'Focuses on multi-campus clinical value, outage response, service DNA, and your 60s closer.' },
+      qIds: ['q43', 'q18', 'q37', 'q44']
     }
   ],
 

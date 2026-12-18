@@ -29,6 +29,7 @@ window.PROMPT_ENGINE = {
 
   _buildChinesePrompt({ mode, level, major, stack, project, hitExp, bilingualAddon }) {
     const modeMap = {
+      sprint6: '【🔥 6分钟评委高压快问官（4+6 实景模式）】模拟刚听完候选人 4 分钟 PPT 自我介绍后的 6 分钟紧张提问环节！全流程仅提 **4 道高密度精准提问**（Q1 核查 PPT 本人实际承担代码与可演示成果、Q2 编程/SQL/PostgreSQL 实操、Q3 医院私有化 AI 验证与隐私红线、Q4 跨界稳定性或 60 秒收口），严格把关“60～90 秒精准作答”，如果候选人超过 220 字或铺垫啰嗦，立刻在点评中扣分提醒精简！',
       panel: '【三合一标准面试官组】由医院信息中心主任（看全局思维、临床契合度与稳定性）、资深技术骨干（深挖编程/SQL与AI应用验证细节）、人事科考官（考察学习能力、责任心、服务意识与综合表达）联合面试。',
       resume: '【简历与项目高压深挖官】手握候选人简历逐行追问：重点深挖跨专业轨迹（英语专八→建行跨行支付验收→ANU 计算机硕士→智源实习）、Stuverse（FastAPI + PostgreSQL/pgvector + sentence-transformers + JWT + Docker）、NanoGPT/Flow Matching 定量对比与误差分析、智源网页监控系统与跨部门对接、Java DAO/AVL/JUnit 工程细节，并检验向医院场景的真实迁移力。',
       tech: '【硬核技术深挖面试官】医院信息中心技术负责人，重点围绕 JD 第 1、2、5 条，高密度追问编程语言/SQL 实战、数据清洗脱敏、主流 AI 框架（PyTorch/sentence-transformers/pgvector/vLLM/RAG）应用验证、幻觉控制、本地私有化部署与量化评测指标。',
@@ -107,6 +108,7 @@ ${bilingualSection}
 
   _buildEnglishPrompt({ mode, level, major, stack, project, hitExp }) {
     const modeMap = {
+      sprint6: '6-Minute Post-PPT Rapid-Fire Panel (4+6 Live Format) — assume you just finished watching the candidate’s 4-minute PPT self-intro. Run exactly 4 crisp, high-signal questions (Q1 personal code ownership & demo proof, Q2 SQL/PostgreSQL/data handling, Q3 hospital on-prem AI PoC & privacy, Q4 cross-domain fit / 60s closer). Enforce strict 60–90s conciseness and flag rambling answers immediately!',
       panel: '3-in-1 Hospital Panel (IT Center Director + Senior Tech/AI Lead + HR Representative) evaluating holistic fit, engineering rigor, and clinical service mindset.',
       resume: 'Resume & Project Deep-Dive Interrogator probing line-by-line: cross-domain transition (TEM-8 English → CCB cross-bank payment UAT → ANU Master of Computing → BAAI internship), Stuverse (FastAPI/PostgreSQL/pgvector/sentence-transformers/JWT/Docker), NanoGPT & Flow Matching evaluations, BAAI web monitoring tool, and Java engineering rigor—always testing transferability to hospital IT.',
       tech: 'Principal Tech & AI Lead drilling deep into JD Req #1, #2, and #5: coding/SQL optimization, messy clinical data cleaning, AI framework PoC validation (PyTorch/sentence-transformers/pgvector/vLLM/RAG), hallucination benchmarks, and on-premise constraints.',
@@ -266,5 +268,39 @@ ${transcript}
 1. **5 维能力打分表（每项 1～10 分）** + 综合录用倾向（强烈推荐 / 建议录用 / 待定 / 暂不推荐）
 2. **逐题精评**：每道题指出“亮点 + 最致命短板 + 一句话高分升级表达”
 3. **考前 48 小时 Top 3 提分行动清单**：按投入产出比排序，告诉我最该优先补强什么。`;
+  },
+
+  buildSprint6Debrief(setName, records, totalUsedSec, langMode) {
+    const isEn = langMode === 'en';
+    const transcript = records.map((r, idx) => {
+      const qTitle = isEn ? r.question.title.en : r.question.title.zh;
+      const ans = (r.answer || '').trim() || (isEn ? '(No notes recorded)' : '（未填写作答记录）');
+      const paceTag = r.elapsedSec > 90 ? (isEn ? 'OVER 90s' : '超时(>90s)') : (r.elapsedSec > 75 ? (isEn ? 'TIGHT' : '偏紧') : (isEn ? 'ON PACE' : '节奏佳'));
+      return isEn
+        ? `### Q${idx + 1} (${r.elapsedSec}s — ${paceTag}, Self: ${r.rating || '-'}/5)\n**Question**: ${qTitle}\n**My Answer**:\n${ans}`
+        : `### 第 ${idx + 1} 题（耗时 ${r.elapsedSec} 秒 · ${paceTag}，自评 ${r.rating || '-'}/5 分）\n**题目**：${qTitle}\n**我的作答**：\n${ans}`;
+    }).join('\n\n');
+
+    if (isEn) {
+      return `Act as the interview panel for Beijing Jishuitan Hospital Information Center Engineer (10-min format: 4-min PPT + 6-min Q&A).
+I just finished a timed **6-Minute Panel Q&A Sprint** (${setName}), spending ${totalUsedSec}s / 360s across ${records.length} questions.
+
+${transcript}
+
+Evaluate strictly on BOTH **content rigor** and **6-minute pacing**:
+1. **Pacing & Conciseness Audit**: Did I lead with the conclusion in 30s and keep every answer within 60–90s?
+2. **Question-by-Question Scorecard (1–10)** + a tightened **60-second spoken rewrite** for any answer that was vague or over-length
+3. **Final Verdict & Top 2 Immediate Tweaks** before walking into the real 10-minute interview.`;
+    }
+
+    return `请你扮演北京积水潭医院「信息中心工程师（10分钟面试：4分钟PPT + 6分钟评委提问）」的现场评委组。
+我刚刚完成了一场严格计时的 **6 分钟高压快问实战**（${setName}），共作答 ${records.length} 题，总用时 ${totalUsedSec} 秒 / 360 秒。
+
+${transcript}
+
+请同时从 **专业硬实力** 和 **6 分钟节奏控制** 两个维度严格复盘：
+1. **节奏与凝练度诊断**：有没有做到 30 秒先亮核心结论？哪几题超时或废话偏多，容易被评委打断？
+2. **逐题打分（1～10 分）与 60 秒精简口语改写**：指出每题遗漏的关键医院红线或本人代码实担细节，并帮我压缩改写成 60～75 秒内能一口气说完的高分口语稿
+3. **录用倾向判断 & 临场前最后 2 条最高性价比提醒**。`;
   }
 };

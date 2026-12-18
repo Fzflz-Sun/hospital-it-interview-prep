@@ -1324,5 +1324,134 @@ window.QUESTIONS_DATA = [
       zh: '绝不要为了迎合面试官而编造自己做过医院大模型生产部署！诚实承认边界 + 精准拆解“已有 70% + 剩余 3 块拼图 + 2 周执行方案”，是技术面试官最欣赏的顶级高情商答法。',
       en: 'Never bluff about production hospital LLM deployments! Candidly naming your boundary + mapping your existing 70% + a crisp 2-week plan wins instant interviewer respect.'
     }
+  },
+
+  // ================= 6-MINUTE POST-PPT RAPID-FIRE QUESTIONS (Q41-Q44) =================
+  {
+    id: 'q41',
+    track: 'resume_deep',
+    req: 'req1',
+    freq: 'must',
+    difficulty: 'advanced',
+    timeSec: 90,
+    title: {
+      zh: '【6分钟必问 · PPT 实担核查】你刚才 PPT 里讲了 Stuverse、NanoGPT 和智源监控系统。直说：哪些核心代码和数据库设计是你一行行亲手写的？最难调通的一个 Bug 是什么？',
+      en: '[6-Min Q&A · Code Ownership] Looking at your PPT projects (Stuverse, NanoGPT, BAAI Monitor), which code and schemas did you write line-by-line yourself, and what was the toughest bug you debugged?'
+    },
+    intent: {
+      zh: '刚听完 4 分钟 PPT 后评委最爱出的“第 1 刀”！专门甄别候选人到底是不是真写过代码、有没有夸大团队成果。回答必须 75 秒内干脆利落！',
+      en: 'The #1 opening probe right after your 4-min PPT! Separates genuine hands-on engineers from resume inflators—must be crisp and under 75–90 seconds.'
+    },
+    framework: [
+      { zh: '前 20 秒干脆切清“本人亲手写的部分”：Stuverse 后端 PostgreSQL 多实体建模 + FastAPI 鉴权/推荐接口 + Docker Compose；智源网页监控全套脚本；NanoGPT/Flow Matching 全流程 PyTorch 代码与 JUnit 测试均独立编写', en: 'First 20s: draw a crystal-clear boundary of your own code—Stuverse backend schema/FastAPI/JWT/pgvector/Docker, entire BAAI monitor script, and solo PyTorch & JUnit code' },
+      { zh: '后 50 秒讲 1 个具体真实的“调 Bug 闭环”（症状 → 定位手段 → 修复 → 防复发），例如：PostgreSQL pgvector 向量维度/检索过滤与屏蔽逻辑联合查询问题，或 CSV 多行转义/Docker 容器数据库尚未就绪导致 FastAPI 启动报错（靠 health check + depends_on 解决）', en: 'Next 50s: give 1 concrete debugging story (symptom → diagnosis → fix → prevention), e.g., Docker race condition where FastAPI booted before PostgreSQL was ready (fixed via health checks + startup retry) or pgvector filter/dimension debugging' }
+    ],
+    answer: {
+      zh: '（60–80 秒精准版）非常坦诚地汇报我亲手一行行写的部分：第一，**智源网页内容监控系统、NanoGPT/Flow Matching 实验和两个 Java 项目**都是我独立完成全部代码；第二，在多人协作的 **Stuverse** 中，我亲手负责的是后端 PostgreSQL/SQLAlchemy 多实体建表、FastAPI 核心业务与 JWT 密码哈希鉴权接口、`sentence-transformers + pgvector` 相似度检索逻辑以及 Docker Compose 容器化配置，前端则参与了部分页面联调。印象最深的一个排查是在容器化联调阶段：本地一跑 `docker compose up`，FastAPI 偶尔直接连不上 PostgreSQL 崩溃，或者 pgvector 检索把用户已拉黑的账号也召回出来了。排查日志后定位到两个根因：一是数据库容器虽已启动但尚未完成端口就绪初始化，二是在向量相似度查询里忘了把屏蔽关系的 SQL 过滤前置合并。我通过给 PostgreSQL 容器加上精确的 `pg_isready` Health Check 依赖条件，并在 SQL 查询层用 `NOT EXISTS` 先过滤黑名单再按余弦距离排序，彻底根治了这两个问题。',
+      en: '(Crisp 75-second delivery) Being completely clear about my own code: I wrote 100% of the **BAAI web monitor**, the **NanoGPT & Flow Matching** PyTorch pipelines, and both **Java projects** solo. On the collaborative **Stuverse** platform, I personally wrote the PostgreSQL/SQLAlchemy multi-entity schema, FastAPI endpoints with JWT/password hashing, the `sentence-transformers + pgvector` similarity query, and Docker Compose configs. One memorable bug occurred during containerized startup and retrieval testing: `docker compose up` intermittently crashed FastAPI before PostgreSQL finished accepting connections, and vector queries initially surfaced blocked users. Checking container logs and SQL plans pinpointed both root causes—fixed by adding a `pg_isready` health-check condition in Compose and pushing a `NOT EXISTS` blocklist filter directly into the PostgreSQL `pgvector` query.'
+    },
+    followUps: [
+      { zh: '在 Stuverse 里 `pgvector` 如果数据涨到 100 万条，不加索引全表扫余弦距离慢了怎么办？', en: 'If `pgvector` grows to 1M rows and exact cosine scan slows down, how do you index it?' }
+    ],
+    pitfalls: {
+      zh: '忌在 6 分钟环节花 2 分钟泛泛重述项目背景（评委刚听完 PPT！）；直切“我写了哪几块 + 1 个真实硬核 Bug”。',
+      en: 'Do not re-explain the project background you just presented in the PPT! Jump straight to exact ownership + 1 real bug.'
+    }
+  },
+  {
+    id: 'q42',
+    track: 'resume_deep',
+    req: 'req1',
+    freq: 'must',
+    difficulty: 'core',
+    timeSec: 90,
+    title: {
+      zh: '【6分钟必问 · 可演示成果追问】你 PPT 第 3 页提到有“4 项可演示成果”。如果只给你 60 秒现场演示 Stuverse 或智源监控系统，你会重点展示哪 3 个技术细节来证明它不是“课程玩具”？',
+      en: '[6-Min Q&A · Demo Proof] Your PPT mentions 4 demonstrable deliverables. Given just 60 seconds to demo Stuverse or the BAAI monitor, which 3 technical details would you highlight to prove production readiness?'
+    },
+    intent: {
+      zh: '紧扣官方通知原话“可演示的成果”！考察你有没有真正的工程交付意识（不是只展示前端好看的页面，而是展示数据流、安全性和稳定性）。',
+      en: 'Directly follows the notice’s exact phrase "demonstrable deliverables"—tests whether you focus on engineering substance (data, security, reliability) rather than cosmetic UI.'
+    },
+    framework: [
+      { zh: '细节 1（一键可复现与健康状态）：现场演示 `docker compose up` + `/health` 接口与 OpenAPI (Swagger) 文档，证明环境隔离、零手工配环境、随时可交付', en: 'Detail 1 (Reproducibility & health): `docker compose up` + `/health` probe + FastAPI Swagger docs proving clean, repeatable delivery' },
+      { zh: '细节 2（真实安全鉴权与关系+向量联动）：演示无 JWT Token 访问被 401 拦截、登录后调用推荐接口实时触发 `sentence-transformers + pgvector` 返回排序结果并过滤黑名单', en: 'Detail 2 (Security + hybrid query): live 401 rejection without JWT, then authenticated `pgvector` similarity retrieval honoring relational filters' },
+      { zh: '细节 3（数据验证与自动化测试闭环）：展示 PostgreSQL 真实表结构与测试套件（如 `GenericLink-Java` JUnit 5 100% 分支覆盖或 NanoGPT/Flow Matching 量化评测曲线），证明“可验证、可回溯”', en: 'Detail 3 (Testing & quantitative proof): show real schema + automated test reports (100% JUnit coverage) or controlled evaluation charts' }
+    ],
+    answer: {
+      zh: '（60 秒精准版）如果只有 60 秒，我绝不只点几个前端界面，而是直奔最能证明工程成熟度的三个后端细节：第一，**演示一键启动与健康自检**——运行 `docker compose up` 展示服务健康检查和 FastAPI 自动生成的 Swagger 接口文档，证明密钥走环境变量、不挑机器、同事拿来就能跑；第二，**演示安全鉴权与向量检索闭环**——先展示未带 JWT Token 或越权调用直接返回 401/403 拦截，再带上有效凭证请求推荐接口，展示后端实时用 `sentence-transformers` 和 `pgvector` 完成余弦相似度排序且结合 SQL 关系过滤屏蔽账号；第三，**演示质量与量化留痕**——快速切到单元测试与评测结果（比如 GenericLink-Java 的 JUnit 5 100% 边界测试报告，或智源监控系统去重推送与异常日志），证明我交付的不是一次性脚本，而是有日志、有测试、可维护的工程代码。',
+      en: '(Crisp 60-second delivery) In 60 seconds, I would skip UI polish and highlight three engineering proofs. First, **reproducible startup & health**: run `docker compose up` and show the `/health` check plus FastAPI Swagger docs—proving env-isolated, portable delivery. Second, **security + live semantic retrieval**: trigger a live 401 block without a valid JWT, then send an authenticated query showing PostgreSQL `pgvector` ranking `sentence-transformers` embeddings while respecting SQL blocklist constraints. Third, **verification & observability**: show automated JUnit boundary test reports (100% branch coverage) and structured error/dedup logs from the BAAI monitor—proving maintainable engineering rather than a one-off class script.'
+    },
+    followUps: [
+      { zh: '如果是智源的网页内容监控系统，怎么避免目标网站反爬或偶发超时把整个定时任务拖死？', en: 'In the BAAI web monitoring tool, how do you prevent target timeouts or rate limits from stalling the scheduler?' }
+    ],
+    pitfalls: {
+      zh: '忌只说“我可以给大家看登录页面和发帖页面”；医院技术评委最想看的是安全拦截、真实数据库查询、日志与自动化测试。',
+      en: 'Never focus only on pretty screens—hospital engineers care about auth enforcement, real DB queries, logs, and tests.'
+    }
+  },
+  {
+    id: 'q43',
+    track: 'hit_domain',
+    req: 'req2',
+    freq: 'must',
+    difficulty: 'advanced',
+    timeSec: 90,
+    title: {
+      zh: '【6分钟必问 · 医院特色场景】像北京积水潭医院这样多院区运行、骨科与影像科研密集的大型三甲医院，你入职后觉得最适合先从哪类“小而实”的 AI 或数据应用验证切入？',
+      en: '[6-Min Q&A · Hospital-Specific Entry Point] At a large multi-campus tertiary specialty hospital (e.g., dense orthopedics, imaging, and research data), what practical "small-but-high-ROI" data or AI PoC would you prioritize first?'
+    },
+    intent: {
+      zh: '考察你有没有真正了解目标医院（多院区、专科特色、医疗安全第一），能否提出务实、低风险、高收益的切入点，而不是画大饼喊“做自动看病 AI”。',
+      en: 'Tests whether you researched the hospital and can propose a realistic, low-risk, high-value starting PoC rather than unrealistic sci-fi promises.'
+    },
+    framework: [
+      { zh: '先立原则：避开高风险直接诊疗替代，挑**“高频痛点、风险可控、数据不出院、效果易量化”**的切入点', en: 'Set the guardrail first: avoid high-risk autonomous diagnosis—pick high-frequency, low-risk, on-prem, easily measurable wins' },
+      { zh: '给出 2 个极接地气的候选场景（一辅政/医护，一辅科研/质控）：① **院内制度/医保/多院区就医与运维知识库 RAG**（直接复用我熟悉的 `PostgreSQL + pgvector + FastAPI + Docker` + 本地开源 LLM，带原文条款溯源与版本有效期过滤）；② **专科病历结构化抽取与病案首页/内涵质控 PoC**（规则引擎查硬错误 + 本地模型提取手术方式/假体耗材/随访关键字段，辅助骨科科研专病库清洗与 DRG 质控，全程人工复核）', en: 'Offer 2 pragmatic pilots: (1) On-prem Hospital SOP / Insurance / IT Ops RAG reusing `PostgreSQL + pgvector + FastAPI + Docker` with clause citations and version filtering; (2) Specialty EMR structuring & quality-control PoC (deterministic rules + local LLM extracting surgical/implant/follow-up fields for research cohorts & DRG quality, with clinician sign-off)' },
+      { zh: '收尾补一句敬畏：先在隔离测试环境跑脱敏数据并拉 1 个科室做 2 周对照验证，看医生真实省了多少分钟再决定是否推广', en: 'Close pragmatically: run on de-identified data in an isolated sandbox first, then benchmark minutes saved with one pilot department for 2 weeks' }
+    ],
+    answer: {
+      zh: '（75 秒精准版）在多院区、骨科临床和科研任务都很重的大型三甲医院，我绝不会一上来画大饼说“让 AI 替医生看病”，而是遵循**“低临床风险、高重复耗时、数据不出院、指标可量化”**原则，优先切入两个最容易见效的场景：第一是**院内多院区制度 / 医保政策 / 信息中心运维知识库 RAG 助手**，直接复用我熟悉的 `PostgreSQL + pgvector + FastAPI + Docker` 轻量内网架构接本地开源模型，重点做好政策版本号过滤和原文条款高亮溯源，帮医护和新员工秒查准确规定；第二是**专科病历结构化与病案质控 PoC**——比如结合骨科手术记录、耗材与术后随访文本，用“确定性规则查硬性缺漏 + 本地脱敏模型做语义抽取”，既帮病案室/临床减轻 DRG 质控负担，也为医院科研专病库沉淀干净结构化数据。两个方向都先在隔离沙箱拿脱敏样本做定量评测（忠实度、精确率、拒答率），达标后再联合 1 个意愿强的科室做小范围对照试点，用真实节省的分钟数说话。',
+      en: '(Crisp 75-second delivery) At a busy multi-campus specialty hospital like Jishuitan, I would never pitch autonomous diagnosis—I would start where clinical risk is controlled, repetitive effort is high, and ROI is measurable. Two pragmatic entry points stand out: first, an **on-premise RAG assistant for hospital SOPs, insurance policies, and IT ops manuals**, reusing my lean `PostgreSQL + pgvector + FastAPI + Docker` stack with a local open-weight LLM, strict policy-version filtering, and highlighted clause citations; second, a **specialty EMR structuring & quality-control PoC** combining deterministic rules with a local LLM on de-identified notes to extract surgical/follow-up fields—supporting both DRG documentation quality and orthopedic research cohorts. Both would pass quantitative sandbox benchmarks (faithfulness, precision, abstention) before a 2-week pilot with one partner clinic measuring real minutes saved.'
+    },
+    followUps: [
+      { zh: '多院区医院经常面临新老院区系统数据口径或网络延迟问题，你在做数据汇总或监控时会注意什么？', en: 'With multi-campus hospitals, what data consistency or latency caveats would you watch for in reporting and monitoring?' }
+    ],
+    pitfalls: {
+      zh: '忌空喊“做骨科手术机器人大模型”等脱离信息中心实际职责边界的宏大口号；聚焦**制度 RAG、病历质控、专病库数据清洗与多院区运维提效**最显内行。',
+      en: 'Avoid unrealistic grand claims like "training a surgical robot foundation model"—stay grounded in practical Hospital IT Center scope.'
+    }
+  },
+  {
+    id: 'q44',
+    track: 'service_comm',
+    req: 'req4',
+    freq: 'must',
+    difficulty: 'core',
+    timeSec: 60,
+    title: {
+      zh: '【6分钟终极收口题】时间快到了，最后一个问题：今天面试不乏科班计算机或有医院实习经历的候选人，给你 60 秒，最核心的理由是什么，为什么选你？',
+      en: '[6-Min Closer] We are almost out of time. Many candidates today have pure CS degrees or hospital internships—in 60 seconds, what is your strongest case for why we should hire you?'
+    },
+    intent: {
+      zh: '6 分钟结束前最常见的“临门一脚”总结题！要在 50–60 秒内把你的独特组合拳打得铿锵有力、真诚不油腻。',
+      en: 'The classic final-60-second closer! Must deliver your unique value proposition cleanly, authentically, and memorably in under one minute.'
+    },
+    framework: [
+      { zh: '一句话总起：我可能不是唯一会写代码的人，但我是极少数把**“能落地的 AI/工程能力 + 强合规系统验收经验 + 成熟一线服务沟通力”**三合一的候选人', en: 'One-sentence hook: combine hands-on coding/AI PoC + regulated-system UAT + mature frontline communication in one hire' },
+      { zh: '三条极短硬证据（每条 10 秒）：① 技术干得了活（Python/Java/PostgreSQL/pgvector/PyTorch/Docker 全链路）；② 职场稳得住事（建行跨行支付测试验收与 2 年一线服务 + 智源国家级项目跨部门推进）；③ 视野跟得上新（ANU 计算机硕士 + 英语专八快速跟进前沿 AI 与国际医疗标准）', en: '3 crisp 10-second proofs: (1) full-stack/AI delivery; (2) proven UAT, frontline service & cross-department execution; (3) fast-learning ANU MComp + TEM-8 English' },
+      { zh: '10 秒真诚表态收尾：愿意沉下心从一线提数运维干起，长期扎根积水潭医院信息中心', en: '10s sincere close: eager to start hands-on with core ops/data and commit long-term to Jishuitan Hospital IT' }
+    ],
+    answer: {
+      zh: '（55 秒黄金收口稿）各位老师，如果用一句话总结我的核心竞争力，那就是：**我能同时把“技术落地、强合规把关和临床沟通服务”三件事接得住**。第一，**技术上能直接干活**——Python、Java、SQL、PostgreSQL/pgvector、PyTorch 和 Docker 我都有完整可演示的代码落地，不是纯纸上谈兵；第二，**职场上极度靠谱省心**——两年建行跨行支付系统验收和一线服务，加上智源国家级项目跨部门协作，让我天生懂 7×24 核心系统的敬畏心，也知道怎么耐心听懂临床医生的话、怎么跟多方厂商高效配合；第三，**学习快、后劲足**——我用不到两年从零跨界完成 ANU 计算机硕士和多个硬核项目，加上英语专八，跟进前沿开源 AI 验证和医院业务都非常快。我不是来找跳板的，非常期待沉下心扎根北京积水潭医院信息中心，踏实把每一件小事和每一个验证项目做好。谢谢各位老师！',
+      en: '(Crisp 55-second closer) Panel members, my strongest edge is uniting **hands-on engineering, regulated-system discipline, and mature frontline communication** in one person. First, I can contribute immediately—bringing demonstrable code across Python, Java, SQL, PostgreSQL/pgvector, PyTorch, and Docker. Second, I am dependable in real institutional environments—two years of cross-bank payment UAT and frontline client service at CCB plus cross-department coordination at BAAI taught me zero-tolerance reliability, clinician empathy, and smooth multi-party execution. Third, I ramp up fast—proving it through my ANU Master of Computing transition and TEM-8 fluency for primary AI/healthcare specs. I am not looking for a stepping stone; I am eager to roll up my sleeves and grow long-term with Beijing Jishuitan Hospital’s Information Center. Thank you!'
+    },
+    followUps: [
+      { zh: '还有什么想反问评委老师的问题吗？（建议只问 1 个精炼高情商问题！）', en: 'Do you have one brief question for the panel?' }
+    ],
+    pitfalls: {
+      zh: '忌超过 60 秒啰嗦重复前面讲过的项目细节；忌贬低其他科班或有实习的候选人，只聚焦自己的独特复合价值与真诚态度。',
+      en: 'Keep it strictly under 60 seconds, never disparage other candidates, and close with crisp confidence and warmth.'
+    }
   }
 ];
