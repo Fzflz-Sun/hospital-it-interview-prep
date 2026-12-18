@@ -21,10 +21,10 @@ window.JD_DATA = {
         en: 'Can you actually write production-ready scripts, query HIS/EMR databases, clean messy clinical datasets, build automated dashboards, or wire up APIs—rather than only talking theory? Hospital IT teams deal daily with SQL reporting, data quality, and system integration.'
       },
       strategy: {
-        zh: '重点打出你最稳的主力组合「Java（工程主力：DAO 分层、AVL/链表优化、JUnit 5 100% 覆盖）+ SQL（PostgreSQL 建模与查询）+ Python（AI 框架调用与快速原型）」；既深度契合医院既有 Java 后台生态，又能防住纯 Python 语法深挖。',
-        en: 'Lead with your strongest home-turf combo: Java (primary engineering: DAO layering, O(N) optimization, 100% JUnit 5 coverage) + SQL (PostgreSQL modeling) + Python (AI PoC & rapid prototyping)—matching hospital Java backends while staying 100% authentic.'
+        zh: '重点打出真实顺手的组合「Java + SQL（工程主力与关系型建模）+ Python/TypeScript（团队全栈、监控脚本与实验验证）」：在 Stuverse 中亲手落地 PostgreSQL 多对多建表、Posts 逻辑软删除、60 秒 SHA-256 一次性 Ticket 的 WebSocket 实时通讯与 `test_realtime.py`；在智源独立开发网页内容监控系统（Java 课程作业作为简历备考底牌）。',
+        en: 'Lead with your authentic home-turf combo: Java + SQL (primary comfort & relational modeling) + Python/TypeScript (full-stack delivery, internal monitoring & experiments)—backed by real Stuverse PostgreSQL tables, soft-delete Posts, 60s SHA-256 ticket WebSocket + tests, and BAAI’s monitoring tool.'
       },
-      keywords: ['Java (Primary) & SQL', 'PostgreSQL & pgvector', 'Python (AI PoC)', 'JUnit 100% Coverage', 'Docker / CI-CD']
+      keywords: ['Java & SQL (Primary)', 'PostgreSQL & Soft Delete', 'WebSocket 60s Ticket', 'Python / TypeScript', 'Automated Testing']
     },
     {
       id: 'req2',
@@ -41,10 +41,10 @@ window.JD_DATA = {
         en: 'This is the sharpest differentiator in the JD! Hospitals do not need you to pre-train foundation models from scratch—they need engineers who use PyTorch, HuggingFace, LangChain, vLLM/Ollama to rapidly prototype, benchmark accuracy/hallucination/latency, enforce local data privacy, and prove clinical value.'
       },
       strategy: {
-        zh: '用双王牌证明你“懂原理、会搭原型、会严谨评测”：① Stuverse 的 sentence-transformers + PostgreSQL pgvector 向量检索实战（极易迁移到医院私有化 RAG）；② NanoGPT 数据配比与误差分析 + Flow Matching 多维控制变量对比实验（展示超越“调包侠”的严谨验证方法论）。',
-        en: 'Pair two proof points: (1) Stuverse’s sentence-transformers + PostgreSQL pgvector retrieval pipeline (maps cleanly to on-prem hospital RAG), and (2) NanoGPT corpus mixing/error analysis + Flow Matching controlled benchmarks across D=2/8/32.'
+        zh: '实事求是呈现 ANU 两项高强度 PyTorch 课程对比实验，突出“会控变量、会算算力账、不信抽样高分、做人工坏例归类”的严谨评估方法：① NanoGPT 17 组语料混合配比（~90h RTX 4080L，全量 PPL 26.34→21.23，4 类坏例审计）；② Flow Matching & MeanFlow 32 页对照报告（3 分布 × D=2/8/32 × 消融权衡）。',
+        en: 'Candidly present your two rigorous ANU PyTorch coursework studies to prove objective evaluation discipline: (1) NanoGPT 17-trial corpus mixing (~90h RTX 4080L, full-test PPL 26.34→21.23, 4-class error audit) and (2) Flow Matching & MeanFlow 32-page benchmark (3 distributions × D=2/8/32 × cost-quality ablations).'
       },
-      keywords: ['PyTorch & HF Datasets', 'sentence-transformers', 'pgvector RAG', 'NanoGPT & Flow Matching', 'Controlled Eval']
+      keywords: ['PyTorch & HF Datasets', 'NanoGPT (17 Trials)', 'Flow Matching / MeanFlow', 'Error Taxonomy', 'Controlled Eval']
     },
     {
       id: 'req3',
@@ -101,10 +101,10 @@ window.JD_DATA = {
         en: 'Tests whether you genuinely understand the hospital digital ecosystem (HIS, EMR, LIS, PACS, CDR, interoperability standards, privacy & MLPS 2.0 compliance) rather than mass-applying blindly.'
       },
       strategy: {
-        zh: '坦诚暂无直接医院实习，但精准打出“强合规高可用行业迁移”王牌：建行跨行支付金融系统与医院 HIS 同属 7×24 强监管民生核心系统，叠加你已补齐的 HIS/EMR/CDR/等保2.0/PHI 脱敏认知和 pgvector 私有化验证能力，上手极快。',
-        en: 'Be candid about lacking direct hospital internships while playing your ace card: CCB’s regulated 24/7 cross-bank payment UAT transfers directly to mission-critical HIS workflows, reinforced by your HIS/EMR/CDR/MLPS 2.0 study and pgvector skills.'
+        zh: '坦诚暂无直接医院实习、也未提前接触过院内真实生产系统（绝不装懂编造），精准打出“强合规行业迁移 + 踏实从一线学起”王牌：建行跨行支付金融系统测试验收与医院业务系统同属高可靠强监管民生场景，叠加扎实的数据留痕意识与谦虚执行力，能踏实跟前辈快速上手。',
+        en: 'Be 100% candid about lacking hospital internships and live HIS exposure (never bluff)—highlight transferable rigor from CCB’s regulated cross-bank payment UAT plus a grounded, humble attitude to learn hospital workflows from senior staff.'
       },
-      keywords: ['HIS / EMR / LIS / PACS', 'CDR & ESB', 'HL7 / FHIR / DICOM', 'MLPS 2.0 & PHI Privacy', 'EMR Grading']
+      keywords: ['Honest & Grounded', 'Regulated UAT Transfer', 'Audit & Soft Delete', 'Data Privacy Red Lines', 'Fast Onboarding']
     }
   ],
 
@@ -123,28 +123,28 @@ window.JD_DATA = {
       step: '01',
       title: { zh: '背熟量身定制的 1.5 分钟中英文自我介绍', en: 'Master Your Personalized Bilingual Self-Intro' },
       desc: {
-        zh: '把「ANU 计算机硕士 + 智源实习 + 建行跨行支付验收与一线服务 + 英语专八」串成逻辑闭环，让面试官一听就记住你。',
-        en: 'Connect ANU Master of Computing, BAAI internship, CCB payment UAT & client service, and TEM-8 English into one memorable narrative.'
+        zh: '把「ANU 计算机硕士 + 智源实习 + 建行跨行支付验收与一线服务 + 英语专八」串成诚实踏实的逻辑闭环，让面试官一听就信任你。',
+        en: 'Connect ANU Master of Computing, BAAI internship, CCB payment UAT & client service, and TEM-8 English into one grounded, memorable narrative.'
       },
       actionTab: 'questions',
       actionFilter: 'bilingual_intro'
     },
     {
       step: '02',
-      title: { zh: '攻克 10 道个人简历与项目专属深挖题', en: 'Nail All 10 Resume & Project Deep-Dive Questions' },
+      title: { zh: '攻克简历与真实项目深挖题（严守真实分工边界）', en: 'Nail Resume & Real-Commit Project Deep-Dives' },
       desc: {
-        zh: '提前练透 Stuverse (pgvector)、NanoGPT/Flow Matching、智源网页监控与建行跨行支付系统验收的连环追问，做到滴水不漏。',
-        en: 'Rehearse tough follow-ups on Stuverse (pgvector), NanoGPT/Flow Matching, BAAI monitoring tool, CCB UAT, and your cross-domain transition.'
+        zh: '提前练透 Stuverse（多表/软删除/60s SHA-256 Ticket WebSocket）、NanoGPT 17 组实验/Flow Matching、智源监控、建行验收及 Java 作业备考题。',
+        en: 'Rehearse real follow-ups on Stuverse (tables/soft-delete/60s SHA-256 WS ticket), NanoGPT/Flow Matching, BAAI monitor, CCB UAT, and Java resume backup.'
       },
       actionTab: 'questions',
       actionFilter: 'resume_deep'
     },
     {
       step: '03',
-      title: { zh: '30 分钟速通医院 IT 全景图与 24 张术语卡', en: '30-Min Mastery of Hospital IT Map & 24 Terms' },
+      title: { zh: '选学速览：医院 IT 基础名词与隐私红线速查', en: 'Optional Quick Reference: Hospital IT Terms & Privacy' },
       desc: {
-        zh: '把你熟悉的银行支付系统验收思维对接到 HIS/EMR/LIS/PACS/CDR、HL7/FHIR、等保 2.0 与 PHI 脱敏，聊出“圈内人”质感。',
-        en: 'Map your banking system UAT experience onto HIS/EMR/LIS/PACS/CDR, HL7/FHIR, MLPS 2.0, and PHI de-identification.'
+        zh: '面试绝不硬装“提前学过 HIS/EMR”，但可花 15 分钟快速认个脸熟、记牢患者隐私与只读备库常识，听懂评委提问不发懵。',
+        en: 'Never pretend you studied HIS/EMR beforehand—just skim core terminology and data-privacy red lines in 15 minutes so panel questions feel familiar.'
       },
       actionTab: 'domain',
       actionFilter: null
@@ -167,55 +167,55 @@ window.JD_DATA = {
       slot: '0:00 – 1:30',
       qNum: 'Q1',
       title: { zh: '紧盯 PPT 核实“本人实际承担的工作”与演示成果', en: 'Verify Personal Code Ownership & Demo Proof from PPT' },
-      desc: { zh: '评委刚听完 4 分钟 PPT，第 1 问 90% 直接挑你最核心的项目追问“哪行代码是你亲手写的、最难 Bug 怎么解、演示看哪 3 个技术细节”。', en: 'Right after your 4-min PPT, panels almost always probe which exact code/schema you personally wrote and what technical proof your demo shows.' }
+      desc: { zh: '评委刚听完 4 分钟 PPT，第 1 问 90% 直接挑你最核心的项目追问“哪行代码是你亲手写的、哪些是队友写的、最难问题怎么排查、演示看哪 3 个细节”。', en: 'Right after your 4-min PPT, panels almost always probe which exact code/tables you personally wrote vs. teammates and what technical proof your demo shows.' }
     },
     {
       slot: '1:30 – 3:00',
       qNum: 'Q2',
       title: { zh: '编程、数据库与数据处理硬核实操', en: 'Coding, PostgreSQL/SQL & Clinical Data Hygiene' },
-      desc: { zh: '紧扣通知“所用语言、数据库、工具”：排查慢查询、CTE + LAG() 窗口函数、脏数据/异常值隔离或 PostgreSQL + pgvector 检索细节。', en: 'Targets the notice’s exact focus on languages, databases & tools: SQL optimization, CTE/window functions, dirty data checks, or pgvector indexing.' }
+      desc: { zh: '紧扣通知“所用语言、数据库、工具”：Java 主力与 AI 辅助边界、SQL 慢查询排查、CTE + LAG() 窗口函数、脏数据校验或软删除与事务细节。', en: 'Targets the notice’s exact focus on languages, databases & tools: Java/AI coding honesty, slow SQL, CTE/window functions, dirty data checks, and soft-delete design.' }
     },
     {
       slot: '3:00 – 4:30',
       qNum: 'Q3',
-      title: { zh: 'AI 应用验证 × 医院真实场景与安全红线', en: 'Hospital AI PoC Validation & Privacy Guardrails' },
-      desc: { zh: '考察如何把 Stuverse / NanoGPT 经验迁移到医院：患者数据不出院、PHI 脱敏、幻觉评测与拒答、医生复核闭环、多院区/专科落地切入点。', en: 'Tests transferring Stuverse/NanoGPT skills to hospital IT: on-prem data residency, PHI de-identification, hallucination benchmarks, and clinician-in-the-loop.' }
+      title: { zh: 'AI 实验验证 × 医院务实切入与隐私红线', en: 'AI Evaluation Rigor × Grounded Hospital Fit & Privacy' },
+      desc: { zh: '考察课程 AI 实验的真实评估方法如何用到科室工具调研，以及是否守住数据不出内网、脱敏、不夸大临床 AI 的务实边界。', en: 'Tests how your empirical AI evaluation habits transfer to vetting tools for the department while staying humble and upholding strict data privacy.' }
     },
     {
       slot: '4:30 – 6:00',
       qNum: 'Q4',
       title: { zh: '跨界稳定性、临床服务心态与 60 秒收口', en: 'Cross-Domain Fit, Service Mindset & 60s Closer' },
-      desc: { zh: '人事/主任拍板题：英语+建行转计算机为什么选医院、早高峰应急或临床投诉怎么处理、60 秒内给出最有说服力的录用理由。', en: 'Final decision check from Director/HR: cross-domain motivation, frontline service & outage composure, or a tight 60-second closing pitch.' }
+      desc: { zh: '人事/主任拍板题：英语+建行转计算机为什么选医院、早高峰应急或临床投诉怎么处理、60 秒内给出真诚踏实的录用理由。', en: 'Final decision check from Director/HR: cross-domain motivation, frontline service & outage composure, or a tight 60-second sincere closer.' }
     }
   ],
 
   sprint6Rules: [
     { zh: '① 30 秒亮核心结论：先给“结论 + 分点框架”，再补 1 个具体数据/案例，绝不绕弯铺垫。', en: '① Lead with the answer in 30s: state conclusion + structure first, then 1 crisp example.' },
     { zh: '② 单题严控 60～90 秒：6 分钟要答 3～4 题，单题超 90 秒容易被打断且挤占高分题时间。', en: '② Cap each answer at 60–90s: rambling past 90s invites interruption and crowds out strong questions.' },
-    { zh: '③ 实事求是不抢功：清晰区分“团队整体”与“本人亲手编写/负责”，遇到边界坦诚承认 + 给补齐方案。', en: '③ Be razor-honest on ownership: separate team scope vs. your own code; own gaps with a concrete plan.' },
-    { zh: '④ 主动扣回医院红线：凡提数据库必提只读库/CDR，凡提 AI 必提数据不出院/PHI 脱敏/医生复核。', en: '④ Anchor hospital red lines: always pair SQL with read replicas/CDR, and AI with on-prem privacy & clinician sign-off.' }
+    { zh: '③ 实事求是不抢功不画饼：清晰切分本人提交与队友模块，坦诚未接触医院生产系统，绝不假大空。', en: '③ Razor-honest, zero hype: separate your commits from teammates, own lack of hospital exposure candidly, and stay grounded.' },
+    { zh: '④ 守住工程与隐私常识：凡提数据库必提只读库/留痕，凡提 AI 评估必提数据不出内网、脱敏与客观评测。', en: '④ Anchor practical guardrails: pair SQL with read replicas/auditability, and AI evaluation with on-prem privacy & honest metrics.' }
   ],
 
   sprint6Sets: [
     {
       id: 'set_a',
       badge: { zh: '套卷 A · 标准 4+6 必考卷', en: 'Set A · Standard 4+6 Core' },
-      title: { zh: 'PPT 实担核查 + SQL 实操 + 医院 RAG 迁移 + 跨界动机', en: 'PPT Ownership + Hospital SQL + RAG Migration + Career Arc' },
+      title: { zh: 'PPT 实担核查 + SQL 实操 + Stuverse WebSocket 安全与软删除 + 跨界动机', en: 'PPT Ownership + Hospital SQL + Stuverse WS Security & Soft Delete + Career Arc' },
       desc: { zh: '最贴合刚讲完 4 分钟 PPT 后的真实三合一评委提问顺序，强烈建议考前至少刷 2 遍。', en: 'Mirrors the most likely 3-panel question sequence right after your 4-min PPT.' },
       qIds: ['q41', 'q02', 'q32', 'q31']
     },
     {
       id: 'set_b',
       badge: { zh: '套卷 B · 技术演示高压卷', en: 'Set B · Tech & Demo Deep-Dive' },
-      title: { zh: 'Java主力与AI辅助边界 + SQL慢查询 + 医疗幻觉抑制 + 边界压力题', en: 'Java/AI Coding Honesty + Slow SQL + Hallucination Safety + Gap Probe' },
-      desc: { zh: '如果技术主任和架构骨干主导 6 分钟提问，专练 Java 工程主场把控、坦诚应对 Python/AI 辅助追问与硬核技术防翻车。', en: 'High-density technical drill practicing Java home-turf strength, honest AI-assisted coding defense, and clinical guardrails.' },
+      title: { zh: 'Java主力与AI辅助边界 + SQL慢查询 + 幻觉评测原则 + 简历边界压力题', en: 'Java/AI Coding Honesty + Slow SQL + Hallucination Safety + Resume Gap Probe' },
+      desc: { zh: '如果技术主任和架构骨干主导 6 分钟提问，专练 Java 主场把控、坦诚应对 Python/AI 辅助与课程作业边界追问。', en: 'High-density technical drill practicing Java home-turf strength, honest AI-assisted coding defense, and coursework boundaries.' },
       qIds: ['q45', 'q03', 'q08', 'q40']
     },
     {
       id: 'set_c',
-      badge: { zh: '套卷 C · 积水潭场景与收口卷', en: 'Set C · Hospital Ops & Closer' },
-      title: { zh: '多院区/专科 AI 切入 + 早高峰 HIS 卡顿 + 建行验收迁移 + 60 秒终极收口', en: 'Specialty AI Pilot + Peak HIS Outage + CCB Transfer + 60s Closer' },
-      desc: { zh: '聚焦医院真实业务、应急排障、服务意识与最后 60 秒临门一脚收尾。', en: 'Focuses on multi-campus clinical value, outage response, service DNA, and your 60s closer.' },
+      badge: { zh: '套卷 C · 务实定位与收口卷', en: 'Set C · Grounded Ops & Closer' },
+      title: { zh: '信息中心务实切入 + 早高峰应急排障 + 建行验收迁移 + 60 秒终极收口', en: 'Grounded First Contributions + Outage Triage + CCB Transfer + 60s Closer' },
+      desc: { zh: '聚焦新人务实定位、应急排障、服务意识与最后 60 秒真诚收尾，彻底杜绝假大空。', en: 'Focuses on humble junior-engineer fit, outage response, service DNA, and your sincere 60s closer.' },
       qIds: ['q43', 'q18', 'q37', 'q44']
     }
   ],

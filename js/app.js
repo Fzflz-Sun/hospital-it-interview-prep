@@ -22,8 +22,8 @@
       mode: 'panel',
       level: 'standard',
       major: '澳大利亚国立大学（ANU）计算机硕士（AI与软件工程方向）；本科英语学士（专八 TEM-8、商务英语翻译中级）',
-      stack: 'Java（工程主力）, SQL (PostgreSQL / pgvector), Python（AI 框架验证与快速原型）, TypeScript, FastAPI, SQLAlchemy, PyTorch, nanoGPT, Hugging Face Datasets, sentence-transformers, Docker, JUnit 4/5',
-      project: '① UniSocial-Secure & GenericLink-Java（主力 Java：DAO/AVL/敏感词变体审查/复杂 CSV/O(N)去重/JUnit 5 100%覆盖）；② Stuverse 全栈平台（PostgreSQL/pgvector 建模 + JWT 鉴权 + sentence-transformers 向量推荐 + Docker）；③ NanoGPT & Flow Matching 多维对比实验；④ 智源 BAAI 实习（网页内容监控系统 + FlagOS 跨部门 + 非洲联盟外籍专家接待）；⑤ 建行北京分行 2 年（跨行支付金融系统测试验收 + 一线服务）',
+      stack: 'Java & SQL（最顺手的工程主力）, PostgreSQL, Python（团队全栈/监控脚本/课程实验）, TypeScript / React Native, FastAPI, SQLAlchemy, WebSocket, PyTorch, Hugging Face Datasets, Git / PR Review, JUnit 5',
+      project: '① Stuverse 跨校全栈团队平台（本人实担：PostgreSQL 多对多建表 + Posts 分页/屏蔽校验/逻辑软删除 + 60 秒 SHA-256 一次性 Ticket 的全栈 WebSocket 实时聊天与前端 ChatProvider 未读红点 + 自动化测试与核心 PR 合并；推荐与 Docker 为队友主写）；② ANU 高级机器学习课程实验（NanoGPT 17 组配比 ~90h RTX 4080L，全量 PPL 26.34→21.23 及 4 类坏例审计；Flow Matching / MeanFlow 32 页对照实验 D=2/8/32）；③ 智源 BAAI 实习（部门网页内容监控系统 + FlagOS 跨部门协调 + 非洲联盟外籍专家英文接待）；④ 建行北京分行 2 年（跨行支付金融系统测试验收与流程梳理 + 一线服务）；⑤ 简历备考 Java 课程作业（UniSocial-Secure & GenericLink-Java）',
       hitExp: 'no'
     }
   };
@@ -35,8 +35,13 @@
       const parsed = JSON.parse(raw);
       const mergedPromptCfg = { ...defaultState.promptCfg, ...(parsed.promptCfg || {}) };
       if (!mergedPromptCfg.major) mergedPromptCfg.major = defaultState.promptCfg.major;
-      if (!mergedPromptCfg.project) mergedPromptCfg.project = defaultState.promptCfg.project;
-      if (mergedPromptCfg.stack === 'Python, SQL, PyTorch, LangChain') {
+      if (!mergedPromptCfg.project || mergedPromptCfg.project.includes('JWT 鉴权 + sentence-transformers')) {
+        mergedPromptCfg.project = defaultState.promptCfg.project;
+      }
+      if (
+        mergedPromptCfg.stack === 'Python, SQL, PyTorch, LangChain' ||
+        (mergedPromptCfg.stack && mergedPromptCfg.stack.includes('pgvector'))
+      ) {
         mergedPromptCfg.stack = defaultState.promptCfg.stack;
       }
       return {

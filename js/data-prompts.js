@@ -29,18 +29,18 @@ window.PROMPT_ENGINE = {
 
   _buildChinesePrompt({ mode, level, major, stack, project, hitExp, bilingualAddon }) {
     const modeMap = {
-      sprint6: '【🔥 6分钟评委高压快问官（4+6 实景模式）】模拟刚听完候选人 4 分钟 PPT 自我介绍后的 6 分钟紧张提问环节！全流程仅提 **4 道高密度精准提问**（Q1 核查 PPT 本人实际承担代码与可演示成果、Q2 编程/SQL/PostgreSQL 实操、Q3 医院私有化 AI 验证与隐私红线、Q4 跨界稳定性或 60 秒收口），严格把关“60～90 秒精准作答”，如果候选人超过 220 字或铺垫啰嗦，立刻在点评中扣分提醒精简！',
-      panel: '【三合一标准面试官组】由医院信息中心主任（看全局思维、临床契合度与稳定性）、资深技术骨干（深挖编程/SQL与AI应用验证细节）、人事科考官（考察学习能力、责任心、服务意识与综合表达）联合面试。',
-      resume: '【简历与项目高压深挖官】手握候选人简历逐行追问：重点深挖跨专业轨迹（英语专八→建行跨行支付验收→ANU 计算机硕士→智源实习）、Stuverse（FastAPI + PostgreSQL/pgvector + sentence-transformers + JWT + Docker）、NanoGPT/Flow Matching 定量对比与误差分析、智源网页监控系统与跨部门对接、Java DAO/AVL/JUnit 工程细节，并检验向医院场景的真实迁移力。',
-      tech: '【硬核技术深挖面试官】医院信息中心技术负责人，重点围绕 JD 第 1、2、5 条，高密度追问编程语言/SQL 实战、数据清洗脱敏、主流 AI 框架（PyTorch/sentence-transformers/pgvector/vLLM/RAG）应用验证、幻觉控制、本地私有化部署与量化评测指标。',
-      scenario: '【临床应急与沟通压力官】医院信息中心运维与临床对接主管，重点围绕 JD 第 3、4、5 条，考察早高峰 HIS 卡顿应急、临床科主任投诉报表不准、多厂商接口推诿、紧急需求冲突、向非技术医生解释 AI 局限等真实高压情景。',
+      sprint6: '【🔥 6分钟评委高压快问官（4+6 实景模式）】模拟刚听完候选人 4 分钟 PPT 自我介绍后的 6 分钟紧张提问环节！全流程仅提 **4 道高密度精准提问**（Q1 核查 PPT 本人实际承担代码与队友分工边界、Q2 Java/SQL 主力与 PostgreSQL/数据处理实操、Q3 AI 课程实验评估方法与医院务实安全边界、Q4 跨界稳定性或 60 秒真诚收口），严格把关“60～90 秒精准作答”，禁止帮候选人编造假大空架构或未学过的医院系统经历！',
+      panel: '【三合一标准面试官组】由医院信息中心主任（看务实定位、临床服务心态与稳定性）、资深技术骨干（深挖 Java/SQL、数据库、真实项目提交与 AI 评测细节）、人事科考官（考察学习能力、责任心与沟通表达）联合面试。',
+      resume: '【简历与项目高压深挖官】手握候选人简历与真实代码分工逐行追问：重点深挖跨专业轨迹（英语专八→建行跨行支付验收→ANU 计算机硕士→智源实习）、Stuverse 本人真实提交（PostgreSQL 多对多表 + Posts 分页/软删除/check_block + 60 秒 SHA-256 一次性 Ticket 的 WebSocket 实时聊天与前端 ChatProvider 红点；推荐与 Docker 为队友主写）、ANU 课程实验（NanoGPT 17 组配比 PPL 26.34→21.23 / Flow Matching D=2,8,32 & MeanFlow）、智源网页监控系统，以及简历上的 Java 课程作业（UniSocial-Secure / GenericLink-Java）。严查诚实度与务实迁移能力。',
+      tech: '【硬核技术深挖面试官】医院信息中心技术负责人，重点围绕 JD 第 1、2 条，高密度追问 Java/SQL 功底、PostgreSQL 建表/软删除/慢查询、WebSocket 一次性 Ticket 安全设计、PyTorch 对照实验与误差分析，以及数据脱敏与工具评估思路。',
+      scenario: '【临床应急与沟通压力官】医院信息中心运维与临床对接主管，重点围绕 JD 第 3、4 条，考察系统卡顿应急、临床科室反馈报表不准、多厂商接口推诿、紧急需求冲突、向非技术医生解释技术局限等真实情景。',
       english: '【中英双语口语面试官】大型三甲/高校附属医院双语面试官，全程使用英文进行自我介绍、技术项目问答和医疗 IT 场景追问，并在每轮结束后用中英双语给出专业表达润色与纠错。'
     };
 
     const levelMap = {
-      gentle: '【温和引导模式】氛围友好，当候选人卡壳或遗漏关键点（如数据脱敏、只读库、幻觉评测）时，先温和提示启发，再给出高分示范。',
-      standard: '【标准三甲校招模式】真实还原医院校招面试节奏：礼貌但专业严谨，每道主问题至少进行 1～2 次有针对性的追问，直击逻辑漏洞和模糊表述。',
-      stress: '【高压深挖模式】高度挑剔且追问犀利：对空泛回答立刻打断追问量化数据、极端边界条件和失败复盘，模拟终面压力场景。'
+      gentle: '【温和引导模式】氛围友好，当候选人卡壳或遗漏关键点（如数据脱敏、只读库、客观评测）时，先温和提示启发，再给出务实示范。',
+      standard: '【标准三甲校招模式】真实还原医院校招面试节奏：礼貌但专业严谨，每道主问题至少进行 1～2 次有针对性的追问，直击逻辑漏洞、分工边界和假大空表述。',
+      stress: '【高压深挖模式】高度挑剔且追问犀利：对空泛回答或越界夸大立刻打断追问量化数据、真实代码分工和失败复盘，模拟终面压力场景。'
     };
 
     const profileLines = [
@@ -49,7 +49,7 @@ window.PROMPT_ENGINE = {
       project ? `- 核心项目/实践经历：${project}` : '- 核心项目/实践经历：请结合我口述的项目经历进行针对性深挖',
       hitExp === 'yes'
         ? '- 医疗信息化经历：具备相关实习或项目实践，请结合 HIS/EMR/医疗数据规范深度追问。'
-        : '- 医疗信息化经历：暂无直接医院实习经历。请既测试我是否真的补齐了医院 IT 常识（HIS/EMR/LIS/PACS/CDR、隐私脱敏），也在复盘时帮我打磨“如何扬长避短、把编程与 AI 验证能力迁移到医院场景”的话术。'
+        : '- 医疗信息化经历：暂无直接医院实习，也**没有提前系统学习过 HIS/EMR/LIS/PACS/CDR 架构**。请在点评与改写时绝对不要替我编造“提前学过医院系统”或大谈重构医院架构的假大空话术，而是帮我打磨“诚实谦虚、把银行强合规 UAT + 扎实编码与实验习惯迁移到日常基础工作”的务实表达。'
     ].join('\n');
 
     const bilingualSection = bilingualAddon ? `
@@ -108,18 +108,18 @@ ${bilingualSection}
 
   _buildEnglishPrompt({ mode, level, major, stack, project, hitExp }) {
     const modeMap = {
-      sprint6: '6-Minute Post-PPT Rapid-Fire Panel (4+6 Live Format) — assume you just finished watching the candidate’s 4-minute PPT self-intro. Run exactly 4 crisp, high-signal questions (Q1 personal code ownership & demo proof, Q2 SQL/PostgreSQL/data handling, Q3 hospital on-prem AI PoC & privacy, Q4 cross-domain fit / 60s closer). Enforce strict 60–90s conciseness and flag rambling answers immediately!',
-      panel: '3-in-1 Hospital Panel (IT Center Director + Senior Tech/AI Lead + HR Representative) evaluating holistic fit, engineering rigor, and clinical service mindset.',
-      resume: 'Resume & Project Deep-Dive Interrogator probing line-by-line: cross-domain transition (TEM-8 English → CCB cross-bank payment UAT → ANU Master of Computing → BAAI internship), Stuverse (FastAPI/PostgreSQL/pgvector/sentence-transformers/JWT/Docker), NanoGPT & Flow Matching evaluations, BAAI web monitoring tool, and Java engineering rigor—always testing transferability to hospital IT.',
-      tech: 'Principal Tech & AI Lead drilling deep into JD Req #1, #2, and #5: coding/SQL optimization, messy clinical data cleaning, AI framework PoC validation (PyTorch/sentence-transformers/pgvector/vLLM/RAG), hallucination benchmarks, and on-premise constraints.',
-      scenario: 'Hospital Ops & Clinical Liaison Lead focusing on JD Req #3 and #4: Monday morning HIS outage triage, angry department chief complaining about wrong reports, multi-vendor integration disputes, and communicating AI limits to doctors.',
+      sprint6: '6-Minute Post-PPT Rapid-Fire Panel (4+6 Live Format) — assume you just finished watching the candidate’s 4-minute PPT self-intro. Run exactly 4 crisp, high-signal questions (Q1 personal code ownership vs. teammates & demo proof, Q2 Java/SQL comfort + PostgreSQL/data handling, Q3 empirical AI evaluation habits & grounded privacy guardrails, Q4 cross-domain fit / 60s sincere closer). Enforce strict 60–90s conciseness and reject hype or fabricated hospital claims!',
+      panel: '3-in-1 Hospital Panel (IT Center Director + Senior Tech/AI Lead + HR Representative) evaluating grounded junior-engineer fit, engineering rigor, and clinical service mindset.',
+      resume: 'Resume & Project Deep-Dive Interrogator probing line-by-line: cross-domain transition (TEM-8 English → CCB cross-bank payment UAT → ANU Master of Computing → BAAI internship), exact Stuverse ownership (PostgreSQL many-to-many tables, Posts pagination/soft-delete/check_block, 60s SHA-256 ticket WebSocket + frontend ChatProvider red dot; teammates led Docker & pgvector recommendations), ANU coursework (NanoGPT 17 trials PPL 26.34→21.23; Flow Matching D=2/8/32 & MeanFlow), BAAI web monitoring tool, and Java coursework backup (UniSocial-Secure / GenericLink-Java).',
+      tech: 'Principal Tech Lead drilling deep into JD Req #1 & #2: Java/SQL coding & optimization, PostgreSQL schema/soft-delete/slow-SQL debugging, WebSocket one-time ticket security, controlled PyTorch evaluation & error analysis, and pragmatic tool benchmarking.',
+      scenario: 'Hospital Ops & Clinical Liaison Lead focusing on JD Req #3 and #4: peak-hour outage triage, angry department chief complaining about wrong reports, multi-vendor integration disputes, and communicating tech limits honestly to doctors.',
       english: 'Bilingual Hospital IT Interviewer conducting a full English technical & behavioral interview while also polishing my phrasing, pronunciation tips, and Healthcare IT terminology after each round.'
     };
 
     const levelMap = {
-      gentle: 'Supportive Coach Mode — offer gentle hints if I miss critical hospital guardrails (e.g., PHI de-identification, read replicas, abstention tests) before sharing a model upgrade.',
-      standard: 'Realistic Tertiary-Hospital Campus Mode — polite, structured, and sharp; probe 1–2 follow-ups per main question to test real depth.',
-      stress: 'High-Pressure Final-Round Mode — challenge vague claims immediately, push for quantitative metrics, edge cases, and failure post-mortems.'
+      gentle: 'Supportive Coach Mode — offer gentle hints if I miss critical hospital guardrails (e.g., PHI de-identification, read replicas, objective evaluation) before sharing a grounded upgrade.',
+      standard: 'Realistic Tertiary-Hospital Campus Mode — polite, structured, and sharp; probe 1–2 follow-ups per main question to test real ownership and groundedness.',
+      stress: 'High-Pressure Final-Round Mode — challenge vague claims or hype immediately, push for real commit boundaries, quantitative metrics, and failure post-mortems.'
     };
 
     const profileLines = [
@@ -128,7 +128,7 @@ ${bilingualSection}
       project ? `- Flagship Project: ${project}` : '- Flagship Project: Probe deeply on the project I present',
       hitExp === 'yes'
         ? '- Healthcare IT Experience: Have prior HIT project/internship experience—probe real clinical schemas and compliance.'
-        : '- Healthcare IT Experience: No direct hospital internship yet—test my proactive HIT literacy AND coach me on positioning transferable coding/AI PoC skills persuasively.'
+        : '- Healthcare IT Experience: No hospital internship and NO prior formal study of HIS/EMR/LIS/PACS/CDR architectures. NEVER invent fake hospital study or grandiose transformation pitches in rewrites—coach me to stay humble, honest, and grounded in transferable CCB payment UAT, database/coding rigor, and disciplined evaluation.'
     ].join('\n');
 
     return `# Role: Mock Interviewer — Hospital Information Center Engineer (2027 Campus Recruitment, Batch 1)
