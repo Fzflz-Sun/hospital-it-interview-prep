@@ -21,10 +21,10 @@ window.JD_DATA = {
         en: 'Can you actually write production-ready scripts, query HIS/EMR databases, clean messy clinical datasets, build automated dashboards, or wire up APIs—rather than only talking theory? Hospital IT teams deal daily with SQL reporting, data quality, and system integration.'
       },
       strategy: {
-        zh: '锚定 1 门主力语言（如 Python/Java/C#）+ SQL 数据处理能力；准备 1 个完整“从脏数据到可交付成果”的闭环案例，强调数据准确性校验、性能意识（索引/批处理）和异常兜底。',
-        en: 'Anchor on 1 primary language (e.g., Python/Java/C#) plus strong SQL/Pandas skills. Prepare one end-to-end case showing raw data cleaning, accuracy validation, query optimization, and error handling.'
+        zh: '重点打出你的主力组合「Python (FastAPI / SQLAlchemy) + SQL (PostgreSQL / pgvector) + Java (JUnit 100% 覆盖)」；用 Stuverse 全栈后端建模、智源网页内容监控系统和 UniSocial-Secure 复杂 CSV 持久化作为实打实的工程落地证据。',
+        en: 'Lead with your core stack—Python (FastAPI / SQLAlchemy), SQL (PostgreSQL / pgvector), and Java (JUnit 100% branch coverage)—backed by Stuverse, the BAAI web monitoring system, and UniSocial-Secure.'
       },
-      keywords: ['Python / Java / C#', 'SQL & Window Functions', 'Pandas / ETL', 'BI / Reporting', 'REST API / Debugging']
+      keywords: ['Python / Java / SQL', 'FastAPI & PostgreSQL', 'pgvector', 'Docker / CI-CD', 'JUnit Testing']
     },
     {
       id: 'req2',
@@ -41,10 +41,10 @@ window.JD_DATA = {
         en: 'This is the sharpest differentiator in the JD! Hospitals do not need you to pre-train foundation models from scratch—they need engineers who use PyTorch, HuggingFace, LangChain, vLLM/Ollama to rapidly prototype, benchmark accuracy/hallucination/latency, enforce local data privacy, and prove clinical value.'
       },
       strategy: {
-        zh: '用「需求界定 → 数据脱敏与构建 → 主流框架原型搭建（如私有化 RAG / 临床文本结构化）→ 量化评测指标（召回率/幻觉率/时延/医生盲评）→ 人工复核闭环」五步法来回答，直接拉满专业感。',
-        en: 'Answer with a 5-step PoC framework: Clinical Problem Scoping → De-identified Dataset → Prototype via Mainstream Stack (e.g., on-prem RAG / clinical NLP) → Quantitative & Clinician Evaluation (Recall, Hallucination, Latency) → Human-in-the-Loop Safety Gate.'
+        zh: '用双王牌证明你“懂原理、会搭原型、会严谨评测”：① Stuverse 的 sentence-transformers + PostgreSQL pgvector 向量检索实战（极易迁移到医院私有化 RAG）；② NanoGPT 数据配比与误差分析 + Flow Matching 多维控制变量对比实验（展示超越“调包侠”的严谨验证方法论）。',
+        en: 'Pair two proof points: (1) Stuverse’s sentence-transformers + PostgreSQL pgvector retrieval pipeline (maps cleanly to on-prem hospital RAG), and (2) NanoGPT corpus mixing/error analysis + Flow Matching controlled benchmarks across D=2/8/32.'
       },
-      keywords: ['PyTorch / HF', 'LangChain / RAG', 'vLLM / Ollama On-Prem', 'Hallucination Eval', 'PoC → Pilot']
+      keywords: ['PyTorch & HF Datasets', 'sentence-transformers', 'pgvector RAG', 'NanoGPT & Flow Matching', 'Controlled Eval']
     },
     {
       id: 'req3',
@@ -61,8 +61,8 @@ window.JD_DATA = {
         en: 'Hospital workflows are deeply complex. Interviewers test whether you can rapidly learn unfamiliar clinical workflows, isolate root causes under pressure ("outpatient system is lagging"), and translate clinical pain points into clear technical specs without jargon.'
       },
       strategy: {
-        zh: '用 STAR 法则准备 2 个硬核案例：① 快速自学陌生技术/业务并在短时间内交付；② 面对模糊反馈或突发故障，通过“先止血恢复 → 复现定位 → 根因修复 → 预防沉淀”化解危机。',
-        en: 'Prepare two crisp STAR stories: (1) rapidly mastering an unfamiliar domain/tool to deliver under deadline; (2) resolving a vague user complaint or sudden incident via Stabilize → Isolate → Fix → Prevent.'
+        zh: '这是你的绝对强项！用「英语本科+2年建行一线→ANU 计算机硕士」证明超强跨界学习力；用「智源 FlagOS/国创中心跨部门推进 + 非洲联盟外籍专家接待」及「建行跨行支付测试验收与业务梳理」证明顶级沟通与落地排障能力。',
+        en: 'Your standout edge! Prove rapid learning via your transition from English/Banking to an ANU Master of Computing, and prove communication/troubleshooting via BAAI cross-department projects and CCB cross-bank payment UAT.'
       },
       keywords: ['STAR Method', 'Root-Cause Isolation', 'Clinical Translation', 'Fast Onboarding', 'Structured Thinking']
     },
@@ -81,8 +81,8 @@ window.JD_DATA = {
         en: 'In a hospital, IT is a life-critical service backbone—downtime directly impacts patient care. Panels look for genuine empathy for stressed doctors/nurses, accountability during 24/7 emergencies, and blame-free collaboration across clinical departments and external vendors.'
       },
       strategy: {
-        zh: '切忌流露“写代码高人一等、讨厌接客服/运维活”的傲慢；主动表达对医疗公益价值与患者安全的敬畏，强调“先把医生的问题解决好，再一起优化流程”的协作观。',
-        en: 'Never sound dismissive of support/ops work. Show genuine respect for patient safety and frontline clinicians, emphasizing "resolve the clinical bottleneck first, then partner to prevent recurrence."'
+        zh: '亮出你远超纯校招生的成熟职场服务底色：建行 2 年一线客户服务（开立千余养老金账户、千万级产品与日常高频查询处理）+ 智源开发监控系统主动保障部门效率，展现“真诚共情、扛得住急事、不推诿”的靠谱气质。',
+        en: 'Highlight your proven real-world service maturity: 2 years serving frontline clients at CCB (1,000+ pension accounts, high-trust communication) plus proactively building BAAI’s monitoring tool to protect team efficiency.'
       },
       keywords: ['Clinical-First Mindset', '7×24 Continuity', 'Empathy', 'Vendor Collaboration', 'Accountability']
     },
@@ -101,14 +101,15 @@ window.JD_DATA = {
         en: 'Tests whether you genuinely understand the hospital digital ecosystem (HIS, EMR, LIS, PACS, CDR, interoperability standards, privacy & MLPS 2.0 compliance) rather than mass-applying blindly.'
       },
       strategy: {
-        zh: '有医疗经历则深挖业务指标与合规细节；若暂无医院实习，绝不心虚！主动展示你对医院核心系统架构的调研、用公开医疗数据集（如 MIMIC / CMeEE / 临床指南）做过的 AI 验证 Demo，证明极强的岗位匹配度与上手速度。',
-        en: 'If you have HIT experience, highlight clinical metrics and compliance. If not, never apologize—bridge the gap by showing crisp knowledge of HIS/EMR/CDR architecture plus a hands-on PoC built on public medical datasets (e.g., clinical guidelines, MIMIC, CMeEE).'
+        zh: '坦诚暂无直接医院实习，但精准打出“强合规高可用行业迁移”王牌：建行跨行支付金融系统与医院 HIS 同属 7×24 强监管民生核心系统，叠加你已补齐的 HIS/EMR/CDR/等保2.0/PHI 脱敏认知和 pgvector 私有化验证能力，上手极快。',
+        en: 'Be candid about lacking direct hospital internships while playing your ace card: CCB’s regulated 24/7 cross-bank payment UAT transfers directly to mission-critical HIS workflows, reinforced by your HIS/EMR/CDR/MLPS 2.0 study and pgvector skills.'
       },
       keywords: ['HIS / EMR / LIS / PACS', 'CDR & ESB', 'HL7 / FHIR / DICOM', 'MLPS 2.0 & PHI Privacy', 'EMR Grading']
     }
   ],
 
   tracks: [
+    { id: 'resume_deep', name: { zh: '简历与项目深挖', en: 'Resume & Projects' }, req: 'req2', icon: '★' },
     { id: 'code_data', name: { zh: '编程与数据工具', en: 'Coding & Data' }, req: 'req1', icon: '⌘' },
     { id: 'ai_poc', name: { zh: 'AI 框架与应用验证', en: 'AI Frameworks & PoC' }, req: 'req2', icon: '✦' },
     { id: 'hit_domain', name: { zh: '医疗信息化领域', en: 'Healthcare IT Domain' }, req: 'req5', icon: '✚' },
@@ -120,40 +121,40 @@ window.JD_DATA = {
   sprintPlan: [
     {
       step: '01',
-      title: { zh: '打磨 1 分钟 + 3 分钟中英文自我介绍', en: 'Polish 1-Min & 3-Min Bilingual Self-Intro' },
+      title: { zh: '背熟量身定制的 1.5 分钟中英文自我介绍', en: 'Master Your Personalized Bilingual Self-Intro' },
       desc: {
-        zh: '按「背景标签 → 编程/数据硬实力 → AI 应用验证案例 → 对医院信息化的理解与动机」四段式准备，开口流畅不背稿。',
-        en: 'Structure in 4 beats: Education → Coding/Data Depth → AI PoC Project → Passion for Healthcare IT & Patient Impact.'
+        zh: '把「ANU 计算机硕士 + 智源实习 + 建行跨行支付验收与一线服务 + 英语专八」串成逻辑闭环，让面试官一听就记住你。',
+        en: 'Connect ANU Master of Computing, BAAI internship, CCB payment UAT & client service, and TEM-8 English into one memorable narrative.'
       },
       actionTab: 'questions',
       actionFilter: 'bilingual_intro'
     },
     {
       step: '02',
-      title: { zh: '背熟 1 个“王牌 AI 应用验证”完整闭环', en: 'Master 1 Flagship AI PoC Case End-to-End' },
+      title: { zh: '攻克 10 道个人简历与项目专属深挖题', en: 'Nail All 10 Resume & Project Deep-Dive Questions' },
       desc: {
-        zh: '把你的核心项目改造成“问题→数据→主流框架原型→量化指标/幻觉评测→安全合规与落地建议”的叙事，能扛住 3 轮连续追问。',
-        en: 'Reframe your best AI/data project around Problem → Data → Framework PoC → Quantitative Evaluation → Privacy & Clinical Guardrails.'
+        zh: '提前练透 Stuverse (pgvector)、NanoGPT/Flow Matching、智源网页监控与建行跨行支付系统验收的连环追问，做到滴水不漏。',
+        en: 'Rehearse tough follow-ups on Stuverse (pgvector), NanoGPT/Flow Matching, BAAI monitoring tool, CCB UAT, and your cross-domain transition.'
       },
       actionTab: 'questions',
-      actionFilter: 'ai_poc'
+      actionFilter: 'resume_deep'
     },
     {
       step: '03',
       title: { zh: '30 分钟速通医院 IT 全景图与 24 张术语卡', en: '30-Min Mastery of Hospital IT Map & 24 Terms' },
       desc: {
-        zh: '搞清 HIS/EMR/LIS/PACS/CDR 的关系、HL7/FHIR 标准、等保 2.0 与数据脱敏，即使没去过医院实习也能聊得像“半个圈内人”。',
-        en: 'Know how HIS, EMR, LIS, PACS, ESB, and CDR connect, plus HL7/FHIR, MLPS 2.0, and PHI de-identification so you speak the hospital language.'
+        zh: '把你熟悉的银行支付系统验收思维对接到 HIS/EMR/LIS/PACS/CDR、HL7/FHIR、等保 2.0 与 PHI 脱敏，聊出“圈内人”质感。',
+        en: 'Map your banking system UAT experience onto HIS/EMR/LIS/PACS/CDR, HL7/FHIR, MLPS 2.0, and PHI de-identification.'
       },
       actionTab: 'domain',
       actionFilter: null
     },
     {
       step: '04',
-      title: { zh: '做 2 场全真模拟 + 用 AI Prompt 实战追问', en: 'Run 2 Live Mocks + AI Multi-Turn Stress Test' },
+      title: { zh: '做 2 场全真模拟 + 用定制 AI Prompt 高压追问', en: 'Run 2 Mocks + Personalized AI Stress Test' },
       desc: {
-        zh: '先在本站完成 1 场标准综合面和 1 场技术深挖面，再复制「AI 对练 Prompt」给 AI 做语音/文字高压追问并迭代弱项。',
-        en: 'Complete 1 Standard + 1 Tech Deep-Dive mock here, then paste the AI Prompt into your favorite AI for rigorous multi-turn follow-ups.'
+        zh: '先刷「简历项目深挖面」+「标准综合面」，再复制已预填你个人画像的 AI Prompt 开启语音/文字高压追问。',
+        en: 'Complete the Resume Deep-Dive & Standard Panel mocks, then paste the pre-configured AI Prompt for multi-turn voice/text drills.'
       },
       actionTab: 'prompt',
       actionFilter: null

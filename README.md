@@ -14,8 +14,8 @@
 ## ✨ Key Features
 - **True Tri-Mode Bilingual UI**: Switch instantaneously between `中文`, `中英双语 (Dual)`, and `English` + Dark/Light theme.
 - **JD Breakdown & Readiness Dashboard**: 5-dimension mastery tracker, interviewer intent analysis, and a 4-step pre-interview sprint plan.
-- **30 High-Frequency Bilingual Interview Questions**: Searchable by track, JD requirement, and status; includes interactive scoring checklists, timed practice pad, Web Speech voice-to-text dictation, revealable model answers, follow-up probes, red-flag warnings, and one-click AI critique prompt export.
-- **Live Mock Interview Simulator**: 4 presets (Standard Panel, Tech & AI Deep-Dive, Clinical Scenarios, English Drill) with countdown timers, follow-up triggers, self-ratings, and full-session AI panel debrief export.
+- **40 High-Frequency Bilingual Interview Questions (incl. 10 Resume & Project Deep-Dives)**: Searchable across 7 tracks (Resume & Projects, Coding & Data, AI Frameworks & PoC, Healthcare IT Domain, Troubleshooting & Ops, Service & Teamwork, Bilingual Intro & English Q&A), with scoring checklists, timed practice pad, voice dictation, personalized model answers, follow-up probes, and one-click AI critique export.
+- **Live Mock Interview Simulator**: 5 presets (Resume & Project Deep-Dive, Standard Panel, Tech & AI Deep-Dive, Clinical Scenarios, English Drill) with countdown timers, follow-up triggers, self-ratings, and full-session AI panel debrief export.
 - **Healthcare IT × AI Reference Hub**: Interactive 4-layer hospital IT architecture diagram, 24 bilingual flashcards, and 3 technical templates (Hospital SQL Window Functions, Python PHI De-Identification, On-Premise Medical RAG PoC Blueprint).
 - **AI Mock Interview Prompt Studio** (`AI_INTERVIEW_PROMPT.md`): Customize language, panel persona, difficulty, and your own tech stack/projects, then one-click copy or download `.md` to practice live with Gemini, ChatGPT, Claude, or DeepSeek.
 

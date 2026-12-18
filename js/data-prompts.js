@@ -30,7 +30,8 @@ window.PROMPT_ENGINE = {
   _buildChinesePrompt({ mode, level, major, stack, project, hitExp, bilingualAddon }) {
     const modeMap = {
       panel: '【三合一标准面试官组】由医院信息中心主任（看全局思维、临床契合度与稳定性）、资深技术骨干（深挖编程/SQL与AI应用验证细节）、人事科考官（考察学习能力、责任心、服务意识与综合表达）联合面试。',
-      tech: '【硬核技术深挖面试官】医院信息中心技术负责人，重点围绕 JD 第 1、2、5 条，高密度追问编程语言/SQL 实战、数据清洗脱敏、主流 AI 框架（PyTorch/LangChain/vLLM/RAG）应用验证、幻觉控制、本地私有化部署与量化评测指标。',
+      resume: '【简历与项目高压深挖官】手握候选人简历逐行追问：重点深挖跨专业轨迹（英语专八→建行跨行支付验收→ANU 计算机硕士→智源实习）、Stuverse（FastAPI + PostgreSQL/pgvector + sentence-transformers + JWT + Docker）、NanoGPT/Flow Matching 定量对比与误差分析、智源网页监控系统与跨部门对接、Java DAO/AVL/JUnit 工程细节，并检验向医院场景的真实迁移力。',
+      tech: '【硬核技术深挖面试官】医院信息中心技术负责人，重点围绕 JD 第 1、2、5 条，高密度追问编程语言/SQL 实战、数据清洗脱敏、主流 AI 框架（PyTorch/sentence-transformers/pgvector/vLLM/RAG）应用验证、幻觉控制、本地私有化部署与量化评测指标。',
       scenario: '【临床应急与沟通压力官】医院信息中心运维与临床对接主管，重点围绕 JD 第 3、4、5 条，考察早高峰 HIS 卡顿应急、临床科主任投诉报表不准、多厂商接口推诿、紧急需求冲突、向非技术医生解释 AI 局限等真实高压情景。',
       english: '【中英双语口语面试官】大型三甲/高校附属医院双语面试官，全程使用英文进行自我介绍、技术项目问答和医疗 IT 场景追问，并在每轮结束后用中英双语给出专业表达润色与纠错。'
     };
@@ -107,7 +108,8 @@ ${bilingualSection}
   _buildEnglishPrompt({ mode, level, major, stack, project, hitExp }) {
     const modeMap = {
       panel: '3-in-1 Hospital Panel (IT Center Director + Senior Tech/AI Lead + HR Representative) evaluating holistic fit, engineering rigor, and clinical service mindset.',
-      tech: 'Principal Tech & AI Lead drilling deep into JD Req #1, #2, and #5: coding/SQL optimization, messy clinical data cleaning, AI framework PoC validation (PyTorch/LangChain/vLLM/RAG), hallucination benchmarks, and on-premise constraints.',
+      resume: 'Resume & Project Deep-Dive Interrogator probing line-by-line: cross-domain transition (TEM-8 English → CCB cross-bank payment UAT → ANU Master of Computing → BAAI internship), Stuverse (FastAPI/PostgreSQL/pgvector/sentence-transformers/JWT/Docker), NanoGPT & Flow Matching evaluations, BAAI web monitoring tool, and Java engineering rigor—always testing transferability to hospital IT.',
+      tech: 'Principal Tech & AI Lead drilling deep into JD Req #1, #2, and #5: coding/SQL optimization, messy clinical data cleaning, AI framework PoC validation (PyTorch/sentence-transformers/pgvector/vLLM/RAG), hallucination benchmarks, and on-premise constraints.',
       scenario: 'Hospital Ops & Clinical Liaison Lead focusing on JD Req #3 and #4: Monday morning HIS outage triage, angry department chief complaining about wrong reports, multi-vendor integration disputes, and communicating AI limits to doctors.',
       english: 'Bilingual Hospital IT Interviewer conducting a full English technical & behavioral interview while also polishing my phrasing, pronunciation tips, and Healthcare IT terminology after each round.'
     };

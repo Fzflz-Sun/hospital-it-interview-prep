@@ -24,8 +24,8 @@ window.QUESTIONS_DATA = [
       { zh: '主动关联医院场景：说明该能力如何直接迁移到医院报表、数据治理或 AI 预处理', en: 'Bridge to hospital IT: explain how this transfers to hospital reporting, ETL, or AI data prep' }
     ],
     answer: {
-      zh: '我最熟练的是 Python 和 SQL，日常数据分析与原型开发会配合 Pandas、FastAPI 和常见关系型数据库使用。在之前的项目中，团队每周需要汇总来自 4 个不同导出源的业务记录，原本靠人工 Excel 清洗核对要花近半天，还容易因字段格式不一出错。我用 Python + Pandas 写了一套自动化 ETL 校验脚本，先做主键去重、时间格式标准化与空值规则检查，再写入 MySQL 并用 SQL 窗口函数生成汇总指标，最后增加异常日志告警和校验报表。上线后把每周 4 小时的手工处理压缩到 2 分钟内，数据一致性错误归零。放到医院信息中心场景里，这套“标准化清洗 + 自动化校验 + SQL 汇总”的能力可以直接用来支撑临床科研数据提取、院内运营报表和 AI 验证前的数据准备工作。',
-      en: 'My strongest stack is Python and SQL, paired with Pandas, FastAPI, and relational databases. In a recent project, my team spent nearly half a day every week manually reconciling records exported from four inconsistent sources in Excel. I built an automated Python/Pandas ETL and validation script that normalized timestamps, deduplicated primary keys, flagged missing or out-of-range fields, loaded clean tables into MySQL, and computed summary metrics via SQL window functions with automated error logging. It cut a 4-hour manual workflow down to under 2 minutes with zero reconciliation errors. In a hospital information center, this exact discipline translates directly to clinical reporting, data quality audits, and preparing reliable datasets for AI PoC validation.'
+      zh: '我最熟练的是 Python、Java 和 SQL，日常后端开发、数据处理与 AI 原型验证主要用 FastAPI、SQLAlchemy、PostgreSQL（含 pgvector）以及 Docker。最具代表性的落地案例有两个：一是在全栈平台 **Stuverse** 中，我基于 FastAPI + PostgreSQL + SQLAlchemy 设计了覆盖账户、帖子、机会、消息与屏蔽的多实体关系模型，结合 JWT 与密码哈希保障接口安全，并用 sentence-transformers 生成用户画像向量配合 pgvector 做相似度检索，整个项目用 Docker Compose、Makefile、环境变量和 health check 实现一键容器化部署；二是在**北京智源人工智能研究院**实习期间，我独立开发了一套网页内容监控系统，自动抓取并筛选高价值动态推送给部门，切实提升了团队日常运行效率。此外在 Java 项目 GenericLink-Java 中，我还用前瞻指针把批量去重从 O(N²) 优化到 O(N)，并用 JUnit 5 做到 100% 分支覆盖。这些“数据建模 + 自动化工具 + 工程质控”的功底，正好可以无缝支撑医院信息中心的报表开发、接口维护与 AI 应用验证。',
+      en: 'My strongest languages are Python, Java, and SQL, paired with FastAPI, SQLAlchemy, PostgreSQL (with pgvector), and Docker. Two concrete end-to-end projects illustrate this: first, in **Stuverse**, I designed a multi-entity relational schema in PostgreSQL/SQLAlchemy and built RESTful APIs in FastAPI with JWT/password-hash auth, integrating `sentence-transformers` embeddings and `pgvector` similarity search, all containerized via Docker Compose, Makefile, and health checks. Second, during my internship at **BAAI (Beijing Academy of Artificial Intelligence)**, I developed a web content monitoring system that automatically tracked and pushed high-value updates to improve team efficiency. On the Java side, in **GenericLink-Java**, I optimized batch duplicate removal from O(N²) to O(N) using a lookahead pointer and reached 100% JUnit 5 branch coverage. Together, these database, automation, and testing habits transfer directly to hospital reporting, integration scripts, and AI validation.'
     },
     followUps: [
       { zh: '如果数据量从几万行涨到几千万行，你这套 Pandas 脚本内存爆了怎么办？', en: 'What if the dataset scales from 50k rows to 50M rows and Pandas runs out of memory?' },
@@ -126,8 +126,8 @@ window.QUESTIONS_DATA = [
       { zh: '建立自动化质控断言与血缘记录：保留原始层（Raw）→清洗层（Clean），每步输出质控报告，确保可追溯', en: 'Automated QA & lineage: preserve Raw → Clean layers with schema assertions and audit logs for full traceability' }
     ],
     answer: {
-      zh: '处理复杂脏数据时，我的原则是“先画像、分规则、保溯源、不盲目填补”。拿到数据先用 Python/SQL 做全面探查，摸清缺失率、重复主键和值域分布。清洗时分三层：第一层做结构与单位标准化，比如统一时间戳、把不同仪器的检验单位做换算、将院内历史别名映射到标准编码表；第二层做逻辑与范围校验，比如出院时间早于入院时间、体温 370℃ 这类明显录入错误要单独隔离并反馈源系统，而不是直接静默删掉；第三层特别注意医疗语义下的缺失值——很多时候某项检验为空是因为临床上没必要查，如果盲目用均值填充反而会误导后续统计或 AI 模型，通常保留缺失标记或与业务方确认。整个过程坚持“原始数据只读留痕”，所有清洗规则代码化并输出每批次的质控报告，确保任何异常都能追溯。',
-      en: 'My principle for messy data is: profile first, apply explicit rules, preserve lineage, and never impute blindly. I begin with Python/SQL profiling to measure missing rates, duplicate keys, and value distributions. Then I clean in layers: first standardize formats, units, and local-to-standard code mappings; second run logical sanity checks (like discharge before admission or impossible vitals like 370°C), quarantining anomalies with a log rather than silently dropping them; third treat clinical missingness cautiously—an unrecorded lab test often carries clinical meaning, so blind mean-imputation can distort models. Finally, I keep raw data immutable, version all cleaning rules in code, and emit an automated data-quality report per run.'
+      zh: '我在处理复杂文本和结构化脏数据方面有两个直接实践：一是在 **NanoGPT** 语料实验中，把 ROCStories、TinyStories、WritingPrompts 等异构数据集清洗并统一成 `train.bin / val.bin` 时，发现数据分布不均和脏文本会直接导致模型重复生成与过拟合；二是在 **UniSocial-Secure** 的 CSV 持久化模块中，专门处理过分隔符冲突、转义字符、空字段和多行文本等边界脏输入，并用 JUnit 覆盖了典型与异常用例。迁移到医疗数据时，我同样会坚持“先画像、分规则、保溯源、不盲目填补”：先用 Python/SQL 探查缺失率、重复主键和值域；再分层做格式/单位标准化、院内别名到 ICD-10 映射以及逻辑范围校验（如体温 370℃ 或出院早于入院要单独隔离留痕而非静默删除）；同时尊重医疗缺失值的临床语义，绝不盲目均值填充，所有原始层只读留痕、清洗脚本版本化并输出每批质控报告。',
+      en: 'I have tackled messy structured and text data in two concrete projects: in my **NanoGPT** experiments, I built the preprocessing pipeline converting heterogeneous corpora (ROCStories, TinyStories, WritingPrompts) into clean `train.bin / val.bin` files and saw firsthand how noisy mixes cause repetition and overfitting; in **UniSocial-Secure**, I built a CSV persistence module handling delimiter collisions, escape characters, empty fields, and multiline text validated by JUnit boundary tests. For medical data, I apply the same rigor: profile missingness and duplicates first, normalize formats/units and map local codes to ICD-10, quarantine impossible values (e.g., 370°C temp or discharge before admission) with logs rather than silently dropping rows, and never blindly mean-impute clinically meaningful missing labs.'
     },
     followUps: [
       { zh: '对于大段非结构化的医生自由文本病历，你会用什么方法抽取关键字段？', en: 'How would you extract structured fields from free-text clinical notes?' }
@@ -159,8 +159,8 @@ window.QUESTIONS_DATA = [
       { zh: '可交接性：写清 README、结构化日志、关键监控指标，方便团队其他工程师维护', en: 'Maintainability: structured logs, clear README, and health-check heartbeat so teammates can operate it easily' }
     ],
     answer: {
-      zh: '对于院内工具，我更追求“简单稳健、好排错、好交接”而不是过度设计。我会拆成四个清晰模块：数据采集层（通过只读视图或标准接口限流分页拉取，避免给业务系统施压）、规则比对层（配置化定义对账字段和允许误差）、告警与留痕层（发现差异先落库记录再按等级推送企业微信/钉钉/邮件，并做去重防刷屏）以及调度监控层（加任务心跳监控，防止脚本静默挂掉没人知道）。工程细节上，严格做到敏感配置不写死在代码里、任务支持按日期幂等重跑、每条差异都附带可定位的单据号和完整日志，并附上简明文档方便同事维护。',
-      en: 'For internal hospital tooling, I prioritize reliability, observability, and maintainability over over-engineering. I would structure it into four clean modules: rate-limited read-only extractors, a configurable reconciliation engine, an audit store with deduplicated alerts (avoiding alert fatigue), and a scheduled runner with a dead-man’s-switch heartbeat so silent failures get caught immediately. Credentials stay outside source code via environment variables, jobs are idempotent by date range for safe reruns, and every alert includes actionable record IDs plus clear runbooks for teammates.'
+      zh: '我之前在**北京智源人工智能研究院**实习时就独立开发过一套面向部门的「网页内容监控系统」，用于自动监测目标信息变更并精准推送高价值动态；同时在 **Stuverse** 项目里也落地了 Docker Compose、环境变量隔离和 `health check` 工程实践。如果要给医院写一套跨系统定时对账或异常监控工具，我会坚持“简单稳健、好排错、好交接”：拆分为四个清晰模块——① 只读限流采集层（通过 CDR 只读库或标准接口分页拉取，绝不拖垮在线 HIS）；② 规则比对层（配置化定义对账字段和容差，类似我在 UniSocial-Secure 里把业务访问与存储解耦的 DAO 思路）；③ 告警与留痕层（差异先落 PostgreSQL 审计表，按严重级去重推送并附带精确单据号）；④ 容器化与健康监测层（Docker 部署、密钥走环境变量、加任务心跳 health check 防止半夜静默挂掉）。上线前还会配齐单元测试和简明运维文档，方便信息中心同事接手。',
+      en: 'During my **BAAI** internship, I built a departmental web content monitoring system to track updates and push actionable alerts, and in **Stuverse** I implemented Docker Compose containerization, externalized env configs, and health checks. For an internal hospital reconciliation/alerting tool, I would apply the same lean, resilient design across four modules: (1) rate-limited read-only extractors hitting CDR or replicas so live HIS is never impacted; (2) a decoupled rule-diff engine (mirroring my DAO-layered architecture in UniSocial-Secure); (3) PostgreSQL audit storage with deduplicated, severity-tiered alerts citing exact record IDs; and (4) Dockerized scheduling with secrets in environment variables and a heartbeat health check so silent overnight failures are caught immediately—paired with unit tests and clear handoff docs.'
     },
     followUps: [
       { zh: '如果定时任务本身半夜挂了，怎么确保第二天一早你能发现？', en: 'If the cron job itself crashes overnight, how do you guarantee you notice by morning?' }
@@ -195,8 +195,8 @@ window.QUESTIONS_DATA = [
       { zh: '诚实复盘局限与下一步：说明当前方案边界在哪里、落到医院场景还需要补哪些安全/合规环节', en: 'Honest limitations: boundaries of the PoC and what guardrails are needed for clinical rollout' }
     ],
     answer: {
-      zh: '在主流 AI 框架方面，我平时深度使用 PyTorch 和 HuggingFace 做模型加载、微调与推理评测，在大模型应用验证上用过 LangChain/LlamaIndex 搭配 FAISS/Milvus 做 RAG 原型，也用过 Ollama 和 vLLM 做本地化推理部署。之前我做过一个垂直领域文档智能问答的 PoC 验证：痛点是制度和专业文档多、关键词搜索经常漏检。我先搭了一个最简 Baseline（固定长度切块 + 通用 Embedding + 开源 7B 模型），用自己构建的 100 条真实高频问答测试集跑评测，发现首版准确率只有 68%，主要错在专业术语召回不全和跨段落表格被切碎。随后我做了三轮针对性优化：一是按章节标题结构化切块并保留表格完整；二是升级为“向量检索 + BM25 关键词混合检索 + Rerank 重排”；三是在 Prompt 中强制要求“仅依据检索片段作答并标注出处，检索不到直接拒答”。最终测试集准确率和引用溯源率提升到 91%，单次响应控制在 2.5 秒内。这段经历让我深刻体会到：AI 应用验证的核心不是盲目追最大模型，而是用小成本快速建立评测集、精准定位瓶颈并迭代。',
-      en: 'Across mainstream AI frameworks, I work hands-on with PyTorch and HuggingFace for model loading, fine-tuning, and evaluation, LangChain/LlamaIndex with FAISS/Milvus for RAG prototyping, and vLLM/Ollama for local serving. In a domain document QA PoC I built, keyword search kept missing specialized terminology. I started with a lean baseline (fixed chunking + general embeddings + local 7B LLM) and benchmarked it against a 100-question evaluation set. Initial accuracy was only 68% due to missed jargon and broken tables. I iterated in three steps: structure-aware chunking preserving tables, hybrid retrieval (dense vector + BM25 + cross-encoder reranking), and strict citation-grounded prompting with explicit abstention when evidence is absent. Accuracy and grounded citation rate rose to 91% with 2.5s latency. The big takeaway I bring to hospital IT is that real AI validation is driven by disciplined evaluation sets and failure analysis—not chasing model hype.'
+      zh: '我在主流 AI 框架上的实践覆盖“应用层向量检索原型”和“底层模型训练与严谨对比验证”两个层面，主力工具是 **PyTorch、Hugging Face Datasets、sentence-transformers、nanoGPT** 以及 **PostgreSQL + pgvector**。具体有两个典型验证案例：一是在全栈项目 **Stuverse** 中，为了解决学生机会和人脉分散难以精准匹配的问题，我引入 `sentence-transformers` 将用户技能、兴趣与背景编码为语义向量，存入 `PostgreSQL pgvector` 并在 FastAPI 后端封装相似度检索接口，快速完成了智能推荐原型的工程验证——而且这套“关系库+向量一体化”架构非常轻量，极适合迁移到医院做私有化知识库 RAG。二是在 **NanoGPT 故事生成与 Flow Matching 生成模型**实验中，我系统实践了“数据预处理 → 超参/数据配比对比 → 定量评估（Loss/Perplexity）→ 误差分析”的完整验证方法：在 NanoGPT 里通过混合 ROCStories、TinyStories 和 WritingPrompts 定位出数据配比对过拟合与重复生成的影响；在 Flow Matching 里系统对比 `x-prediction / v-prediction` 与不同 loss 在 D=2/8/32 维下的稳定性，用可视化与定量数据得出 `x-prediction` 在高维更稳的结论。这两段经历让我既能快速搭出可交互的 AI 原型，又懂得用严谨的控制变量实验和误差分析去验证真实效果，而不是停留在跑通 Demo。',
+      en: 'My AI framework experience spans both application-level retrieval prototypes and rigorous model experimentation, centered on **PyTorch, Hugging Face Datasets, sentence-transformers, nanoGPT**, and **PostgreSQL + pgvector**. First, in **Stuverse**, I built a semantic matching PoC by encoding user profiles with `sentence-transformers`, storing embeddings in `PostgreSQL pgvector`, and exposing FastAPI retrieval endpoints—a lean single-database architecture that translates smoothly to on-premise hospital RAG. Second, in my **NanoGPT & Flow Matching** projects, I executed disciplined end-to-end validation: preprocessing multi-source corpora (`ROCStories`, `TinyStories`, `WritingPrompts`), tracking Loss and Perplexity, diagnosing failure modes like repetition and narrative drift, and running controlled comparisons of `x-prediction` vs. `v-prediction` across D=2, 8, and 32 dimensions to verify why `x-prediction` stabilizes better in higher dimensions. Together, they prove I can both build practical prototypes fast and evaluate them scientifically rather than relying on vibes.'
     },
     followUps: [
       { zh: '你刚才提到的 100 条评测集是怎么构建的？怎么避免“自己出题自己考”导致虚高？', en: 'How did you build that 100-item evaluation set without leaking biases or overfitting to your own test cases?' },
@@ -230,8 +230,8 @@ window.QUESTIONS_DATA = [
       { zh: '5. 灰度试点与反馈闭环：小范围科室试用 + 点赞/纠错收集 + 知识库定时更新机制', en: '5. Pilot & feedback loop: narrow-department pilot, thumbs-up/down error logging, and versioned doc refresh pipeline' }
     ],
     answer: {
-      zh: '我会分五个阶段来做这个 PoC 验证。第一是收敛切入点：先挑 1-2 个痛点最明显、风险可控的文档域，比如医保结算政策和院感/护理制度，避开高风险直接开处方场景，并明确标注“辅助查询、以原文为准”。第二是文档预处理与元数据治理：医院文件很多是带复杂表格的 PDF 甚至扫描件，我会做好版面解析和表格结构化，并且给每个切片打上“文档名称、版本号、生效时间、适用科室”元数据——这点极其重要，能防止模型把 3 年前作废的医保条款检索出来。第三是搭私有化原型：在院内服务器用 vLLM/Ollama 部署开源中文大模型，检索端用“向量 + BM25 混合检索 + Rerank”，因为医疗和医保包含大量精确编码和专有名词，纯向量容易漏检；生成端强约束模型必须附带原文条款链接，检索证据不足时明确拒答。第四是构建评测集定量验证：拉医保办/医务科整理 80-100 个真实高频问题和陷阱题（无答案题），分别评估检索召回率、生成忠实度、幻觉率和时延。第五是小范围试点：达标后先在 1-2 个科室灰度开放，通过纠错按钮持续迭代文档切分和 Prompt，产出完整验证报告供领导决策是否正式推广。',
-      en: 'I would run the PoC in five phases. First, narrow the scope to high-pain, lower-clinical-risk domains such as insurance reimbursement rules and hospital SOPs, clearly framed as reference support. Second, govern document ingestion: parse multi-column PDFs and tables cleanly, and attach metadata like version number, effective date, and department—vital so outdated insurance policies never resurface. Third, build an on-premise prototype using vLLM/Ollama with hybrid retrieval (vector + BM25 + reranker), since exact policy codes and medical terms often fail pure dense search, and enforce clause-level citations plus explicit abstention when evidence is missing. Fourth, benchmark quantitatively with 80–100 real questions plus unanswerable traps curated with domain staff, tracking Recall@K, faithfulness, hallucination rate, and latency. Fifth, run a small pilot with feedback buttons and produce an evidence-backed go/no-go report.'
+      zh: '我会结合我在 **Stuverse** 里实践过的 `FastAPI + PostgreSQL + pgvector + sentence-transformers + Docker` 轻量架构，分五步推进院内 RAG 应用验证。第一是收敛切入点：先挑痛点明确、风险可控的医保政策与院内制度 SOP，明确定位“辅助查证、以原文为准”。第二是文档治理与版本元数据：做好多栏 PDF 和医保表格解析，并在 PostgreSQL 元数据表中强制记录“文档名称、版本号、生效日期、是否作废”，从底层杜绝过期医保条款被检索出来。第三是搭低运维私有化原型：直接复用 **PostgreSQL + pgvector** 一库搞定关系型权限过滤、全文关键词检索（BM25/FTS）与 `sentence-transformers` 向量相似度检索，再配合 Rerank 和院内私有化部署的开源大模型（Ollama 快速验证 / vLLM 支撑并发），通过 FastAPI + JWT/RBAC 暴露内网接口，强制逐句附原文条款溯源并在无依据时明确拒答。第四是像我做 NanoGPT/Flow Matching 对比实验那样建立定量评测集：拉医保办/医务科沉淀 80-100 条真实问题与无答案陷阱题，系统对比不同切块与检索配比的 Recall@K、忠实度、幻觉率与首字延迟。第五是灰度试点：先在 1-2 个科室容器化部署试用，收集纠错反馈并输出数据支撑的验证报告。',
+      en: 'Drawing directly on the `FastAPI + PostgreSQL + pgvector + sentence-transformers + Docker` stack I built in **Stuverse**, I would run this PoC in five steps. First, scope safely to high-pain, lower-risk domains like insurance rules and hospital SOPs framed strictly as cited decision support. Second, govern ingestion and metadata: parse complex tables cleanly and store `version`, `effective_date`, and `status=ACTIVE` in PostgreSQL so expired insurance clauses are filtered out at query time. Third, build a lean on-premise stack: use **PostgreSQL + pgvector** to unify RBAC filtering, full-text keyword matching, and `sentence-transformers` dense vector search without extra vector-DB ops overhead, add a reranker plus a local LLM via Ollama/vLLM behind a FastAPI + JWT intranet service, and enforce clause-level citations with explicit abstention. Fourth, apply the controlled benchmarking mindset from my NanoGPT/Flow Matching work: evaluate 80–100 real questions plus unanswerable traps across chunking/retrieval variants on Recall@K, faithfulness, hallucination rate, and latency. Fifth, run a narrow clinic pilot and deliver an evidence-backed go/no-go report.'
     },
     followUps: [
       { zh: '如果一份医保政策下个月更新了新版本，旧文档怎么处理才不会干扰回答？', en: 'When an insurance policy is revised next month, how do you prevent stale chunks from polluting answers?' },
@@ -297,8 +297,8 @@ window.QUESTIONS_DATA = [
       { zh: '对比验证量化损失：在同套医疗测试集上实测 FP16 vs INT8/INT4 的精度衰减、首字延迟（TTFT）和并发吞吐量', en: 'Benchmark quantization trade-offs: measure accuracy drop, TTFT, and throughput on the same hospital eval set across FP16 vs. INT8/INT4' }
     ],
     answer: {
-      zh: '在医院算力受限又必须内网私有化的前提下，我的选型原则是“杀鸡不用牛刀、先算显存账、量化要实测”。首先看任务本身：如果只是病历命名实体抽取、文本分类或结构化预测，轻量级 BERT/医学预训练小模型甚至传统机器学习在单卡上就能毫秒级响应，性价比远高于直接上大模型。如果确实需要生成与复杂理解（如 RAG 问答、出院小结起草），我会优先选中文与医疗表现优秀的开源 7B～32B 模型（如 Qwen 系列开源模型），按显卡容量做精确规划：比如单张 24G 卡运行 14B INT4（AWQ/GPTQ）或 7B/8B FP16，同时给长上下文的 KV Cache 留足显存余量。部署工具上，早期快速验证可用 Ollama 几分钟拉起；进入科室多人并发试用验证时切换到 vLLM 或 SGLang，利用 PagedAttention 和连续批处理提高吞吐，并统一暴露本地 OpenAI 兼容接口方便后续平滑切换模型。最后一定在院内测试集上实测量化前后的效果差异、首字延迟（TTFT）和并发极限，把硬件成本和效果账一起写进验证报告。',
-      en: 'Under tight hospital GPU budgets and strict on-prem data residency, I follow three principles: right-size the model, calculate VRAM carefully, and benchmark quantization empirically. First, for NER, triage classification, or tabular prediction, compact biomedical encoders or classical ML run in milliseconds at a fraction of the GPU cost. When generation or RAG reasoning is truly needed, I select strong open-weight 7B–32B models (e.g., Qwen family) sized to available VRAM—accounting for both weights (FP16 vs. AWQ/GPTQ INT4) and KV-cache headroom for long clinical notes. I use Ollama for rapid single-user prototyping and switch to vLLM or SGLang (PagedAttention + continuous batching) behind a standard local OpenAI-compatible API when testing multi-user concurrency. Crucially, I benchmark FP16 vs. quantized accuracy, time-to-first-token (TTFT), and concurrency limits on our evaluation set so leadership sees the real cost-performance trade-off.'
+      zh: '在医院算力受限又必须内网私有化的前提下，我的思路是“任务分级选型 + 精确算显存账 + 容器化轻量部署 + 控制变量实测”。首先不盲目迷信超大参数：如果只是语义检索召回或结构化分类，用我在 **Stuverse** 里跑过的轻量 `sentence-transformers` 配合 `PostgreSQL + pgvector` 或者医学小模型，在 CPU 或单张小显存卡上就能毫秒级运行。如果确实需要生成与复杂理解（如医保问答或出院小结草稿），我会选中文表现优秀的开源 7B～32B 模型并算清显存账：比如单张 24G 卡跑 14B INT4（AWQ/GPTQ）或 7B/8B FP16，同时为长病历上下文的 KV Cache 留足并发余量。工程部署上，我会沿用自己在 Stuverse 中熟悉的 **Docker Compose + FastAPI + 环境变量 + health check** 规范，早期单机快验用 Ollama，进入多医生并发测试切到 vLLM 暴露标准内网 API。最后延续我在 **Flow Matching / NanoGPT** 中做多维参数对比实验的习惯，在同套院内评测集上实测 FP16 与量化模型的准确率损失、首字延迟（TTFT）与并发上限，把“算力成本账”和“效果账”一起写进验证报告。',
+      en: 'Under tight hospital GPU budgets and strict on-prem residency, I combine right-sized selection, explicit VRAM math, Dockerized delivery, and controlled benchmarking. For semantic matching or classification, lightweight `sentence-transformers` with `PostgreSQL + pgvector` (as I built in **Stuverse**) runs cleanly on minimal hardware. When generation is needed, I pick strong open-weight 7B–32B models sized to available VRAM—e.g., 14B AWQ/GPTQ INT4 or 7B–8B FP16 on a 24GB GPU with KV-cache headroom for long charts. I package the service using **Docker Compose, FastAPI, env configs, and health checks**, using Ollama for rapid single-user PoCs and vLLM for multi-clinician load testing behind an intranet API. Borrowing the controlled-experiment rigor from my **NanoGPT & Flow Matching** projects, I benchmark FP16 vs. quantized accuracy, TTFT, and concurrency on the same hospital eval set so leadership sees exact cost-performance trade-offs.'
     },
     followUps: [
       { zh: '医院要求处理长达 1 万字的完整住院病程记录，显存突然 OOM 怎么优化？', en: 'If a full inpatient chart hits 10,000+ tokens and triggers GPU OOM, how do you optimize it?' }
@@ -396,8 +396,8 @@ window.QUESTIONS_DATA = [
       { zh: '人机协同边界：AI 只输出“待核查提醒 + 对应原文依据”或“草稿建议”，医生一键采纳/驳回并留痕，责任主体与签字权始终归属医师', en: 'Human-in-the-loop boundary: AI surfaces highlighted suggestions or drafts with source links; physicians retain sole sign-off authority with full audit trails' }
     ],
     answer: {
-      zh: '以「病历内涵质控」验证为例，我会从合规、架构和人机协同三个层面来设计。首先是数据安全与脱敏：严格走院内审批，从 CDR 抽取历史病历进入隔离的私有化验证沙箱前，先跑一道“正则 + 医学 NER”脱敏脚本，替换姓名、身份证、电话、地址及精确住院号，并保留映射审计权限在安全区。其次是技术验证方案：不会把所有质控都塞给大模型，而是做“规则引擎 + 私有化 LLM”混合架构——像必填项漏填、性别与诊断冲突、入院时间晚于手术时间这类硬逻辑直接用代码秒级拦截；大语言模型专注语义内涵层，比如检查“主诉、查体、辅助检查结果和最终诊断之间是否存在明显矛盾或遗漏”，并输出结构化 JSON（问题类型、原文摘录、修改建议）。评测时除召回率外，我特别盯“精确率（低误报）”，因为频繁误报会让临床医生直接关掉插件。最后在人机协同上，定位清晰为“副驾驶提醒”：医生保存病历时侧边栏轻提示并高亮原文，支持一键采纳或忽略并记录原因，最终签字权与医疗责任严格归属医生。',
-      en: 'Taking EMR quality control as an example, I design around three pillars: compliance, hybrid architecture, and human-in-the-loop UX. First, before historical notes enter our isolated on-prem sandbox, a regex + NER de-identification pipeline scrubs direct and indirect PHI identifiers under approved governance. Second, instead of throwing everything at an LLM, I combine a deterministic rule engine (catching missing fields, gender-diagnosis conflicts, timestamp errors in milliseconds) with a local LLM focused on semantic consistency—checking whether chief complaints, labs, and final diagnoses align—returning structured JSON with quoted evidence. During evaluation, I prioritize high Precision alongside Recall because excessive false alerts cause immediate clinician alert fatigue. Finally, the workflow stays strictly assistive: subtle sidebar prompts with highlighted evidence that doctors can accept or dismiss with one click, preserving full physician sign-off authority and auditability.'
+      zh: '以「病历内涵质控」验证为例，我会从合规脱敏、混合架构和人机协同三个层面设计。首先是前置脱敏与安全边界：走完院内审批从 CDR 取数进入隔离沙箱前，我会借鉴自己在 **UniSocial-Secure** 中开发可扩展文本审查模块（支持敏感词过滤、变体字符识别、整句阻断并通过 JUnit 覆盖边界与误判场景）的思路，构建“正则规则 + 医学 NER”双重脱敏管道，彻底剥离姓名、身份证、电话、地址及精确住院号，并做好脱敏漏检边界测试。其次是“确定性规则 + 私有化 LLM”混合架构：必填项漏填、性别与诊断矛盾、时间先后倒置等硬逻辑用确定性代码秒级拦截；院内私有化 LLM 专注语义内涵核查——比对主诉、查体、辅助检查与最终诊断是否存在逻辑矛盾或遗漏，并输出结构化 JSON（问题类型、原文依据、修改建议）。评测时除召回率外，我特别死盯精确率（低误报）以避免医生因频繁误报关掉工具。最后在人机协同上，定位清晰为“侧边栏副驾驶”：高亮原文方便医生 3 秒复核，支持一键采纳或驳回留痕，最终签字权与医疗责任严格归属医师。',
+      en: 'For an EMR quality-control PoC, I design around pre-pipeline de-identification, hybrid architecture, and clinician-in-the-loop governance. First, before historical records enter an isolated on-prem sandbox, I draw directly on my **UniSocial-Secure** experience—where I built an extensible text-moderation module handling sensitive patterns, variant characters, and boundary/false-positive JUnit tests—to build a dual regex + medical NER PHI scrubber stripping names, IDs, phones, and addresses. Second, I pair a deterministic rule engine (catching missing fields, gender-diagnosis conflicts, timestamp errors in milliseconds) with a local LLM focused on semantic consistency between chief complaints, labs, and diagnoses, outputting structured JSON with quoted evidence. During validation, I enforce high Precision alongside Recall to prevent clinician alert fatigue. Finally, the UX remains strictly assistive: subtle sidebar alerts with highlighted source spans, one-click accept/dismiss audit logging, and 100% physician sign-off authority.'
     },
     followUps: [
       { zh: '自由文本病历里医生有时会手写患者家属电话或真实姓名，纯正则漏脱敏怎么办？', en: 'Clinicians sometimes type a family member’s name or phone inside free-text notes—how do you catch what regex misses?' }
@@ -465,8 +465,8 @@ window.QUESTIONS_DATA = [
       { zh: '给出清晰的入职 30-60-90 天上手计划：跟诊/跟运维懂业务 → 承接报表脚本/数据清洗 → 落地首个 AI 辅助验证原型', en: 'Share a crisp 30-60-90 day ramp-up plan: shadow clinical/ops workflows → own data/reporting tasks → deliver your first validated AI PoC' }
     ],
     answer: {
-      zh: '非常坦诚地说，我目前确实没有在医院信息中心全职实习的经历，这也是我接下来最需要谦虚补课的地方。但我认为自己能快速胜任并带来独特价值，原因有三点：第一，岗位最核心的技术要求是编程/数据能力和主流 AI 框架应用验证，这恰恰是我最扎实的强项——我具备独立写清洗脚本、查复杂 SQL 以及用 PyTorch/LangChain/vLLM 搭原型并做量化评测的闭环能力，能直接帮团队把 AI 想法快速验证出来。第二，我不是临时海投，备考期间我已经系统学习了医院核心系统架构（HIS/EMR/LIS/PACS/CDR）、HL7/FHIR 标准、电子病历评级逻辑以及等保 2.0 和患者隐私脱敏红线，并且用公开临床指南动手验证过私有化 RAG 的检索溯源效果。第三，我学习业务的速度很快：如果能加入团队，前 30 天我会多跟着资深工程师和临床一线跑工单、熟悉院内表结构和真实痛点，60 天内独立承担日常数据提取、工具脚本与排障支持，90 天内结合科室需求完成第一个可量化的 AI 应用验证闭环。',
-      en: 'I want to be completely transparent: I have not yet interned inside a hospital IT center, and I respect how deep hospital workflows are. However, I believe I can ramp up rapidly and add immediate value for three reasons. First, my strongest skills directly match the core technical requirements—Python/SQL data pipelines and end-to-end AI PoC validation using frameworks like PyTorch, LangChain, and vLLM. Second, I did not apply blindly: I have studied core hospital systems (HIS/EMR/LIS/PACS/CDR), HL7/FHIR interoperability, privacy de-identification, and built a small local RAG validation prototype on public clinical guidelines. Third, I have a concrete 30-60-90 day ramp-up plan: shadow engineers and frontline workflows in the first 30 days to learn the schema and pain points, own data reporting and tooling by day 60, and deliver a rigorously evaluated clinical AI PoC by day 90.'
+      zh: '非常坦诚地说，我目前确实没有在医院信息中心全职实习的经历，这是我入职后最需要虚心向各位老师和临床一线补课的地方。但我相信自己不仅能极快补齐，还能给团队带来很多纯应届生没有的独特价值：第一，我有**高度可迁移的“强合规核心业务系统”落地经历**——在中国建设银行北京分行工作期间，我深度参与了**跨行支付金融系统项目**的业务流程梳理、各阶段测试验收和上线前问题跟进；银行核心支付和医院 HIS 一样，都是 7×24 高可用、零容错、强监管的民生中枢，这让我天生对系统稳定、上线验收和合规底线怀有敬畏。第二，我的技术栈精准踩中岗位前两条硬要求：在澳大利亚国立大学读计算机硕士和北京智源研究院实习期间，我独立交付了基于 `FastAPI + PostgreSQL/pgvector + sentence-transformers` 的全栈向量检索项目（Stuverse）、智源部门网页内容监控系统以及 `PyTorch / NanoGPT / Flow Matching` 严谨对比实验，能直接帮医院落地数据工具与私有化 AI 验证。第三，我已经提前系统梳理了 HIS/EMR/LIS/PACS/CDR 架构、HL7/FHIR 标准和等保 2.0/PHI 脱敏规范；入职后前 30 天我会沉到一线跟运维和临床跑工单摸透业务表结构，60 天内独立承接提数脚本与系统测试维护，90 天内结合科室痛点交出第一个可量化的 AI 应用验证闭环。',
+      en: 'I want to be completely candid: I have not yet interned inside a hospital IT center, and I respect how deep clinical workflows are. Yet I bring three distinctive strengths that let me ramp up fast and add immediate value. First, I have **highly transferable regulated-system experience**: at China Construction Bank Beijing Branch, I participated in a **cross-bank payment financial system** project—mapping business workflows, running staged testing/UAT, and tracking pre-launch defects. Like hospital HIS, banking payment systems are 24/7, zero-tolerance, heavily regulated public infrastructure. Second, my technical skills directly hit JD Req #1 and #2: during my ANU Master of Computing and BAAI internship, I built **Stuverse** (`FastAPI + PostgreSQL/pgvector + sentence-transformers + Docker`), BAAI’s internal web monitoring tool, and rigorous `PyTorch` evaluation experiments (**NanoGPT & Flow Matching**). Third, I have proactively studied HIS/EMR/LIS/PACS/CDR, HL7/FHIR, and PHI privacy red lines; I plan to shadow frontline ops in my first 30 days, own reporting/tooling by day 60, and deliver a measurable clinical AI PoC by day 90.'
     },
     followUps: [
       { zh: '如果入职前三个月让你先做枯燥的日常运维工单和基础 SQL 报表，还没安排你做 AI，你能接受吗？', en: 'If your first three months focus mostly on routine support tickets and SQL reports rather than AI, would you be okay with that?' }
@@ -631,8 +631,8 @@ window.QUESTIONS_DATA = [
       { zh: '透明反馈 + 预防固化：若是代码错立刻道歉修复重跑；若是口径差用通俗对比表解释清楚并请主任确认标准，随后把口径说明直接写进报表底部注释', en: 'Close the loop cleanly: if it is a bug, own it and fix fast; if it is a definition gap, show a side-by-side comparison, confirm the preferred rule, and embed the definition right in the report footnote' }
     ],
     answer: {
-      zh: '面对这种情况，我第一步绝对不会条件反射式辩解“我 SQL 逻辑没问题”，而是先稳住情绪、表达重视：“主任您别急，谢谢您第一时间指出来，我马上帮您核对清楚，保证不耽误您使用。”第二步迅速把模糊吐槽转化为具体线索：请主任指出具体哪一列数字和预期差得多，手头对照的是哪份统计（比如病案室报表或护士站手工登记），并随机挑 2-3 位具体患者的住院号做样本比对。第三步回到数据侧排查：医院报表“对不上”通常逃不开两类原因——要么是真实的技术 Bug（比如多表关联没去重导致人次翻倍、漏滤了退号/作废医嘱），要么是隐含的业务口径不一致（比如按“出院日期”还是按“医保结算日期”、转科患者算前科还是后科）。如果是我的脚本 Bug，立刻坦诚认错、快速修复并加自动化校验；如果是口径差异，我会用这 2-3 个具体病例做一张通俗直观的对比表向主任汇报，请他拍板定准口径，再把统计口径清晰标注在报表备注里，以后谁看都不会再误会。',
-      en: 'First, I stay calm and never react defensively with "my SQL is fine." I acknowledge the urgency: "Thank you for flagging this right away—let me verify it immediately so it doesn’t hold up your work." Second, I turn the broad complaint into a concrete sample by asking which column looks off, what baseline they compared against, and 2–3 specific case IDs. Third, I investigate the two classic causes of hospital report mismatches: either an actual technical bug (like a duplicate join or forgetting canceled/refunded orders) or a hidden definition mismatch (e.g., grouping by discharge date vs. billing date, or how transferred patients are attributed). If it is my bug, I own it transparently, fix it fast, and add a regression check; if it is a definition gap, I walk the chief through the 2–3 concrete cases side-by-side, align on the official definition, and add clear metric footnotes directly into the report.'
+      zh: '过去在建行北京分行做了两年一线客户服务、并参与跨行支付系统测试反馈时，我经常要面对情绪很急的业务方或客户，所以我很习惯“先接住情绪、再用事实样本核对”。面对主任吐槽报表不对，第一步我绝不条件反射辩解“我 SQL 没写错”，而是先温和致谢：“主任您别急，谢谢您第一时间指出来，我马上帮您核对清楚，绝不耽误您汇报。”第二步快速收口拿最小复现样本：请主任指出具体哪一栏和预期有出入、参照的是哪份基准（病案室或手工登记），随机拿 2-3 个住院号做逐条对照。第三步回数据侧排查医院报表最常见的两大根因：要么是技术 Bug（多表 Join 重复、漏滤退费/作废状态），要么是隐藏的业务口径差异（按出院时间还是医保结算时间、转科归属）。如果是我的代码问题，立刻坦诚认错、修复并补回归测试；如果是口径差，就拿这 2-3 个真实病例做成直观对比表请主任拍板标准，再把口径说明固化到报表注释里，以后谁看都不再产生歧义。',
+      en: 'From two years handling frontline inquiries and system UAT feedback at CCB Beijing Branch, I am very comfortable de-escalating stressed stakeholders before digging into facts. First, I never get defensive with "my SQL is fine"—I thank the chief and commit to resolving it before their deadline. Second, I narrow the broad complaint into a minimal sample: which column looks off, what baseline they compared against, and 2–3 concrete case IDs. Third, I check the two classic causes of hospital report mismatches: either an actual technical bug (duplicate join, missed refund/canceled status) or a hidden business-rule gap (discharge vs. billing date, ward transfers). If it is my bug, I own it, fix it fast, and add regression checks; if it is a definition gap, I present a crystal-clear side-by-side comparison of those 2–3 cases, confirm the official rule, and embed the metric footnote right into the report.'
     },
     followUps: [
       { zh: '如果核实后发现其实是临床科室自己录错了基础数据导致报表异常，怎么沟通才不伤和气？', en: 'What if the investigation reveals the clinic entered the source data incorrectly—how do you tell them constructively?' }
@@ -664,8 +664,8 @@ window.QUESTIONS_DATA = [
       { zh: '留痕入档：把故障根因和厂商响应表现记录到运维台账，反哺后续接口规范和厂商考核', en: 'Document root cause and vendor responsiveness in the ops log to tighten future interface specs and SLAs' }
     ],
     answer: {
-      zh: '在医院里，院方信息工程师不能当“传话筒”，而要当“拿证据定盘子的技术裁判”。遇到两家厂商互相甩锅，我第一步不是在群里和稀泥，而是直接去查集成平台（ESB）和接口网关的原始报文日志，把同一笔失败业务的请求时间、完整输入报文、返回错误码和耗时抓出来——日志不会撒谎。第二步拉两家厂商核心研发开一个 15 分钟的高效三方会，由我主持，直接投屏那条原始报文对照接口规范核对：是上游字段格式发错了、中间件超时了，还是下游解析报错了，几分钟就能把责任边界切干净。如果碰到接口文档本身写得模糊的灰色地带，我会站在医院全院标准化的角度给出明确裁定，避免无休止扯皮，并同步敲定“临时兜底方案 + 正式修复时间点”。问题解决后，把这次接口约定补充进院内接口规范并记录运维台账，让协作越跑越顺。',
-      en: 'As a hospital engineer, I should never act as a passive message forwarder—I need to be the evidence-driven technical referee. First, I stop the debate by pulling raw ESB/gateway logs: exact timestamps, request payloads, HTTP/HL7 error codes, and response latencies—logs don’t lie. Second, I call a focused 15-minute three-way call with engineers from both vendors, put the single failing payload on screen against the interface spec, and isolate whether the sender malformed the field, the middleware timed out, or the receiver mishandled it. If the spec itself has a gray area, I make a clear hospital-standard decision and lock in both a short-term workaround and a fix ETA. Afterward, I update the interface doc and ops log so the same ambiguity never recurs.'
+      zh: '在智源参与 FlagOS 等国家级跨部门项目对接、以及在建行跟进跨行支付系统多方测试验收时，我深知跨方协作不能当“传话筒”，必须成为“拿证据定边界的推进者”。遇到 HIS 和第三方厂商接口扯皮，我第一步直接查集成平台（ESB）和接口网关原始日志，把同一笔失败业务的精确时间戳、完整请求报文、HTTP/HL7 返回码和耗时抓出来——日志不会撒谎。第二步由院方主持拉一个 15 分钟三方高效短会，直接投屏那条失败报文逐字段对照接口文档，几分钟就能把责任归属切干净：是上游字段发错、中间件超时还是下游解析异常。如果碰上文档本身模糊的灰色地带，就站在全院标准化角度做清晰裁定，并同步敲定“临床临时兜底方案 + 正式修复截止时间”。解决后把约定补进院内接口规范并记入运维台账，让后续协作越跑越顺。',
+      en: 'From coordinating across departments on national-level projects like FlagOS at BAAI and tracking multi-party defects during CCB’s cross-bank payment UAT, I learned never to act as a passive relay—you must be the evidence-driven coordinator. First, I stop finger-pointing by pulling raw ESB/gateway logs for one concrete failing transaction: timestamps, full HL7/JSON payloads, status codes, and latencies. Second, I host a focused 15-minute three-way call with engineers from both vendors, put that exact payload on screen against the interface spec, and isolate root cause objectively. Where specs have gray areas, I propose a clear hospital-standard ruling and lock in both an immediate clinical workaround and a fix ETA, then update the interface doc and ops log afterward.'
     },
     followUps: [
       { zh: '如果其中一家厂商坚持“改接口要额外收几万块二次开发费”，你怎么向上汇报并处理？', en: 'What if one vendor insists fixing the interface requires a paid change order—how do you escalate and handle it?' }
@@ -697,8 +697,8 @@ window.QUESTIONS_DATA = [
       { zh: '迁移到医院：说明你会用同样的方法快速啃下院内业务系统与新 AI 工具', en: 'Connect to hospital IT: explain how this playbook helps you onboard onto hospital systems and emerging AI tools' }
     ],
     answer: {
-      zh: '我在做之前一个项目时，临时需要在两周内基于一个全新的本地推理框架和向量检索方案搭出原型，此前我只用过基础 PyTorch，没接触过该框架的部署与调优。我没有盲目从头啃几十小时视频，而是用了三步高效学习法：前两天直接读官方文档的核心架构图和 Quickstart，用最小数据集跑通端到端 Demo，快速建立全局体感；中间一周按真实业务需求拆解关键瓶颈（切块策略、显存配置、并发接口），每攻克一个点就写一个小验证脚本测数据，同时整理精准问题请教有经验的师兄/社区，避免自己闭门造车踩大坑；最后三天做完整压测并把踩坑记录和部署手册整理成文档。最终提前两天交付了稳定可用的验证版本。我认为快速学习的核心是“以问题和最小闭环为驱动”，这套方法也完全适用于我快速熟悉医院 HIS/EMR 业务和不断更新的 AI 框架。',
-      en: 'In a previous project, I had two weeks to stand up a prototype using an unfamiliar local LLM serving and vector retrieval stack, having only used basic PyTorch before. Rather than passively watching long tutorials, I followed a three-step method: first, I read official architecture docs and got an end-to-end minimal demo running in 48 hours; second, I broke down real bottlenecks—chunking, VRAM budgeting, concurrency—testing each with small benchmark scripts and asking targeted questions to experienced peers; third, I stress-tested and documented all gotchas into a reusable runbook. I delivered a stable PoC two days ahead of deadline. That problem-driven, MVP-first learning playbook is exactly how I plan to ramp up on hospital clinical workflows and evolving AI stacks.'
+      zh: '我最大的快速学习实证，就是从英语本科和银行职场成功跨入澳大利亚国立大学计算机硕士，并在不到一年半里高质量交付了全栈和生成式 AI 多个硬核项目。以 **Stuverse** 和 **Flow Matching** 为例：做 Stuverse 时，项目需要在紧迫周期内从零实现移动端 + FastAPI 后端 + PostgreSQL pgvector 向量推荐 + Docker 容器化。我没有一头扎进海量教程，而是用“官方文档定架构 → 48 小时跑通最小端到端闭环（登录+建表+首条向量检索）→ 分模块迭代并补足 JWT 鉴权与 health check”的节奏高效推进，按期交付了完整 MVP。同样，在完全陌生的 Flow Matching 生成模型实验中，我快速吃透论文公式与 Euler ODE 采样实现，并主动设计了 `x-prediction / v-prediction` 在 D=2/8/32 维下的控制变量对比实验。我非常习惯以“真实问题 + 最小闭环验证”驱动学习，加上英语专八读一手英文技术文档毫无障碍，这能帮我快速啃下医院 HIS/EMR 业务和不断迭代的新 AI 框架。',
+      en: 'My strongest proof of rapid learning is transitioning from an English degree and banking career into ANU’s Master of Computing and delivering full-stack and generative AI projects within tight deadlines. On **Stuverse**, I had to learn and integrate FastAPI, SQLAlchemy, PostgreSQL `pgvector`, `sentence-transformers`, React Native, and Docker Compose rapidly. Rather than drowning in tutorials, I read official docs to map architecture, got a minimal end-to-end vertical slice running within 48 hours, and iterated cleanly with JWT auth and health checks. Likewise, for **Flow Matching**, I quickly translated ODE sampling theory into PyTorch code and designed multi-dimensional controlled experiments across D=2, 8, and 32. Combined with TEM-8 English fluency for reading primary technical docs effortlessly, this MVP-driven learning habit lets me ramp up rapidly on hospital workflows and new AI tools.'
     },
     followUps: [
       { zh: '平时你是怎么跟进 AI 框架和行业新技术动态的？最近学到的一个实用工具是什么？', en: 'How do you keep up with fast-changing AI frameworks? Name one practical tool or technique you learned recently.' }
@@ -763,8 +763,8 @@ window.QUESTIONS_DATA = [
       { zh: '3 年清晰递进规划：第 1 年扎根一线（吃透院内核心系统与运维/提数规范，做靠谱执行者）→ 第 2 年独当一面（主导数据治理或 AI 辅助验证模块落地临床）→ 第 3 年复合赋能（打通临床痛点与前沿技术，成为连接科室与技术的骨干）', en: 'Crisp 3-year roadmap: Year 1 master hospital systems & reliable delivery → Year 2 lead data pipelines or validated AI pilots → Year 3 become a trusted bridge between clinical departments and emerging tech' }
     ],
     answer: {
-      zh: '我选择医院信息中心是认真权衡后的决定，主要有三个原因。第一是**技术落地带来的真实成就感**：比起在商业公司做流量变现或边缘功能，在医院里优化一条慢查询能让上百位患者少排十分钟队，验证落地一个 AI 辅助工具能帮临床医生每天少写半小时重复文书，这种直接服务生命与健康的社会价值非常打动我。第二是**场景与个人能力的高度契合**：现在正是大型医院从“信息化建设”迈向“智能化赋能”的关键阶段，岗位明确要求编程/数据能力和主流 AI 框架应用验证，这里有最真实的业务场景，能让我把技术扎实地用在实处。第三是**长期深耕的职业选择**：我更看重在一个专业壁垒高、需要长期沉淀的领域做深做透。我的三年规划很务实：第一年沉下心熟悉医院 HIS/EMR/CDR 架构和日常运维、提数与规范，做到交付零失误；第二年结合临床痛点，独立推进 1-2 个高质量数据工具或私有化 AI 应用的验证与试点落地；第三年成长为既懂医院复杂业务、又能驾驭数据与 AI 工程的复合型骨干工程师。',
-      en: 'Choosing a hospital information center is a deliberate decision for three reasons. First, **tangible mission**: improving a slow HIS query saves hundreds of patients queue time, and validating a practical AI tool gives overworked doctors time back for patient care—that real-world impact motivates me far more than ad clicks. Second, **strong skill fit**: hospitals are at a pivotal transition from foundational IT to responsible AI adoption, matching my strengths in coding/data and AI PoC validation. Third, **long-term depth**: Healthcare IT is a high-barrier domain that rewards deep domain mastery. Over three years, I plan to spend Year 1 mastering core hospital systems, data hygiene, and reliable day-to-day support; Year 2 owning data tooling and advancing 1–2 rigorously validated AI pilots with clinical departments; and Year 3 growing into a hybrid Healthcare IT & AI backbone engineer who bridges clinicians and technology.'
+      zh: '选择医院信息中心是我结合自己过往所有经历深思熟虑后的选择，绝不是临时起意。之前在**建行北京分行**做客户经理的两年，我一方面体会到服务真实公众、赢得他人信任的踏实成就感，另一方面在参与**跨行支付金融系统测试验收**时发现，自己非常热爱用技术手段把复杂的公共服务流程变得更稳、更顺畅——这也是我下定决心去澳大利亚国立大学攻读计算机硕士的原因。学成并在**北京智源人工智能研究院**实习后，我看到医疗正是当下人工智能与工程化最能产生社会温度的领域：在医院，把一次查询提速或把一个私有化 AI 质控/问答验证做好，就能实实在在帮临床医生减负、让患者少排队少等待。同时，我过往积累的“技术工程 + 强合规系统测试 + 一线沟通服务 + 专八英语”恰好在医院信息中心能全部发挥出来。我的三年规划很务实：第一年沉下心吃透医院核心系统（HIS/EMR/CDR）和提数运维规范，做零失误的靠谱执行者；第二年结合临床真实痛点，独立推进 1-2 个高质量数据工具或基于私有化向量检索/开源模型的 AI 验证落地试点；第三年成长为既懂临床业务、又能做技术把关与跨部门协作的复合骨干。',
+      en: 'Choosing a hospital information center connects every chapter of my journey deliberately. During two years at **CCB Beijing Branch**, I loved serving everyday people directly—and while participating in **cross-bank payment system UAT**, I realized my true passion lies in using technology to make high-trust public services faster and safer. That conviction drove me to pursue my Master of Computing at **ANU** and intern at **BAAI**. Today, healthcare is where engineering and responsible AI create the most meaningful human impact: speeding up a core workflow or validating an on-premise AI tool directly gives doctors time back and improves patient care. Moreover, a hospital IT center uniquely unites all four of my strengths—coding/AI validation, regulated system UAT, frontline service communication, and TEM-8 English. Over three years, I plan to master core HIS/EMR/CDR operations with zero-error reliability in Year 1, lead 1–2 practical data tooling or on-prem AI pilots in Year 2, and grow into a trusted hybrid Healthcare IT & AI backbone engineer in Year 3.'
     },
     followUps: [
       { zh: '医院信息中心的薪资可能不如一线互联网大厂高，你介意吗？', en: 'Compensation in public hospitals can be lower than big tech firms—how do you think about that?' }
@@ -795,8 +795,8 @@ window.QUESTIONS_DATA = [
       { zh: '展现工程师升级思维：接得住日常支撑与值班，同时也善于用自动化脚本、FAQ 知识库和监控工具把重复性运维活逐步“自动化减负”', en: 'Show engineering leverage: gladly take on-call & support duties while gradually automating recurring toil via scripts, alerts, and self-service tools' }
     ],
     answer: {
-      zh: '我非常认同而且很看重医院信息中心的“服务属性”。首先，在医院里临床一线面对的是病患和生命，系统每多稳一分钟、工单早解决十分钟，都是在间接帮医生救人、帮患者减少焦虑，这份责任感远不是普通“打杂”。其次，从做好 AI 应用验证和开发的角度看，一线支持反而是最好的“需求雷达”——如果整天坐在机房里不接触医生护士，做出来的 AI 原型大概率脱离实际；正是通过日常提数、排障和值班，才能看清哪些重复劳动最消耗临床精力，找到最有价值的改进切入点。当然，在踏实做好值班和服务响应的同时，我也习惯用工程师思维去沉淀复用：遇到反复出现的同类工单或报表需求，我会主动做成自动化脚本、标准操作手册或监控预警，既提升临床满意度，也让团队腾出更多精力投入创新验证。',
-      en: 'I genuinely embrace the service mindset of a hospital IT center. First, frontline doctors and nurses are caring for patients—every minute of system stability and every resolved ticket directly supports patient safety, which makes the work deeply meaningful. Second, frontline support is actually the best discovery engine for AI and data work: without hearing real clinical frustrations firsthand, AI PoCs easily miss the mark. At the same time, I bring an engineering mindset to routine support—accepting on-call duties responsibly while turning repetitive tickets and reporting requests into automated scripts, proactive monitors, and clear guides so both clinicians and our team benefit over time.'
+      zh: '我不仅完全认同医院信息中心的“服务属性”，而且恰恰有两年真实的一线服务历练做底气。之前在**建行北京分行**做客户经理，我每天都要面对海量客户查询与高要求业务服务，开立过千余户个人养老金账户，也处理过各种突发咨询，养成了换位思考、耐心响应、把别人急事当自己事的职业习惯；而在**智源研究院**实习时，我也是主动开发网页内容监控系统来保障整个部门的日常运行效率。来到医院信息中心，临床一线面对的是生命健康，做好运维支撑、提数服务和值班保障就是守住医疗安全生命线。同时，我也深知一线工单是最好的“需求雷达”——只有贴近医生护士真实痛点，后面做的 AI 应用验证才不会脱离临床；而日常重复出现的支持需求，我也会用工程师思维逐步沉淀成自动化脚本、监控告警和清晰文档，帮临床和团队双向减负。',
+      en: 'I genuinely embrace the service mindset of hospital IT—and I have two years of real frontline service behind me to prove it. As a relationship manager at **CCB Beijing Branch**, I handled daily client inquiries, opened over 1,000 personal pension accounts, and learned to stay patient, empathetic, and accountable under pressure; later at **BAAI**, I proactively built a web monitoring tool to keep departmental operations running smoothly. In a hospital, frontline doctors and nurses protect lives, so reliable support, reporting, and on-call coverage are mission-critical. Even better, frontline tickets are the best radar for genuine clinical pain points—ensuring our AI PoCs solve real problems—while I apply engineering automation to turn recurring support toil into reusable scripts and monitors.'
     },
     followUps: [
       { zh: '如果凌晨 2 点值班电话响了，一个急诊护士因为操作不熟反复报错语气很急，你怎么处理？', en: 'If your on-call phone rings at 2 AM and a stressed ER nurse speaks sharply because she hit an unfamiliar error, how do you respond?' }
@@ -827,8 +827,8 @@ window.QUESTIONS_DATA = [
       { zh: '降低主任的试错心理成本：建议先挑 1 个低风险、高耗时的痛点做 2 周小范围免费试用，不好用随时下线，不增加科室负担', en: 'De-risk adoption: propose a low-risk, 2-week narrow pilot on one repetitive pain point with clear opt-out and zero extra burden' }
     ],
     answer: {
-      zh: '跟忙碌的科主任沟通，我绝不会讲“概率分布、Token 预测、F1 分数”这些技术黑话，而是直接用医生最熟悉的临床逻辑做类比。我会这样说：“主任，您可以把这个 AI 工具理解成一位不知疲倦、查资料特别快的**初级规培医生**，或者像化验室的**初筛指标**——它能帮科室把 80% 繁琐的翻手册、整理出院摘要草稿、核查病历漏项的体力活先干完，但就像检验初筛也有假阳性一样，AI 无法保证 100% 零失误，也绝不会越权替医生做诊疗决定。所以我们设计了三道保险：硬性规则靠程序写死、AI 给的每条建议旁边都直接高亮原始指南或病历出处方便医生 3 秒核对、最终签字确认权 100% 在医生手里。我们不搞一刀切推广，可以先挑贵科最烦琐的一小块文书工作试跑两周，真能帮大家省时间咱们再继续优化，如果反而添麻烦我们立刻收回改进。”这样既实事求是守住了底线，又让主任觉得我们靠谱、懂临床。',
-      en: 'With a busy clinical chief, I avoid all ML jargon like tokens or probability distributions and speak in clinical analogies. I would say: "Director, think of this AI like a tireless junior resident or an initial screening test—it takes care of 80% of repetitive chart lookup and first-draft paperwork, but just like any screening test, it isn’t 100% infallible and will never replace physician judgment. That’s why we built three safety nets: hard rules stay in deterministic code, every AI suggestion shows the exact highlighted source excerpt for a 3-second check, and final sign-off stays 100% with the doctor. Let’s start with a small 2-week trial on one repetitive paperwork bottleneck—if it genuinely saves your team time we keep refining it, and if it adds friction we pull it immediately." That honesty builds lasting clinical trust.'
+      zh: '以前在银行面对普通客户讲解复杂的金融与养老金政策时，我练就了一个习惯：绝不甩专业术语，而是用对方最熟悉的生活或专业逻辑打比方。跟忙碌的临床科主任沟通，我绝不提“概率分布、Token、Embedding”，而是这样说：“主任，您可以把这个 AI 助手看作一位查资料极快、不知疲倦的**初级规培医生**，或者像检验科的**初筛指标**——它能帮科室把 80% 翻医保政策、整理病历摘要草稿、核对漏项的重复活先干完，但就像初筛也有假阳性一样，AI 无法保证 100% 零失误，也绝不会替医生做诊疗拍板。所以我们加了三道保险：硬规则靠确定性代码拦截、AI 每条建议旁边直接高亮原始指南或病历出处方便医生 3 秒核对、最终签字权 100% 归医生。我们可以先挑贵科最烦琐的一小块文书工作试跑两周，真省时间再推进，添麻烦我们立刻收回改进。”这样坦诚、懂边界又帮科室控风险，主任自然愿意支持试点。',
+      en: 'Two years explaining complex financial and pension rules clearly to everyday banking clients taught me to drop jargon and speak in the listener’s own mental model. With a busy clinical chief, I avoid words like tokens or embeddings and use a clinical analogy: "Director, think of this AI like a tireless junior resident or an initial lab screening assay—it handles 80% of repetitive policy lookup and first-draft paperwork, but just like any screening test, it isn’t 100% infallible and will never replace physician judgment. That’s why we build three safeguards: hard rules stay in deterministic code, every AI suggestion displays the highlighted source excerpt for a 3-second check, and final sign-off stays 100% with the doctor. Let’s try a small 2-week pilot on one repetitive paperwork task—if it saves time we expand, and if it adds friction we pull it immediately." Honesty plus low-risk piloting earns real clinical trust.'
     },
     followUps: [
       { zh: '如果主任反问：“既然不能保证 100% 准，那出医疗纠纷谁负责？”你如何回答？', en: 'What if the chief asks: "If it’s not 100% accurate, who bears liability if a clinical error happens?"' }
@@ -895,8 +895,8 @@ window.QUESTIONS_DATA = [
       { zh: '4. 医疗热情、服务意识与收尾（20秒）：对医院信息化与隐私安全的理解、踏实协作态度与期待追问（呼应 Req 3/4/5）', en: '4. Healthcare passion & close (20s): understanding of hospital IT/privacy, service mindset, and warm handoff (Req 3/4/5)' }
     ],
     answer: {
-      zh: '各位面试官好，我是 [你的姓名]，2027 届 [院校] [专业] [本科/硕士] 毕业生，非常荣幸能参加贵院信息中心工程师岗位的面试。我的核心优势可以概括为三个关键词：**扎实的数据工程功底、动手可落地的 AI 验证能力，以及强烈的临床服务意识**。首先，在编程与数据工具方面，我熟练掌握 [Python 和 SQL / Java 等]，曾独立搭建自动化数据清洗与统计分析流程，将原本数小时的手工核对压缩到分钟级，特别注重数据口径校验与可维护性。其次，在 AI 应用验证方面，我熟悉 [PyTorch、LangChain、vLLM/Ollama] 等主流框架，亲手完成过 [某某问答/抽取/预测] 原型验证项目——不仅跑通了本地部署，还建立了测试集定量优化召回率与幻觉率，让准确率提升到 [XX%]。最后，我非常认同医疗信息化的社会价值，提前系统学习了 HIS/EMR/CDR 架构以及患者数据脱敏与等保红线。如果能加入贵院，我既能踏实做好一线运维支撑与日常数据服务，也希望能把 AI 验证和工程能力转化为真正帮临床医生减负的实用工具。谢谢各位老师，请多指教！',
-      en: '[Structure guide for Chinese delivery — fill in your bracketed personal details!] Open with name, school, major, and target role; summarize three pillars (Data/Coding, AI PoC Validation, Clinical Service Mindset); cite one quantified coding/SQL result and one hands-on AI framework validation metric; close with your proactive preparation on HIS/EMR/CDR & privacy compliance plus readiness to support frontline staff.'
+      zh: '各位面试官好，我是孙扬，目前就读于澳大利亚国立大学计算机硕士，人工智能与软件工程方向，非常荣幸参加贵院信息中心工程师岗位的面试。我的履历有点特别，但恰好和咱们岗位 5 条要求高度契合，可以概括为三个标签：**扎实的工程与 AI 验证能力、强合规系统验收与一线服务底色，以及出色的跨部门和双语沟通力**。\n首先，在编程、数据与 AI 应用验证方面，我熟练掌握 Python、Java、SQL、FastAPI、PostgreSQL（含 pgvector）和 PyTorch。在全栈项目 Stuverse 中，我设计了多实体关系库并用 `sentence-transformers + pgvector` 落地了语义向量检索原型，配齐 JWT 鉴权和 Docker 容器化；在 NanoGPT 和 Flow Matching 实验中，我系统完成了数据清洗配比、定量评估与高维稳定性误差分析；在北京智源人工智能研究院实习期间，我还独立开发了网页内容监控系统保障部门效率，并参与了 FlagOS 等国家级项目的跨部门推进。\n其次，在读研前我曾在中国建设银行北京分行工作两年，既做过高频一线客户服务（开立个人养老金账户千余户），也深度参与了跨行支付金融系统的流程梳理、分阶段测试验收与上线问题跟进，非常理解 7×24 强监管核心系统的稳定性、合规红线和临床一线服务心态。\n此外我本科是英语专业、持有专八和商务英语翻译证书，在智源也负责过非洲联盟外籍专家的英文沟通接待，能无障碍跟进前沿英文 AI 框架与国际医疗标准。备考期间我已系统学习了 HIS/EMR/CDR 架构和患者隐私脱敏红线，非常希望能加入贵院，踏实做好一线运维数据支撑，并把 AI 应用验证真正落到临床实处。谢谢各位老师！',
+      en: '[Personalized Chinese Self-Intro for Sun Yang — ~95–110 seconds spoken pace!] Highlights ANU Master of Computing (AI & SE), BAAI internship (web monitoring tool + FlagOS cross-department coordination + African Union English liaison), CCB Beijing Branch (2 yrs frontline service + cross-bank payment system UAT), TEM-8 English, and core projects (Stuverse FastAPI/PostgreSQL/pgvector + NanoGPT & Flow Matching PyTorch evaluations), closing cleanly with proactive Healthcare IT readiness.'
     },
     followUps: [
       { zh: '把刚才的自我介绍压缩到 45 秒版本再说一遍。', en: 'Now condense that exact self-introduction into a tight 45-second elevator pitch.' }
@@ -928,8 +928,8 @@ window.QUESTIONS_DATA = [
       { zh: 'Fit & Closing：强调 service mindset、cross-functional collaboration 和对 Healthcare IT 的长期承诺', en: 'Fit & Closing: emphasize clinical service mindset, collaboration, and commitment to patient-centered Healthcare IT' }
     ],
     answer: {
-      zh: '（英文示范稿，括号处替换为个人真实信息，注意语速平稳、重点词略微重读）\nGood morning/afternoon, panel members. My name is [Your Name], a 2027 graduate majoring in [Your Major] at [Your University]. I am truly excited to interview for the Hospital Information Center Engineer position.\nMy strengths align closely with three pillars of this role: data engineering, AI application validation, and a strong service mindset. First, I am proficient in [Python and SQL], with hands-on experience cleaning messy datasets, writing optimized analytical queries, and automating reporting workflows to improve accuracy and efficiency. Second, I have practical experience using mainstream AI frameworks—such as [PyTorch, HuggingFace, LangChain, and local serving tools like Ollama/vLLM]—to build and evaluate proofs-of-concept. Rather than stopping at demos, I focus on quantitative benchmarking, hallucination control, and privacy-preserving on-premise deployment.\nFinally, I deeply admire the mission of Healthcare IT. I have proactively studied core hospital workflows including HIS, EMR, LIS, PACS, and clinical data privacy standards. I am eager to support frontline doctors and nurses reliably while helping validate practical AI tools that genuinely improve patient care. Thank you for your time!',
-      en: 'Good morning/afternoon, panel members. My name is [Your Name], a 2027 graduate majoring in [Your Major] at [Your University]. I am truly excited to interview for the Hospital Information Center Engineer position.\n\nMy strengths align closely with three pillars of this role: data engineering, AI application validation, and a strong service mindset. First, I am proficient in [Python and SQL], with hands-on experience cleaning messy datasets, writing optimized analytical queries, and automating reporting workflows to improve accuracy and efficiency. Second, I have practical experience using mainstream AI frameworks—such as [PyTorch, HuggingFace, LangChain, and local serving tools like Ollama/vLLM]—to build and evaluate proofs-of-concept. Rather than stopping at demos, I focus on quantitative benchmarking, hallucination control, and privacy-preserving on-premise deployment.\n\nFinally, I deeply admire the mission of Healthcare IT. I have proactively studied core hospital workflows including HIS, EMR, LIS, PACS, and clinical data privacy standards. I am eager to support frontline doctors and nurses reliably while helping validate practical AI tools that genuinely improve patient care. Thank you for your time!'
+      zh: '（为你的英语专八背景量身定制的自然高分英文稿，语速适中约 95 秒）\nGood morning/afternoon, panel members. My name is Sun Yang, and I am currently pursuing a Master of Computing at the Australian National University, focusing on AI and Software Engineering. It is a great honor to interview for the Hospital Information Center Engineer role.\nWhat makes my background a strong fit is the combination of hands-on engineering, rigorous AI validation, and real-world frontline service experience. Technically, I work fluently with Python, Java, SQL, FastAPI, PostgreSQL with pgvector, PyTorch, and Docker. In my full-stack project Stuverse, I built secure REST APIs with JWT authentication and implemented semantic matching using sentence-transformers and pgvector. In my NanoGPT and Flow Matching projects, I practiced controlled experimentation, perplexity benchmarking, and systematic error analysis. During my internship at BAAI, I also built an internal web monitoring tool and coordinated across departments on national AI initiatives like FlagOS.\nPrior to my master’s degree, I worked for two years at China Construction Bank Beijing Branch, where I served frontline clients directly and participated in testing, workflow mapping, and UAT for a cross-bank payment system. That taught me deep respect for 24/7 regulated infrastructure, patience under pressure, and clear communication with non-technical users. Combined with my TEM-8 English proficiency, I am eager to support frontline clinicians reliably and help validate safe, on-premise AI solutions for the hospital. Thank you!',
+      en: 'Good morning/afternoon, panel members. My name is Sun Yang, and I am currently pursuing a Master of Computing at the Australian National University, focusing on AI and Software Engineering. It is a great honor to interview for the Hospital Information Center Engineer role.\n\nWhat makes my background a strong fit is the combination of hands-on engineering, rigorous AI validation, and real-world frontline service experience. Technically, I work fluently with Python, Java, SQL, FastAPI, PostgreSQL with pgvector, PyTorch, and Docker. In my full-stack project Stuverse, I built secure REST APIs with JWT authentication and implemented semantic matching using sentence-transformers and pgvector. In my NanoGPT and Flow Matching projects, I practiced controlled experimentation, perplexity benchmarking, and systematic error analysis. During my internship at BAAI, I also built an internal web monitoring tool and coordinated across departments on national AI initiatives like FlagOS.\n\nPrior to my master’s degree, I worked for two years at China Construction Bank Beijing Branch, where I served frontline clients directly and participated in testing, workflow mapping, and UAT for a cross-bank payment system. That taught me deep respect for 24/7 regulated infrastructure, patience under pressure, and clear communication with non-technical users. Combined with my TEM-8 English proficiency, I am eager to support frontline clinicians reliably and help validate safe, on-premise AI solutions for the hospital. Thank you!'
     },
     followUps: [
       { zh: '[English] What do you consider your biggest strength and one area you are actively improving?', en: 'What do you consider your biggest strength and one area you are actively improving?' }
@@ -960,8 +960,8 @@ window.QUESTIONS_DATA = [
       { zh: 'Hospital Adaptation（最出彩段）：① On-premise deployment（私有化不出院）② PHI de-identification（患者隐私脱敏）③ Human-in-the-loop clinician sign-off（医生复核闭环）', en: 'Hospital Adaptation (standout finish): (1) On-premise deployment, (2) PHI de-identification, (3) Human-in-the-loop physician verification' }
     ],
     answer: {
-      zh: '（英文口语表达参考）\nSure. One project I am particularly proud of is a document question-answering PoC built with Python, LangChain, and a local open-weight LLM. Users struggled to find exact clauses across long technical PDFs. I built a hybrid retrieval pipeline combining dense embeddings, BM25 keyword search, and a reranker.\nTo validate it rigorously, I created a 100-question benchmark—including unanswerable trap questions—and tracked retrieval recall, citation faithfulness, and response latency. Through structure-aware chunking and strict citation prompting, I raised grounded accuracy from 68% to over 90% with under 2.5 seconds latency.\nIf adapting this for a hospital environment, I would make three critical upgrades: first, enforce 100% on-premise hosting behind the hospital intranet so zero patient data touches external APIs; second, add an automated PHI de-identification gate plus document version metadata so outdated policies never appear; and third, design a human-in-the-loop UI that highlights original clinical guidelines so doctors can verify every suggestion in seconds.',
-      en: 'Sure. One project I am particularly proud of is a document question-answering PoC built with Python, LangChain, and a local open-weight LLM. Users struggled to find exact clauses across long technical PDFs. I built a hybrid retrieval pipeline combining dense embeddings, BM25 keyword search, and a reranker.\n\nTo validate it rigorously, I created a 100-question benchmark—including unanswerable trap questions—and tracked retrieval recall, citation faithfulness, and response latency. Through structure-aware chunking and strict citation prompting, I raised grounded accuracy from 68% to over 90% with under 2.5 seconds latency.\n\nIf adapting this for a hospital environment, I would make three critical upgrades: first, enforce 100% on-premise hosting behind the hospital intranet so zero patient data touches external APIs; second, add an automated PHI de-identification gate plus document version metadata so outdated policies never appear; and third, design a human-in-the-loop UI that highlights original clinical guidelines so doctors can verify every suggestion in seconds.'
+      zh: '（贴合你 Stuverse + NanoGPT/Flow Matching 简历项目的地道英文示范）\nSure. I would highlight two complementary projects from my master’s studies. First, in **Stuverse**, a full-stack cross-campus platform I built with FastAPI, PostgreSQL, SQLAlchemy, and Docker, I integrated `sentence-transformers` embeddings with `pgvector` for semantic similarity retrieval, secured by JWT authentication, password hashing, and container health checks. Second, in my **NanoGPT and Flow Matching** PyTorch projects, I practiced rigorous validation—cleaning and mixing multi-source datasets, evaluating loss and perplexity, diagnosing repetition and narrative drift, and comparing `x-prediction` versus `v-prediction` across D=2, 8, and 32 dimensions to verify stability.\nIf adapting my Stuverse retrieval architecture for a real hospital RAG PoC, I would add four healthcare-grade upgrades: first, enforce 100% on-premise intranet hosting via Docker with a local LLM (Ollama/vLLM) so zero patient data leaves the hospital; second, add PostgreSQL full-text keyword search plus a reranker alongside `pgvector` for exact medical/insurance codes; third, attach document version and effective-date metadata plus a pre-pipeline PHI de-identification scrubber; and fourth, benchmark faithfulness and abstention on a clinician-reviewed eval set with highlighted citations for human-in-the-loop verification.',
+      en: 'Sure. I would highlight two complementary projects from my master’s studies. First, in **Stuverse**, a full-stack cross-campus platform I built with FastAPI, PostgreSQL, SQLAlchemy, and Docker, I integrated `sentence-transformers` embeddings with `pgvector` for semantic similarity retrieval, secured by JWT authentication, password hashing, and container health checks. Second, in my **NanoGPT and Flow Matching** PyTorch projects, I practiced rigorous validation—cleaning and mixing multi-source datasets, evaluating loss and perplexity, diagnosing repetition and narrative drift, and comparing `x-prediction` versus `v-prediction` across D=2, 8, and 32 dimensions to verify stability.\n\nIf adapting my Stuverse retrieval architecture for a real hospital RAG PoC, I would add four healthcare-grade upgrades: first, enforce 100% on-premise intranet hosting via Docker with a local LLM (Ollama/vLLM) so zero patient data leaves the hospital; second, add PostgreSQL full-text keyword search plus a reranker alongside `pgvector` for exact medical/insurance codes; third, attach document version and effective-date metadata plus a pre-pipeline PHI de-identification scrubber; and fourth, benchmark faithfulness and abstention on a clinician-reviewed eval set with highlighted citations for human-in-the-loop verification.'
     },
     followUps: [
       { zh: '[English] How would you explain "RAG" to a doctor in one simple sentence?', en: 'How would you explain "RAG" to a doctor in one simple sentence?' }
@@ -991,8 +991,8 @@ window.QUESTIONS_DATA = [
       { zh: 'Communicating Trade-offs：先听临床目标（listen to clinical workflow first）→ 少讲黑话、用时间/安全/准确率对比方案（compare options by time, safety, and workflow ease）→ 透明给建议并小范围试跑', en: 'Communicating trade-offs: listen to workflow goals first → translate tech options into time saved, patient safety, and usability → recommend transparently and pilot small' }
     ],
     answer: {
-      zh: '（英文口语表达参考）\nI want to work in Healthcare IT because technology here directly serves human well-being. Whether it is keeping core HIS systems reliable during peak outpatient hours or validating an AI assistant that cuts clinical documentation time, the impact on doctors and patients is immediate and deeply meaningful.\nWhen explaining technical trade-offs to doctors or nurses, I follow three habits: first, I listen to their clinical workflow before proposing any tool; second, I translate technical jargon into outcomes they care about—such as patient safety, response speed, and how many extra clicks it takes—rather than talking about server specs or model parameters; and third, I am always honest about limitations and propose small, low-risk pilots so we can refine solutions together based on real bedside feedback.',
-      en: 'I want to work in Healthcare IT because technology here directly serves human well-being. Whether it is keeping core HIS systems reliable during peak outpatient hours or validating an AI assistant that cuts clinical documentation time, the impact on doctors and patients is immediate and deeply meaningful.\n\nWhen explaining technical trade-offs to doctors or nurses, I follow three habits: first, I listen to their clinical workflow before proposing any tool; second, I translate technical jargon into outcomes they care about—such as patient safety, response speed, and how many extra clicks it takes—rather than talking about server specs or model parameters; and third, I am always honest about limitations and propose small, low-risk pilots so we can refine solutions together based on real bedside feedback.'
+      zh: '（结合你建行客户经理 + 智源跨部门/国际沟通背景的英文表达）\nHealthcare IT brings together everything I care about most. Having worked two years on the frontline at China Construction Bank—where I served everyday clients and helped test and validate a cross-bank payment system—I discovered how rewarding it is to combine public service with reliable engineering. After completing my computing master’s at ANU and interning at BAAI, I want to apply my software and AI validation skills where the impact is tangible and human-centered: helping clinicians work more smoothly and keeping patient services dependable.\nWhen communicating technical trade-offs to doctors or nurses, my banking and cross-department experience at BAAI taught me three habits: listen to their clinical workflow before proposing any tool; translate technical concepts into outcomes they care about—patient safety, time saved, and fewer clicks—using clear analogies rather than jargon; and stay honest about system limits while offering small, low-risk pilots so we refine solutions together.',
+      en: 'Healthcare IT brings together everything I care about most. Having worked two years on the frontline at China Construction Bank—where I served everyday clients and helped test and validate a cross-bank payment system—I discovered how rewarding it is to combine public service with reliable engineering. After completing my computing master’s at ANU and interning at BAAI, I want to apply my software and AI validation skills where the impact is tangible and human-centered: helping clinicians work more smoothly and keeping patient services dependable.\n\nWhen communicating technical trade-offs to doctors or nurses, my banking and cross-department experience at BAAI taught me three habits: listen to their clinical workflow before proposing any tool; translate technical concepts into outcomes they care about—patient safety, time saved, and fewer clicks—using clear analogies rather than jargon; and stay honest about system limits while offering small, low-risk pilots so we refine solutions together.'
     },
     followUps: [
       { zh: '[English] Do you have any questions for our interview panel?', en: 'Do you have any questions for our interview panel?' }
@@ -1000,6 +1000,329 @@ window.QUESTIONS_DATA = [
     pitfalls: {
       zh: '别忘了提前准备 2 个高情商反问面试官的问题（例如：“贵院信息中心今年在 AI 应用验证或智慧医院建设方面，最希望新人先帮团队攻克哪类场景？”）。',
       en: 'Always prepare 2 thoughtful questions for the panel—e.g., asking which AI validation or clinical workflow bottlenecks a new engineer could help tackle first.'
+    }
+  },
+
+  // ================= TRACK 7: RESUME & PROJECT DEEP-DIVE (Personalized to Sun Yang) =================
+  {
+    id: 'q31',
+    track: 'resume_deep',
+    req: 'req3',
+    freq: 'must',
+    difficulty: 'core',
+    timeSec: 150,
+    title: {
+      zh: '【跨界履历必考】你本科是英语，在建行北京分行做了两年客户经理，后来去澳大利亚国立大学读计算机硕士，现在又应聘医院信息中心——这段跨界轨迹背后是什么逻辑？我们怎么确定你不会干一年又转行？',
+      en: '[Resume Must-Ask] You studied English, worked 2 years at CCB, switched to an ANU Master of Computing, and now apply to a Hospital IT Center. What connects this path, and why should we trust your long-term commitment?'
+    },
+    intent: {
+      zh: '面试官拿到你的简历 100% 会问的第 1 道深挖题！考官不是排斥跨专业，而是担心你“职业定位飘忽不定”或“基础不牢”；答好了反而瞬间变身全场最立体的复合型人选。',
+      en: 'Virtually guaranteed to be asked the moment the panel sees your resume! They want to see an intentional, coherent progression—not aimless career-hopping.'
+    },
+    framework: [
+      { zh: '把三段经历串成一条清晰主线，而非碎片拼接：“公共服务与沟通底色（英语+建行一线）→ 发现技术赋能系统的热爱（建行跨行支付测试验收）→ 系统补齐硬核工科与 AI 能力（ANU 计算机硕士 + 智源实习）”', en: 'Unify all three chapters into one intentional arc: service & communication foundation (English + CCB) → sparked passion for mission-critical systems (cross-bank payment UAT) → rigorous engineering & AI mastery (ANU + BAAI)' },
+      { zh: '直面“稳定性”疑虑：强调每一次跨越都是围绕“用技术服务大型民生机构”做能力叠加，而医院信息中心正是让英语、一线服务、合规系统测试与编程/AI 验证四项能力同时落地的终点站', en: 'Address retention directly: every step stacked skills toward serving vital public institutions—a hospital IT center uniquely unites all four strengths' },
+      { zh: '用硬成果打消“跨专业技术不够深”的担忧：随口点出 Stuverse 全栈+pgvector、NanoGPT/Flow Matching、Java 单链表 O(N) 优化与 JUnit 100% 覆盖', en: 'Neutralize any tech-depth doubts with concrete proof: Stuverse (FastAPI/pgvector), NanoGPT/Flow Matching, and O(N) Java algorithms with 100% JUnit coverage' }
+    ],
+    answer: {
+      zh: '各位老师，乍一看我的经历像跨了几个行业，但其实贯穿始终只有一条非常清晰的主线——**“用扎实的技术与沟通，服务高信任度的公共民生场景”**。本科读英语、拿专八，练的是信息理解与跨文化表达；毕业进建行北京分行做了两年客户经理，一方面让我彻底体会到服务真实公众的价值，另一方面在深度参与**跨行支付金融系统项目**的流程梳理、测试验收和上线跟进时，我发现相比单纯做金融销售，我更着迷于把支撑千万人运转的底层信息系统打磨得更稳、更顺畅。所以我非常坚定地辞职去澳大利亚国立大学系统攻读计算机硕士，并在北京智源人工智能研究院实习，用高强度项目（像 Stuverse 全栈与 pgvector 向量检索、NanoGPT 与 Flow Matching 实验、智源网页监控系统以及 JUnit 100% 覆盖的 Java 底层代码）把工程和 AI 验证功底补得非常扎实。现在应聘医院信息中心绝不是一时兴起，而是我过去所有积累的“完美交汇点”——这里既需要计算机与 AI 验证的硬实力，也极度看重强合规系统意识、一线临床服务心态和跨部门沟通力。我投入两年时间完成转型，就是为了找一个值得深耕五年、十年的专业领域扎根下去。',
+      en: 'At first glance my path spans several domains, yet one clear thread connects every step: **using reliable technology and clear communication to serve high-trust public institutions.** My English degree (TEM-8) sharpened communication; two years at CCB Beijing Branch taught me frontline service—and while participating in testing, workflow mapping, and UAT for a **cross-bank payment system**, I realized my real passion was engineering reliable infrastructure rather than retail sales. That led me to deliberately pursue a Master of Computing at ANU and intern at BAAI, building real technical depth through Stuverse (`FastAPI + PostgreSQL/pgvector`), PyTorch generative experiments (`NanoGPT` & `Flow Matching`), BAAI’s web monitoring system, and 100%-tested Java libraries. Applying to a hospital information center is not a whim—it is the exact intersection where my coding/AI validation, regulated-system UAT mindset, frontline empathy, and bilingual communication all pay off. I invested two years in this transition precisely to build a long-term career here.'
+    },
+    followUps: [
+      { zh: '你放弃银行稳定工作出国读计算机，家人支持吗？如果医院前期工作偏琐碎运维，你会有心理落差吗？', en: 'Did your family support leaving a stable bank job for computing? Will routine hospital IT support feel underwhelming?' }
+    ],
+    pitfalls: {
+      zh: '忌吐槽建行销售业绩压力大才逃跑读研（显得抗压差或逃避现实）；要把转型讲成“在跨行支付系统验收中发现热爱技术赋能，主动升级能力”。',
+      en: 'Never frame leaving the bank as "escaping sales stress"—frame it as discovering your love for mission-critical system engineering during payment UAT.'
+    }
+  },
+  {
+    id: 'q32',
+    track: 'resume_deep',
+    req: 'req2',
+    freq: 'must',
+    difficulty: 'advanced',
+    timeSec: 150,
+    title: {
+      zh: '【Stuverse 项目深挖】你在 Stuverse 里用 FastAPI + PostgreSQL/pgvector + sentence-transformers 做了向量检索推荐。请讲清检索链路细节；如果把这套架构搬到医院做「医保政策/诊疗指南 RAG」，需要做哪些关键改造？',
+      en: '[Stuverse Deep-Dive] In Stuverse, you built semantic retrieval with FastAPI, PostgreSQL pgvector, and sentence-transformers. Explain the pipeline, and detail what must change to adapt it for a hospital RAG PoC.'
+    },
+    intent: {
+      zh: '技术官最喜欢问的“简历项目迁移题”！同时检验 Stuverse 是不是你自己亲手写的（能不能说出向量维度、索引、余弦相似度细节）以及你的医疗场景改造思维。',
+      en: 'Verifies genuine ownership of Stuverse (embeddings, distance metrics, pgvector indexing) AND your ability to adapt it to hospital RAG requirements.'
+    },
+    framework: [
+      { zh: '讲清 Stuverse 原始链路：抽取用户兴趣/技能/背景文本 → `sentence-transformers` 生成定长 Embedding → 存入 PostgreSQL `pgvector` 列 → 查询时算余弦相似度（Cosine Distance）做 Top-K 召回并通过 FastAPI 返回', en: 'Explain Stuverse pipeline: user profile text → `sentence-transformers` embedding → PostgreSQL `pgvector` column → cosine-similarity Top-K query exposed via FastAPI' },
+      { zh: '点出这套架构对医院的天然优势：医院最怕引入一堆复杂分布式中间件（运维成本高）；`PostgreSQL + pgvector` 一套关系库同时搞定业务元数据、权限过滤与向量检索，私有化部署和维护极其轻量', en: 'Highlight hospital fit: `PostgreSQL + pgvector` avoids heavy standalone vector-DB ops overhead by unifying relational metadata, RBAC filtering, and vector search' },
+      { zh: '提出 4 项医疗级核心改造：① 中文医疗领域 Embedding + PostgreSQL 全文检索（BM25/FTS）混合召回 + Rerank（解决精确 ICD/医保编码漏检）；② 元数据强过滤（文档版本号、生效日期、作废标记）；③ 接入内网本地 LLM（Ollama/vLLM）+ 强制原文条款引用与无依据拒答；④ 前置 PHI 脱敏网关与 80-100 题临床评测集验证', en: '4 hospital upgrades: (1) Chinese/medical embeddings + Postgres FTS/BM25 hybrid search + reranker; (2) version/effective-date metadata filtering; (3) on-prem LLM (Ollama/vLLM) with mandatory citations & abstention; (4) PHI scrubbing + curated eval suite' }
+    ],
+    answer: {
+      zh: '在 **Stuverse** 中，我的向量检索链路是这样落地的：先将用户的技能、兴趣标签和背景文本拼接规范化，使用 `sentence-transformers` 编码成稠密向量写入 PostgreSQL 的 `pgvector` 字段，同时建立向量索引（如 HNSW/IVFFlat）；查询时把目标用户画像同样编码，用 SQL 层的余弦距离运算符（`<=>`）结合关系表里的屏蔽/黑名单条件做过滤后返回 Top-K 相似用户，再由 FastAPI 封装成 REST 接口。我特别喜欢这套架构的一点是，它非常适合直接迁移到医院做私有化知识库 RAG——因为医院信息中心运维资源宝贵，用 PostgreSQL 一库通吃“业务权限表 + 元数据 + 向量检索”比额外维护一套独立分布式向量集群轻得多。不过真正搬到医院医保/指南问答验证，我必须补四项关键改造：第一，换用中文/医学表现更好的开源 Embedding，并利用 PostgreSQL 全文检索或 BM25 做“关键词 + 向量混合检索 + Rerank”，防止医保精确编码或药名被纯向量漏检；第二，在 Postgres 元数据表里强校验文档版本号与生效日期，先 SQL 过滤掉作废政策再做向量检索；第三，后端接入院内本地部署的开源大模型（Ollama/vLLM），Prompt 强约束逐句标注条款出处、证据不足直接拒答；第四，补齐患者隐私脱敏与包含无答案陷阱题的评测集，用数据证明幻觉率达标再进科室试点。',
+      en: 'In **Stuverse**, I normalized each user’s skills, interests, and background text, encoded them via `sentence-transformers` into PostgreSQL `pgvector` columns with vector indexing (HNSW/IVFFlat), and queried Top-K neighbors via cosine distance (`<=>`) combined directly with relational filters (such as blocked users) behind FastAPI endpoints. This unified relational + vector architecture is actually a huge win for hospitals—avoiding separate vector-database operational overhead. To adapt it for a hospital insurance/guideline RAG PoC, I would make four critical upgrades: (1) swap to strong Chinese/biomedical embeddings and add hybrid search (Postgres full-text/BM25 + `pgvector` + reranker) so exact ICD or policy codes never miss; (2) filter active `version` and `effective_date` via SQL before vector ranking so expired rules never appear; (3) pair with an on-premise LLM (Ollama/vLLM) enforcing clause-level citations and explicit abstention; and (4) add pre-pipeline PHI scrubbing plus an evaluation suite with unanswerable traps before clinical piloting.'
+    },
+    followUps: [
+      { zh: '在 PostgreSQL pgvector 里，先做 SQL `WHERE` 条件过滤再做向量近似检索（Pre-filtering），还是先召回 Top-K 再过滤（Post-filtering）？有什么坑？', en: 'In pgvector, what are the pitfalls of post-filtering vs. pre-filtering when combining SQL `WHERE` clauses with vector search?' },
+      { zh: '如果用户修改了自己的资料，你怎么更新 Stuverse 里的向量？同步更新还是异步队列？', en: 'When a user updates their profile in Stuverse, do you recompute the embedding synchronously or asynchronously?' }
+    ],
+    pitfalls: {
+      zh: '忌被追问 pgvector 距离度量（余弦/L2/内积）或索引类型（HNSW/IVFFlat）时答不上来；记住在医院场景一定要强调“SQL 元数据先过滤过期政策和权限”。',
+      en: 'Be ready to explain cosine distance vs. L2 and HNSW/IVFFlat indexes, and emphasize SQL metadata filtering for expired policies and access control.'
+    }
+  },
+  {
+    id: 'q33',
+    track: 'resume_deep',
+    req: 'req5',
+    freq: 'high',
+    difficulty: 'advanced',
+    timeSec: 120,
+    title: {
+      zh: '【Stuverse 安全与容器化】你在 Stuverse 里用了 JWT 鉴权、密码哈希、依赖注入和 Docker Compose + health check。如果部署进医院内网并通过等保 2.0 三级，还差哪些安全加固？',
+      en: '[Stuverse Security & Ops] Stuverse uses JWT auth, password hashing, Docker Compose, and health checks. What additional hardening is required to meet hospital intranet & MLPS 2.0 Level 3 standards?'
+    },
+    intent: {
+      zh: '检验你的安全意识是否停留在“校园项目级别”——能否一眼说出医院等保 2.0 三级的升级差距，直接展现工程成熟度！',
+      en: 'Tests whether you can elevate a student project’s baseline security up to hospital MLPS 2.0 Level 3 compliance.'
+    },
+    framework: [
+      { zh: '先肯定现有良好习惯：密码加盐哈希（bcrypt/argon2）、JWT + FastAPI 依赖注入鉴权、环境变量隔离密钥、Docker health check，说明基础工程规范过关', en: 'Anchor existing solid habits: salted password hashing, FastAPI dependency-injected JWT auth, env-based secrets, and Docker health checks' },
+      { zh: '针对医院等保 2.0 三级的 5 项核心升级：① 对接院内统一认证（SSO/LDAP/CA 电子签名）替代独立注册，叠加基于科室/角色的细粒度 RBAC；② 解决 JWT 登出/吊销短板（短生命周期 Access Token + Refresh Token 黑名单/Redis 强制失效 + 超时锁屏）；③ 全量审计日志（谁、何时、查了哪位患者、导出何字段，日志留存 ≥ 6 个月防篡改）；④ 传输与落盘加密（内网 HTTPS/TLS + 敏感字段加密/脱敏）；⑤ 容器安全加固（内网离线镜像仓库、非 root 运行容器、依赖漏洞扫描、与核心 HIS 隔离部署）', en: '5 MLPS 2.0 upgrades: (1) Hospital SSO/LDAP + dept-level RBAC; (2) Short-lived JWT + server-side revocation & idle timeout; (3) Tamper-evident 6-month audit logs (who accessed which patient); (4) TLS in transit & encryption/masking at rest; (5) Offline air-gapped Docker images, non-root containers, vulnerability scanning' }
+    ],
+    answer: {
+      zh: '在 **Stuverse** 里我已经把基础安全规范做好了——比如密码哈希存储、基于 FastAPI 依赖注入的 JWT 校验、敏感配置走环境变量以及 Docker health check。但如果部署进医院内网并对标等保 2.0 三级，至少还要做五项关键加固：第一，**身份与权限升级**：医院不能让用户自由注册，要对接院内统一单点登录（SSO/LDAP）甚至医师 CA 证书，并把权限细化到“角色 + 科室”的 RBAC，杜绝跨科越权查病历；第二，**会话与令牌安全**：标准无状态 JWT 退出后不易立刻失效，院内必须配极短过期时间 + 服务端黑名单机制 + 诊室电脑无操作自动超时锁屏；第三，**不可抵赖的审计日志**：记录每一次敏感查询与 AI 调用的操作人、IP、时间、涉及患者范围，独立留存至少 6 个月以备等保审计；第四，**全链路加密与脱敏**：强制 HTTPS 传输，数据库敏感字段加密或测试环境全面脱敏；第五，**内网容器运维合规**：医院内网往往物理断外网，Docker 镜像必须走院内私有镜像仓离线打包、容器以非 root 用户运行并做好依赖漏洞扫描与资源限额，确保新服务故障时绝不波及同宿主机核心业务。',
+      en: 'In **Stuverse**, I established clean security fundamentals—hashed passwords, FastAPI dependency-injected JWT auth, env-isolated secrets, and container health checks. For a hospital intranet under MLPS 2.0 Level 3, I would add five major hardenings: (1) replace open registration with hospital SSO/LDAP and fine-grained Role + Department RBAC; (2) shorten JWT lifetimes with server-side revocation and automatic workstation idle timeouts; (3) add immutable 6-month audit logs tracking who queried which patient record and when; (4) enforce TLS in transit plus field-level encryption/masking at rest; and (5) build air-gapped offline Docker images running as non-root with vulnerability scans and strict CPU/memory caps so a PoC container can never impact core systems.'
+    },
+    followUps: [
+      { zh: '医院内网不能连公网 Docker Hub，你怎么把 Stuverse 这类 Docker Compose 项目部署到离线内网服务器上？', en: 'Hospital intranets cannot reach public Docker Hub—how do you deploy a Docker Compose stack onto an air-gapped server?' }
+    ],
+    pitfalls: {
+      zh: '忌回答“我有 JWT 就很安全了”；记住离线打包（`docker save/load` 或内网私有 Registry）和审计日志留存是医院实操高频考点！',
+      en: 'Never claim "JWT alone is secure enough"—remember offline image packaging (`docker save/load` or private registry) and 6-month audit logs.'
+    }
+  },
+  {
+    id: 'q34',
+    track: 'resume_deep',
+    req: 'req2',
+    freq: 'must',
+    difficulty: 'advanced',
+    timeSec: 150,
+    title: {
+      zh: '【NanoGPT 项目深挖】医院信息中心通常不会从零训练语言模型，那你在 NanoGPT 故事生成项目里做的语料清洗、多数据集混合配比与误差分析，对医院 AI 应用验证到底有什么实际价值？',
+      en: '[NanoGPT Deep-Dive] Hospitals rarely pre-train LLMs from scratch. What practical value does your NanoGPT work (corpus mixing, perplexity tracking, error analysis) bring to hospital AI application validation?'
+    },
+    intent: {
+      zh: '极其真实的犀利追问！检验你能否把“学术/课程实验”升华成“医院工程验证能力”，避免被贴上“只会做学术玩具”的标签。',
+      en: 'Sharp practical probe testing whether you can translate an academic PyTorch training project into real-world hospital AI validation insight.'
+    },
+    framework: [
+      { zh: '直接正面回应：非常同意医院不需要从零预训练大模型，但这段经历带给我的核心资产是**底层洞察 + 数据驱动验证方法论**，具体体现在三个直接迁移点', en: 'Agree directly: hospitals shouldn’t pre-train from scratch—the real transferable asset is deep model intuition and data-driven validation discipline' },
+      { zh: '迁移点 1（数据配比与质量决定上限）：我在混合 ROCStories、TinyStories、WritingPrompts 时直观验证了“数据分布偏差与噪声会直接引发过拟合与重复输出”——迁移到医院就是：做 RAG 知识库清洗或 LoRA 病历微调前，数据去重、格式统一和正负样本均衡比盲目调参重要 10 倍', en: 'Transfer 1 (Data quality drives output): mixing ROCStories/TinyStories/WritingPrompts proved how corpus imbalance causes overfitting & repetition—directly guiding hospital RAG corpus governance and LoRA data curation' },
+      { zh: '迁移点 2（超越单一指标的误差分析 Error Analysis）：我发现只看 Loss/Perplexity 下降不够，必须人工抽检生成样本，才会发现“重复生成、叙事不一致、逻辑衔接弱”等隐蔽缺陷——迁移到医院就是：绝不轻信厂商 PPT 上的单一准确率，必建临床坏例库（Bad Case Taxonomy）逐类排查幻觉与漏诊', en: 'Transfer 2 (Beyond single metrics): low PPL still hid repetition and narrative inconsistency until sample error analysis exposed them—just like hospital PoCs require clinical bad-case taxonomies beyond offline accuracy' },
+      { zh: '迁移点 3（懂底层推理与采样控制）：亲手跑过 `train.bin/val.bin` 和解码采样，让我在排查医院开源模型复读机、长文本退化或显存溢出时能快速定位参数与上下文根因', en: 'Transfer 3 (Under-the-hood debugging): hands-on training/decoding experience helps diagnose repetition loops, context degradation, and VRAM bottlenecks when serving local LLMs' }
+    ],
+    answer: {
+      zh: '非常赞同，医院信息中心的核心任务是“安全落地和验证应用”，绝不应该盲目从零预训练大模型。但 **NanoGPT** 这段底层实践恰恰给了我三个“只靠调 API 很难具备”的实战优势：第一是**对数据质量与配比的敬畏**——当我把 ROCStories、TinyStories 和 WritingPrompts 按不同比例混训时，亲眼看到数据分布一偏或清洗不彻底，模型就会立刻出现过拟合和重复循环；放到医院做 RAG 知识库或专科 LoRA 验证时，我第一时间会死磕数据清洗、去重和样本分布，而不是盲目怪模型不够大。第二是**不迷信单一指标的误差分析习惯**——实验中我发现即使验证集 Loss 和 Perplexity 看着在降，人工抽查生成样本依然能揪出叙事前后矛盾、逻辑断层和复读问题；这完全对应医疗 AI 验证的痛点——如果只听厂商报一个“综合准确率 95%”就上线非常危险，必须像这样拆解错误类型（幻觉、漏检、过时条款、逻辑冲突）逐项验实。第三是**底层排障能力**——因为懂 Token 化、上下文窗口和解码采样原理，以后医院私有化部署开源模型出现输出乱码、重复死循环或长病历截断时，我能快速定位并调优。',
+      en: 'I completely agree—hospitals should validate and deploy practical applications, not pre-train LLMs from scratch. Yet building **NanoGPT** hands-on gave me three strengths that pure API users often lack. First, **respect for data quality and balance**: mixing ROCStories, TinyStories, and WritingPrompts showed immediately how skewed or noisy data triggers overfitting and repetition—teaching me to scrutinize corpus cleanliness first in hospital RAG or LoRA pilots. Second, **disciplined error analysis beyond headline metrics**: even when Loss and Perplexity dropped, inspecting generated samples revealed repetition and logical inconsistencies. In a hospital, that prevents trusting a vendor’s flashy "95% accuracy" slide without auditing specific failure modes like hallucinations or stale policy citations. Third, **under-the-hood debugging**: knowing tokenization, context windows, and sampling mechanics lets me troubleshoot repetition loops, truncation, or latency issues on local hospital LLMs quickly.'
+    },
+    followUps: [
+      { zh: '在 NanoGPT 实验里，遇到“重复生成”或“过拟合”时，你具体试过哪些手段去缓解？', en: 'When you observed repetition or overfitting in NanoGPT, what specific interventions did you test to mitigate them?' }
+    ],
+    pitfalls: {
+      zh: '忌陷入纯公式或过度炫耀“我会预训练 GPT”；始终把底层实验拉回到“怎么帮医院科学验真伪、控幻觉、省预算”。',
+      en: 'Do not get lost in textbook theory—always connect low-level training insights back to rigorous hospital PoC evaluation and vendor vetting.'
+    }
+  },
+  {
+    id: 'q35',
+    track: 'resume_deep',
+    req: 'req2',
+    freq: 'high',
+    difficulty: 'advanced',
+    timeSec: 120,
+    title: {
+      zh: '【Flow Matching 对比实验】你在 Flow Matching 项目中比较了 x-prediction / v-prediction 与不同 loss 在 D=2、8、32 维下的稳定性。请用非专业人员也能听懂的话讲讲你的结论，并说说这种验证方法怎么用到医院 AI 选型？',
+      en: '[Flow Matching Benchmark] You compared x-prediction vs. v-prediction and loss choices across D=2, 8, and 32. Explain your finding simply, and explain how this benchmarking mindset applies to hospital AI selection.'
+    },
+    intent: {
+      zh: '一石二鸟：同时考你“深奥技术说人话（JD Req 3）”和“严谨控制变量评估多个候选 AI 方案（JD Req 2）”。',
+      en: 'Tests two skills at once: explaining complex math plainly (Req 3) and applying controlled benchmarking to compare hospital AI options (Req 2).'
+    },
+    framework: [
+      { zh: '一句话通俗解释结论（说人话！）：在二维简单平面里两种预测方式看起来差不多，但当问题维度升到 32 维变复杂时，直接预测目标终点（`x-prediction`）比预测每一步速度方向（`v-prediction`）误差累积更小、稳定性明显更好', en: 'Plain-language takeaway: in simple 2D space both parameterizations looked similar, but as complexity scaled to 32D, predicting the target directly (`x-prediction`) resisted error drift far better than predicting step-by-step velocity (`v-prediction`)' },
+      { zh: '提炼“医院 AI 选型验证的黄金启示”：① **小规模玩具测试通过 ≠ 真实高复杂场景稳定**（就像 2D 跑得通但 32D 崩了，医院 AI 也必须用复杂多病种长病历做压力测试，不能只测 5 条简单样例）；② **控制变量矩阵评测**（固定同一套评测集，横向对比模型/框架/量化组合，用可视化与定量曲线拍板，拒绝拍脑袋选型）', en: 'Hospital PoC lessons: (1) Simple demo success does not guarantee complex real-world stability—always stress-test on messy multi-morbidity notes, not 5 toy prompts; (2) Use controlled comparison matrices on one fixed eval set to make objective selection decisions' }
+    ],
+    answer: {
+      zh: '用通俗的话来讲，Flow Matching 可以想象成把一团随机噪声一步步“搬运”成目标分布：其中 `v-prediction` 相当于预测每一步的移动速度方向，而 `x-prediction` 相当于直接瞄准最终目的地。我的对比实验发现，在简单的二维场景（D=2）里，两种方案表现都很不错、肉眼看不出太大差别；但把空间维度拉高到 D=8 甚至 D=32 后，`v-prediction` 的误差随着维度扩展更容易发散，而 `x-prediction` 依然保持稳定收敛。这段实验带给我用在医院 AI 选型里最宝贵的两个工程原则：第一，**永远不要因为“简单样例跑得漂亮”就草率上线**——就像 2 维表现好不代表 32 维不翻车，医院引入任何 AI 框架或厂商方案，都必须拿真实的复杂长病历、罕见病缩写、高并发边界场景去压测；第二，**坚持控制变量矩阵对比**——固定同一套脱敏临床评测集，把不同候选模型、不同检索策略或不同量化精度放在同一张定量对比表里横向打分，用客观证据帮医院选出最稳妥、性价比最高的方案。',
+      en: 'In plain terms, Flow Matching gradually transports random noise into a target distribution: `v-prediction` predicts step-by-step velocity, whereas `x-prediction` aims directly at the target endpoint. My controlled experiments showed that in simple 2D space both worked nicely, yet as dimensionality scaled to D=8 and D=32, `v-prediction` degraded while `x-prediction` stayed much more stable. That directly informs two rules I bring to hospital AI validation: first, **never trust a clean toy demo**—just as 2D success hid 32D instability, a hospital AI PoC must be stress-tested on messy long clinical notes, abbreviations, and edge cases before piloting; second, **evaluate via controlled comparison matrices**—benchmarking candidate models, retrieval pipelines, or quantization levels on the exact same de-identified clinical eval set so leadership makes objective, evidence-backed decisions.'
+    },
+    followUps: [
+      { zh: '如果医院同时有两家 AI 厂商来演示病历质控产品，两家演示 PPT 都说自己准确率 95%，你会怎么设计一场公平的“院内盲测选型验证”？', en: 'If two AI vendors both demo EMR QC tools claiming 95% accuracy, how would you design a fair blind head-to-head benchmark inside the hospital?' }
+    ],
+    pitfalls: {
+      zh: '忌满嘴“流形假设、微分方程向量场”把非算法面试官讲懵；用“瞄准终点 vs 预测每步速度”的比喻清晰易懂又能体现真懂。',
+      en: 'Avoid drowning non-ML interviewers in ODE/manifold math—use a clear intuitive analogy then pivot swiftly to hospital benchmarking discipline.'
+    }
+  },
+  {
+    id: 'q36',
+    track: 'resume_deep',
+    req: 'req3',
+    freq: 'must',
+    difficulty: 'core',
+    timeSec: 150,
+    title: {
+      zh: '【智源 BAAI 实习深挖】你在北京智源人工智能研究院开发了「网页内容监控系统」，还参与了 FlagOS 等国家级项目的跨部门对接。讲讲监控系统的具体设计与难点，以及在科研院所跨部门协作的收获？',
+      en: '[BAAI Internship Deep-Dive] At BAAI, you built a web content monitoring system and coordinated across departments on national projects like FlagOS. Walk through the tool’s design and what you learned about cross-team execution.'
+    },
+    intent: {
+      zh: '验证唯一一段 AI 顶级机构实习的含金量！医院非常看重“能在大型体制/科研机构里既写得出实用小工具、又搞得定跨部门推进”的复合新人。',
+      en: 'Validates the depth of your BAAI internship—hospitals love engineers who can both ship practical internal tools and coordinate smoothly across institutional departments.'
+    },
+    framework: [
+      { zh: '技术落地（网页内容监控系统）：交代业务痛点（人工反复盯多个外部/行业动态页面效率低、易漏重要更新）→ 技术实现（定时采集、页面结构变更/哈希去重比对、关键词/价值过滤、自动推送通知、异常处理与日志）→ 实际价值（减少人工重复刷网页，确保部门及时获取关键信息）', en: 'Tech delivery (Web Monitoring System): pain point (manual checking was slow & error-prone) → implementation (scheduled fetching, diff/dedup detection, relevance filtering, automated push notifications, error resilience) → impact (saved manual effort & protected team efficiency)' },
+      { zh: '跨部门推进（FlagOS / 国家技术创新中心 / 非洲联盟项目）：讲清如何做“节点清单化、信息精准同步、提前暴露阻塞点、把技术与行政/外事口径对齐”', en: 'Cross-department coordination (FlagOS / National Innovation Center / African Union): structured milestone tracking, clear stakeholder handoffs, surfacing blockers early, aligning technical & administrative expectations' },
+      { zh: '主动迁移到医院信息中心：医院同样是典型“科研+临床+职能多部门并存”的大型机构，这种“内部提效开发 + 跨部门稳妥落地”的双重能力能直接复用', en: 'Bridge to hospital IT: hospitals similarly unite clinical, research, and administrative departments—both internal tool-building and structured coordination transfer seamlessly' }
+    ],
+    answer: {
+      zh: '在智源实习虽然时间紧凑，但对我特别有实战价值，正好锻炼了“写实用工具”和“大机构跨部门落地”两项能力。技术上，部门原本需要人工定期去查很多外部和行业网页，耗时又容易漏掉重要动态，我开发了「网页内容监控系统」：通过定时采集目标页面、提取核心正文并做内容哈希/差异比对来识别真正的新增变更（避免每次重复推送垃圾告警），再结合关键词规则筛选高价值信息自动推送，同时加上了请求超时重试和页面结构异常日志，确保系统稳健运行、切实减轻团队盯盘负担。在项目协作上，参与 **FlagOS** 和**人工智能前沿交叉国家技术创新中心建设**这类国家级项目，以及与**非洲联盟外籍专家**的英文书信接待对接，让我学会了在多部门复杂环境中推进事情的章法：把模糊目标拆成明确时间节点和责任人、沟通前把背景和需拍板事项写进一页清晰纪要、提前预判衔接风险而不是等出岔子再补救。大型医院信息中心同样需要一边做技术开发支撑、一边对接医务、护理、医保、科研和外部厂商，我在智源练就的这套工作方法可以直接拿来用。',
+      en: 'My BAAI internship sharpened two skills hospitals value deeply: shipping practical internal tools and driving multi-department institutional execution. Technically, teammates previously checked external sites manually, wasting time and risking missed updates. I built a web content monitoring system that ran scheduled fetches, extracted core text, performed content-hash diffing to avoid duplicate alert fatigue, filtered high-value updates for automated pushing, and logged network/parsing anomalies gracefully. On coordination, supporting national initiatives like **FlagOS** and the **National AI Frontier Innovation Center**—plus English correspondence for the **African Union** expert delegation—taught me how to keep complex multi-department initiatives moving: break goals into clear owners and milestones, send crisp written briefs before meetings, and flag blockers early. Those exact habits translate cleanly to coordinating with clinical, nursing, insurance, and research departments in a hospital.'
+    },
+    followUps: [
+      { zh: '如果监控的目标网页突然改版导致解析失败，你的系统怎么发现并快速修复？', en: 'If a monitored webpage suddenly changes its HTML layout and breaks parsing, how does your system detect and recover from it?' },
+      { zh: '如果让你把类似的监控思路用到医院里，你觉得医院信息中心最需要监控哪些内容？', en: 'How could you apply a similar monitoring mindset inside a hospital information center?' }
+    ],
+    pitfalls: {
+      zh: '忌夸大在国家级项目中的角色（比如吹成“我主导了 FlagOS”）；坦诚定位自己做好了“跨部门对接落实与内部提效开发”，反而更显诚实靠谱。',
+      en: 'Never overstate your role in national initiatives—be honest and specific about supporting cross-department coordination and delivering the monitoring system.'
+    }
+  },
+  {
+    id: 'q37',
+    track: 'resume_deep',
+    req: 'req4',
+    freq: 'must',
+    difficulty: 'core',
+    timeSec: 150,
+    title: {
+      zh: '【建行经历迁移必考】你在建行北京分行参与了「跨行支付金融系统」的测试验收与业务流程梳理，还做过两年一线客户经理。你觉得银行核心系统经历对医院信息中心有什么实质帮助？',
+      en: '[CCB Experience Transfer] At CCB Beijing Branch, you worked on cross-bank payment system UAT/workflow mapping and frontline client service. How does banking experience practically help a Hospital Information Center?'
+    },
+    intent: {
+      zh: '这是你拉开和其他 2027 纯校招生差距的最大杀手锏！答透“银行支付 ↔ 医院 HIS”的高度同构性，会让主任眼前一亮。',
+      en: 'Your biggest unfair advantage over typical fresh grads! Articulating the structural parallel between banking payment systems and hospital HIS will impress the IT Director.'
+    },
+    framework: [
+      { zh: '点透银行核心系统与医院 HIS 的 4 大高度共通点：① 7×24 高可用容错极低（支付中断引发投诉，HIS 中断危及医疗安全）；② 强监管强隐私合规（金融合规 ↔ 等保 2.0/患者 PHI）；③ 业务流极其复杂多方联调（跨行清算 ↔ 医院挂号-医保-检验-药房多厂商集成）；④ 严谨的 UAT 验收与灰度上线纪律', en: 'Four deep parallels between Banking & Hospital HIS: (1) 24/7 zero-tolerance reliability; (2) strict regulatory/privacy compliance; (3) multi-party workflows & integrations; (4) disciplined UAT and pre-launch defect tracking' },
+      { zh: '突出你实操过的核心环节：站在业务方与研发之间梳理流程图、写/执行分阶段测试用例、记录并闭环跟进上线前缺陷——这正是医院信息中心对接临床科室和 HIS/AI 厂商时最急缺的“业务-技术翻译官”能力', en: 'Highlight your concrete UAT role: bridging business and dev teams—mapping flows, executing staged tests, and tracking pre-launch issues to closure—the exact "clinical-tech translator" hospitals need' },
+      { zh: '叠加两年一线服务与人文素养（千余养老金账户 + 影视宣传拍摄）：面对高压诊室和焦急医护时情绪极稳、共情力强、集体荣誉感足', en: 'Layer in frontline service & team spirit: calm under stress, empathetic with clinicians, high institutional pride' }
+    ],
+    answer: {
+      zh: '我觉得建行这两年是我非常宝贵的职场底色，甚至让我比很多纯校招生更懂医院信息中心的真实生态。原因有三个层面：第一，**银行跨行支付系统和医院 HIS 在底层基因上高度相似**——都属于 7×24 小时运转、强监管、数据高度敏感、一旦出错就会引发严重公共后果的核心民生系统。我在参与跨行支付金融系统不同阶段的测试与验收时，亲历了业务流程梳理、边界异常用例验证和上线前缺陷逐条闭环跟进，深刻懂得“绝不把未验证透的改动推上线”的敬畏心。第二，我天然具备**业务与技术之间的双向转译能力**——当时我站在业务和一线视角把痛点与异常精确反馈给技术团队，现在我又拿到了计算机硕士学位，能同时听懂临床医生的“业务语言”和厂商工程师的“代码日志”，大幅减少跨方沟通内耗。第三，**成熟的一线服务与抗压心态**——两年开立千余个人养老金账户、处理大量一线查询，让我习惯微笑接住焦虑、快速把急事办妥；这也让我面对医院临床一线支持、值班或紧急报表需求时，心态非常踏实稳健。',
+      en: 'My two years at CCB are a real asset for hospital IT for three reasons. First, **cross-bank payment systems and hospital HIS share the exact same DNA**: 24/7 availability, strict regulatory compliance, highly sensitive data, and zero tolerance for broken workflows. Running staged testing, mapping business flows, and tracking pre-launch defects for the payment system instilled deep launch discipline. Second, I act naturally as a **bilingual bridge between users and engineers**: at CCB I translated frontline pain points into actionable bug reports, and now with my Master of Computing I speak both the clinician’s workflow language and the vendor engineer’s code/log language. Third, **battle-tested frontline service maturity**: opening 1,000+ pension accounts and resolving daily inquiries trained me to stay calm, empathetic, and solution-oriented under pressure—directly matching a hospital’s clinical-first culture.'
+    },
+    followUps: [
+      { zh: '回忆一下在建行跨行支付系统验收时，你抓到过哪类印象最深的业务流程漏洞或测试缺陷？怎么推动解决的？', en: 'Recall one memorable workflow gap or defect you caught during CCB payment system UAT—how did you drive it to resolution?' }
+    ],
+    pitfalls: {
+      zh: '提前在脑子里回想 1 个建行跨行支付测试中真实具体的“发现问题→反馈→复测闭环”小细节（如某边界状态提示不清、对账字段遗漏、超时重试逻辑），防止被追问时答空！',
+      en: 'Prepare one concrete, true UAT detail (e.g., an edge-case validation error, reconciliation mismatch, or unclear UI prompt) in case the interviewer drills deeper!'
+    }
+  },
+  {
+    id: 'q38',
+    track: 'resume_deep',
+    req: 'req1',
+    freq: 'high',
+    difficulty: 'core',
+    timeSec: 120,
+    title: {
+      zh: '【Java 工程功底深挖】你在 UniSocial-Secure 里做了 DAO 分层、AVL 树、文本敏感词/变体字符审查与复杂 CSV 持久化，在 GenericLink-Java 里把 removeAll 从 O(N²) 优化到 O(N) 并做到 JUnit 5 100% 分支覆盖。讲讲你最看重哪个工程设计？',
+      en: '[Java Engineering Deep-Dive] Across UniSocial-Secure (DAO, AVL Tree, text moderation, CSV) and GenericLink-Java (O(N) lookahead removeAll, 100% JUnit 5 branch coverage), which engineering decision are you most proud of?'
+    },
+    intent: {
+      zh: '国内很多大型医院的既有业务系统、集成平台二次开发和接口中间件仍是 Java 生态！这道题证明你不止会 Python，Java 底层数据结构、分层解耦与单元测试功底同样扎实。',
+      en: 'Many legacy Chinese hospital systems and ESB middleware run on Java! Proving solid Java architecture, complexity optimization, and unit testing is a major plus.'
+    },
+    framework: [
+      { zh: '亮点 1（架构解耦与可替换性）：在 `UniSocial-Secure` 用 DAO 模式把业务逻辑与底层存储（AVL 树 / CSV）完全解耦并保留接口——放到医院，意味着后端从旧文件/旧库平滑迁移到新数据库或 CDR 时不用重写上层业务', en: 'Highlight 1 (Decoupled architecture): DAO pattern separating domain logic from AVL/CSV storage—critical in hospitals when migrating legacy data stores without rewriting upper workflows' },
+      { zh: '亮点 2（算法复杂度与严谨测试）：在 `GenericLink-Java` 用前瞻指针把连续重复删除从 O(N²) 降到 O(N)，并用 JUnit 5 覆盖空指针、头尾边界节点和并发修改异常达到 100% 分支覆盖——医院核心计费/医嘱系统最怕偶发 NPE 或并发修改 Bug', en: 'Highlight 2 (Algorithm & 100% test rigor): O(N²) → O(N) lookahead pointer plus 100% JUnit 5 branch coverage for nulls, boundaries, and concurrent modification—preventing production NPEs' },
+      { zh: '亮点 3（可扩展文本审查迁移）：敏感词 + 变体字符 + 误判测试思路，正好可直接复用到医院自由文本病历的 PHI 隐私脱敏与违规词质控模块', en: 'Highlight 3 (Transferable text filtering): variant-aware moderation + false-positive JUnit testing maps cleanly to hospital free-text PHI scrubbing' }
+    ],
+    answer: {
+      zh: '这两个 Java 项目最能代表我的三个工程习惯：**面向接口解耦、复杂度意识和边界测试洁癖**。我最看重的是两个设计：第一是在 **UniSocial-Secure** 中用 **DAO 分层 + 可替换存储接口**把业务对象管理和底层 AVL 树/CSV 持久化彻底解耦，同时在 CSV 解析里专门处理了分隔符、转义字符、空字段和多行文本等脏数据边界，并在文本审查模块支持变体字符识别和防误判测试——放到医院环境，老旧系统改造和导出报表里全是这类脏字符与存储升级需求，良好的接口分层和文本规则测试能省下大量维护代价。第二是在 **GenericLink-Java** 里，我没满足于把单链表 `removeAll` 跑通，而是分析出嵌套遍历导致连续重复元素删除退化到 O(N²) 的性能瓶颈，通过设计“前瞻指针”一次线性扫描压到 O(N)，并用 JUnit 5 针对空指针、头尾边界和 `ConcurrentModificationException` 做到 100% 分支覆盖。医院里不少核心中间件和业务系统都是 Java 生态，这种既懂性能优化又把边界异常测透的习惯，能确保我写出的接口和工具在临床环境里足够皮实可靠。',
+      en: 'Those two Java projects reflect three engineering habits I value most: decoupled interfaces, algorithmic efficiency, and boundary-test rigor. First, in **UniSocial-Secure**, I separated business logic from AVL-tree and CSV persistence via the **DAO pattern**, handled tricky CSV edge cases (embedded delimiters, escapes, empty fields, multiline strings), and built a variant-aware text filter tested against false positives—habits that translate straight to hospital legacy migrations and free-text PHI scrubbing. Second, in **GenericLink-Java**, rather than settling for a naive O(N²) `removeAll`, I designed a lookahead-pointer pass reducing batch removal to O(N) and achieved 100% JUnit 5 branch coverage across nulls, boundary nodes, and `ConcurrentModificationException`. Because many hospital backends and ESB integrations run on Java, bringing clean layering and defensive testing ensures reliable clinical software.'
+    },
+    followUps: [
+      { zh: '在 GenericLink-Java 里，你是怎么检测并抛出并发修改异常（`ConcurrentModificationException`）的？', en: 'In GenericLink-Java, how did you implement fail-fast `ConcurrentModificationException` detection?' }
+    ],
+    pitfalls: {
+      zh: '记住 `modCount` 与 `expectedModCount` 的 fail-fast 机制！既然简历写了并发修改异常 100% 覆盖，技术官极可能会顺嘴考这 30 秒的底层实现。',
+      en: 'Refresh `modCount` vs. `expectedModCount` fail-fast iterator mechanics—since it is on your resume, a Java interviewer may ask!'
+    }
+  },
+  {
+    id: 'q39',
+    track: 'resume_deep',
+    req: 'req3',
+    freq: 'high',
+    difficulty: 'core',
+    timeSec: 120,
+    title: {
+      zh: '【英语专八 & 双语优势】你持有英语专业八级、商务英语翻译证书，还在智源负责过非洲联盟外籍专家接待。在国内医院的信息中心，你的英语优势具体能带来哪些别人替代不了的价值？',
+      en: '[TEM-8 Bilingual Edge] You hold TEM-8, Business English Translation certification, and liaised with African Union experts at BAAI. What unique value does strong English bring inside a Chinese hospital IT center?'
+    },
+    intent: {
+      zh: '帮你把简历上看似“文科”的荣誉转化成实打实的岗位加分武器！（尤其适合三甲教学医院、国家医学中心、涉外/国际医疗部医院！）',
+      en: 'Helps you convert your English credentials into a concrete technical & organizational asset—especially valuable at top tertiary/teaching hospitals.'
+    },
+    framework: [
+      { zh: '价值 1（AI 框架一手跟进，快人一步）：PyTorch、HuggingFace、vLLM、LangChain、FHIR、DICOM 及最新医疗 AI 论文与开源项目文档全是一手英文，我能零翻译损耗第一时间读懂源码文档、Issue 与最新安全补丁，加速医院 AI 应用验证迭代', en: 'Value 1 (Zero-lag AI & standards mastery): primary docs for PyTorch, HuggingFace, vLLM, FHIR, DICOM, and medical AI papers are in English—enabling faster, error-free PoC validation and security patching' },
+      { zh: '价值 2（支撑医院临床科研与国际合作）：大型医院信息中心常需配合临床专家做国际多中心科研数据对接、国际标准评审（如 HIMSS 评级）或国际医疗部/外籍专家交流，我在智源对接非洲联盟外籍专家的实战经验能直接顶上', en: 'Value 2 (Research, HIMSS & global collaboration): supports international clinical research, HIMSS-style assessments, international clinics, and visiting foreign delegations (proven via BAAI’s African Union project)' },
+      { zh: '价值 3（结构化表达与跨文化沟通素养）：语言和演讲训练让我写技术方案、汇报 PPT 和跟临床沟通时逻辑更凝练清晰', en: 'Value 3 (Executive communication): sharpens technical writing, leadership demos, and clear clinical communication' }
+    ],
+    answer: {
+      zh: '在医疗数字化和 AI 快速演进的今天，英语专八对我来说不只是语言证书，而是三个实打实的工作加速器：第一，**一手追踪前沿 AI 框架与国际医疗标准**——现在医院要做 AI 应用验证，无论是 PyTorch、HuggingFace、vLLM 的最新特性和报错 Issue，还是 HL7 FHIR、DICOM、国际顶级期刊的医疗大模型评测方法，最权威的文档全是一手英文；我能无障碍直接读懂原文并快速落地验证，避免二手中文资料过时或翻译失真踩坑。第二，**支撑医院的国际交流、涉外医疗与高水平评级**——大型医院常有国际学术交流、国际多中心科研合作或对标国际标准（如 HIMSS）的需求，我在智源参与非洲联盟合作项目、独立通过英文书信协调保障外籍专家顺利接待的实战经验，遇到涉外技术对接时随时能顶得上去。第三，**更清晰的文档与沟通输出**——多年的中英互译与演讲训练（包括商务英语翻译和演讲比赛）让我特别擅长把复杂技术内容提炼成条理清楚、对方听得懂的汇报和文档，这对信息中心向上汇报和向下培训临床都很加分。',
+      en: 'In modern hospital IT, TEM-8 English acts as three practical force multipliers. First, **first-hand velocity on AI frameworks and healthcare standards**: authoritative docs, release notes, and issue threads for PyTorch, HuggingFace, vLLM, HL7 FHIR, DICOM, and clinical AI benchmarks are published in English first—letting me validate new tools faster without relying on outdated translations. Second, **supporting international medical collaborations and benchmarks**: top hospitals increasingly run international clinical departments, global research trials, or HIMSS-style evaluations, and my BAAI experience handling English correspondence and logistics for the African Union delegation prepares me immediately. Third, **crisp structured communication**: translation and public-speaking training honed my ability to distill complex engineering details into clear executive briefs and clinician-friendly guides.'
+    },
+    followUps: [
+      { zh: '[现场切换英文] Could you briefly explain how you would protect patient privacy when running an LLM PoC in our hospital?', en: 'Could you briefly explain how you would protect patient privacy when running an LLM PoC in our hospital?' }
+    ],
+    pitfalls: {
+      zh: '忌只说“我可以帮医院翻译英文网站”；要把英语和“第一时间读懂最新 AI 框架/医疗标准文档 + 国际科研/外籍专家技术对接”强绑定！',
+      en: 'Never reduce it to "I can translate brochures"—tie English directly to cutting-edge AI PoC engineering, HL7/FHIR specs, and international clinical collaboration.'
+    }
+  },
+  {
+    id: 'q40',
+    track: 'resume_deep',
+    req: 'req2',
+    freq: 'must',
+    difficulty: 'advanced',
+    timeSec: 150,
+    title: {
+      zh: '【简历边界压力追问】看你简历，你做过 sentence-transformers + pgvector 和 NanoGPT，但还没把大型开源 LLM（如 Qwen/DeepSeek）完整做成院内临床 RAG 或接进真实 HIS。入职后如果要你独立推进一个大模型应用验证，你怎么快速补齐这块工程缺口？',
+      en: '[Resume Gap Pressure Probe] Your resume shows sentence-transformers + pgvector and NanoGPT, not full open-weight LLM (Qwen/DeepSeek) clinical RAG integrated with HIS. How will you close that gap quickly if assigned to lead an on-prem LLM PoC?'
+    },
+    intent: {
+      zh: '最硬核的“实事求是 + 学习迁移”压力题！严防吹牛穿帮，同时检验你是否真正搞明白了“从 pgvector 检索 → 完整院内 LLM RAG 验证”之间到底只差哪几块拼图。',
+      en: 'Crucial honesty & engineering-maturity probe! Ensures you never bluff while proving you know the exact remaining pieces between `pgvector` retrieval and production-grade hospital LLM PoC.'
+    },
+    framework: [
+      { zh: '坦诚划清边界（绝不瞎吹）：承认目前独立部署 14B/32B 开源大模型接入真实临床系统还没有生产实操，但指出自己**已经拼好了其中最难的 70% 底座**', en: 'Be 100% honest—don’t bluff about production HIS LLM deployments, while showing you already master 70% of the underlying stack' },
+      { zh: '清晰列出“已有积木”与“待补的 3 块精准拼图”：已有积木 = `FastAPI` 接口 + `PostgreSQL/pgvector` 向量检索 + `sentence-transformers` + `Docker Compose` 容器化 + `PyTorch` 评测误差分析；待补的 3 块拼图 = ① 本地推理引擎部署与量化压测（Ollama / vLLM + AWQ 显存规划）② 复杂医疗文档解析与混合检索（PDF 表格解析 + BM25 + Rerank + 版本元数据）③ 医院合规与临床评测闭环（PHI 脱敏 + 忠实度/拒答率评测 + 医生盲评与降级熔断）', en: 'Map existing blocks (`FastAPI`, `PostgreSQL/pgvector`, `sentence-transformers`, `Docker`, `PyTorch` error analysis) vs. the exact 3 remaining pieces: (1) local serving & quantization (Ollama/vLLM), (2) PDF table parsing + BM25/Rerank + version metadata, (3) PHI scrubbing + faithfulness/abstention benchmarking + clinician review' },
+      { zh: '给出务实的 2 周落地验证路径：Week 1 在内网测试机拉起最小私有化闭环（Docker + Postgres/pgvector + Ollama/vLLM + 首批脱敏文档）并跑出 Baseline；Week 2 联动业务科室建 80-100 题评测集（含陷阱题）做定量调优，交出可决策的验证报告', en: 'Present a concrete 2-week PoC sprint: Week 1 stand up the air-gapped baseline (`Docker + pgvector + Ollama/vLLM`) on de-identified docs; Week 2 build an 80–100 item eval suite with clinicians, iterate retrieval/grounding, and deliver a quantified go/no-go report' }
+    ],
+    answer: {
+      zh: '非常感谢老师直接指出这一点，我也完全实事求是：目前我确实还没有在真实医院生产环境里把 Qwen 或 DeepSeek 这类大型开源模型接进 HIS/EMR。但我对自己极快补齐并扛起这项验证任务很有信心，因为从技术架构拆解来看，最核心的几块地基我已经在项目里打通了：**Stuverse** 让我熟练掌握了 `FastAPI + PostgreSQL/pgvector + sentence-transformers + JWT + Docker Compose`，**NanoGPT / Flow Matching** 让我养成了严谨的定量对比和误差分析习惯。真正需要向上衔接的，其实就精准集中在三块拼图：第一块是**院内本地大模型推理与显存压测**（用 Ollama 快验、切 vLLM 测并发和 AWQ 量化损失）；第二块是**复杂医疗文档解析与混合检索增强**（在现有 pgvector 基础上叠加 PDF 表格解析、PostgreSQL 全文/BM25、Rerank 以及政策版本有效期过滤）；第三块是**临床级安全评测闭环**（前置 PHI 脱敏、加入 20% 无答案陷阱题测忠实度与拒答率，并设计超时降级熔断确保绝不影响主业务）。如果入职交给我一个验证课题，第一周我就能在隔离测试机跑通最小私有化 Baseline，第二周拉上业务科室沉淀 80-100 题真实评测集做对比优化并输出完整验证报告，把风险和投入产出比清清楚楚呈现给团队。',
+      en: 'I appreciate you asking that directly, and I want to be completely honest: I have not yet deployed a large open-weight LLM like Qwen or DeepSeek into a live HIS/EMR production environment. However, I am confident I can close that gap rapidly because I already have the core foundation in place: **Stuverse** gave me hands-on fluency in `FastAPI`, `PostgreSQL/pgvector`, `sentence-transformers`, JWT auth, and Docker Compose, while **NanoGPT & Flow Matching** trained me in rigorous benchmarking and error analysis. That leaves three specific, well-defined pieces to connect: (1) local LLM serving and quantization benchmarking via Ollama/vLLM; (2) medical PDF/table ingestion paired with hybrid BM25 + `pgvector` + reranking and policy version metadata; and (3) hospital-grade guardrails—pre-pipeline PHI scrubbing, faithfulness/abstention suites with 20% unanswerable traps, and circuit-breaker fallbacks protecting HIS/EMR. Given an internal PoC assignment, I could stand up an isolated baseline in Week 1 and deliver a quantified, clinician-validated evaluation report by the end of Week 2.'
+    },
+    followUps: [
+      { zh: '如果让你今晚回家花半天时间，把 Stuverse 现有的 pgvector 后端改造成一个本地医保问答 Demo，你第一步写什么代码？', en: 'If you spent half a day tonight adapting your Stuverse pgvector backend into a local medical-policy QA demo, what would you code first?' }
+    ],
+    pitfalls: {
+      zh: '绝不要为了迎合面试官而编造自己做过医院大模型生产部署！诚实承认边界 + 精准拆解“已有 70% + 剩余 3 块拼图 + 2 周执行方案”，是技术面试官最欣赏的顶级高情商答法。',
+      en: 'Never bluff about production hospital LLM deployments! Candidly naming your boundary + mapping your existing 70% + a crisp 2-week plan wins instant interviewer respect.'
     }
   }
 ];

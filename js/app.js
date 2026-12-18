@@ -21,9 +21,9 @@
       lang: 'bilingual',
       mode: 'panel',
       level: 'standard',
-      major: '',
-      stack: 'Python, SQL, PyTorch, LangChain',
-      project: '',
+      major: '澳大利亚国立大学（ANU）计算机硕士（AI与软件工程方向）；本科英语学士（专八 TEM-8、商务英语翻译中级）',
+      stack: 'Python, Java, TypeScript, SQL, FastAPI, SQLAlchemy, PostgreSQL, pgvector, PyTorch, nanoGPT, Hugging Face Datasets, sentence-transformers, Docker, JUnit',
+      project: '① Stuverse 全栈平台（FastAPI + PostgreSQL/pgvector + sentence-transformers 向量推荐 + JWT + Docker）；② NanoGPT 故事生成与 Flow Matching 多维对比实验；③ 北京智源研究院实习（网页内容监控系统 + FlagOS 等国家级项目跨部门对接 + 非洲联盟外籍专家英文接待）；④ 建行北京分行 2 年客户经理（跨行支付金融系统测试验收与流程梳理 + 一线客户服务）；⑤ UniSocial-Secure & GenericLink-Java（DAO/AVL/敏感词审查/O(N)去重/JUnit 5 100%覆盖）',
       hitExp: 'no'
     }
   };
@@ -33,10 +33,16 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return structuredClone(defaultState);
       const parsed = JSON.parse(raw);
+      const mergedPromptCfg = { ...defaultState.promptCfg, ...(parsed.promptCfg || {}) };
+      if (!mergedPromptCfg.major) mergedPromptCfg.major = defaultState.promptCfg.major;
+      if (!mergedPromptCfg.project) mergedPromptCfg.project = defaultState.promptCfg.project;
+      if (mergedPromptCfg.stack === 'Python, SQL, PyTorch, LangChain') {
+        mergedPromptCfg.stack = defaultState.promptCfg.stack;
+      }
       return {
         ...structuredClone(defaultState),
         ...parsed,
-        promptCfg: { ...defaultState.promptCfg, ...(parsed.promptCfg || {}) }
+        promptCfg: mergedPromptCfg
       };
     } catch {
       return structuredClone(defaultState);
@@ -569,12 +575,17 @@
 
     if (presetKey === 'standard') {
       const q1 = QUESTIONS.find((q) => q.id === 'q27');
-      const q2 = shuffle(QUESTIONS.filter((q) => q.track === 'code_data'))[0];
-      const q3 = shuffle(QUESTIONS.filter((q) => q.track === 'ai_poc'))[0];
-      const q4 = shuffle(QUESTIONS.filter((q) => q.track === 'hit_domain'))[0];
-      const q5 = shuffle(QUESTIONS.filter((q) => q.track === 'problem_solving'))[0];
-      const q6 = shuffle(QUESTIONS.filter((q) => q.track === 'service_comm'))[0];
+      const q2 = shuffle(QUESTIONS.filter((q) => q.track === 'resume_deep'))[0];
+      const q3 = shuffle(QUESTIONS.filter((q) => q.track === 'code_data'))[0];
+      const q4 = shuffle(QUESTIONS.filter((q) => q.track === 'ai_poc'))[0];
+      const q5 = shuffle(QUESTIONS.filter((q) => q.track === 'hit_domain'))[0];
+      const q6 = shuffle(QUESTIONS.filter((q) => q.track === 'problem_solving' || q.track === 'service_comm'))[0];
       return [q1, q2, q3, q4, q5, q6].filter(Boolean);
+    }
+    if (presetKey === 'resume') {
+      const core = pick(['q31', 'q32']);
+      const rest = shuffle(QUESTIONS.filter((q) => q.track === 'resume_deep' && q.id !== 'q31' && q.id !== 'q32')).slice(0, 3);
+      return [...core, ...rest].filter(Boolean);
     }
     if (presetKey === 'tech') {
       const code = shuffle(QUESTIONS.filter((q) => q.track === 'code_data')).slice(0, 2);
@@ -597,6 +608,7 @@
     stopAllTimersAndVoice();
     const nameMap = {
       standard: t('mockPresetStandard'),
+      resume: t('mockPresetResume'),
       tech: t('mockPresetTech'),
       scenario: t('mockPresetScenario'),
       english: t('mockPresetEnglish')
@@ -654,6 +666,12 @@
           </div>
         </div>
         <div class="preset-grid">
+          <div class="preset-card">
+            <span class="badge badge-emerald">★ 15 MIN · 5 Qs</span>
+            <div class="preset-title">${esc(t('mockPresetResume'))}</div>
+            <div class="preset-desc">${esc(t('mockPresetResumeDesc'))}</div>
+            <button class="btn btn-primary mock-launch-btn" data-preset="resume">${esc(t('mockStartBtn'))}</button>
+          </div>
           <div class="preset-card">
             <span class="badge badge-teal">20 MIN · 6 Qs</span>
             <div class="preset-title">${esc(t('mockPresetStandard'))}</div>
@@ -970,6 +988,7 @@
             <label class="form-label" for="p-mode">${esc(t('cfgMode'))}</label>
             <select class="form-select" id="p-mode">
               <option value="panel" ${cfg.mode === 'panel' ? 'selected' : ''}>三合一面试官组（主任+技术+人事 / 3-in-1 Panel）</option>
+              <option value="resume" ${cfg.mode === 'resume' ? 'selected' : ''}>★ 简历与项目高压深挖官（Stuverse/NanoGPT/智源/建行）</option>
               <option value="tech" ${cfg.mode === 'tech' ? 'selected' : ''}>硬核技术官（编程/SQL + AI 验证 / Tech & AI）</option>
               <option value="scenario" ${cfg.mode === 'scenario' ? 'selected' : ''}>临床应急与沟通压力官（Ops & Scenarios）</option>
               <option value="english" ${cfg.mode === 'english' ? 'selected' : ''}>双语口语教练（English Coach）</option>

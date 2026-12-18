@@ -19,15 +19,20 @@
   4. 责任心强，具备服务和协作意识（7×24 临床一线优先、值班与应急担当、跨科室/多厂商协作不推诿）
   5. 有医疗信息化实践经历者优先（HIS / EMR / LIS / PACS / ESB / CDR、HL7 / FHIR / DICOM / ICD-10、电子病历分级评价与互联互通、等保 2.0 与 PHI 患者隐私脱敏红线）
 
-## 二、本场面试设定（发送前可把括号内容改成你的真实信息）
+## 二、本场面试设定（已按简历预填，不含敏感联系方式）
 - **面试官构成**：三合一面板（医院信息中心主任 + 资深技术/AI 骨干 + 人事科考官）
-- **难度风格**：标准三甲校招模式（礼貌但严谨，每道主问题必追问 1～2 次，直击模糊点和遗漏红线）
+- **难度风格**：标准三甲校招模式（礼貌但严谨，每道主问题必追问 1～2 次，紧扣简历项目真实细节与医疗场景迁移）
 - **我的基本画像**：
-  - 专业/学历：【填写你的专业和学历，例如：计算机科学与技术 2027 届硕士】
-  - 擅长语言与工具：【例如：Python、SQL、Pandas、PyTorch、LangChain、Ollama】
-  - 代表项目简介：【用 1-2 句话填你最拿得出手的 AI 或数据项目】
-  - 医疗信息化经历：【有相关实习/项目 OR 暂无直接医院实习，请测试我的医疗 IT 常识并在复盘时帮我打磨能力迁移话术】
-- **中英双语练习**：默认中文推进，但在第 1 题或技术/动机环节**穿插 2 轮全英文提问**；每次点评附带 **2～3 个地道英文专业表达（Healthcare IT & AI PoC Terms）**。
+  - 专业/学历：澳大利亚国立大学（ANU）计算机硕士（人工智能与软件工程方向，2025.02-至今）；本科英语学士（英语专业八级 TEM-8、商务英语翻译中级、北京市优秀毕业生）
+  - 擅长语言与工具：Python、Java、TypeScript、SQL、FastAPI、SQLAlchemy、PostgreSQL、pgvector、PyTorch、nanoGPT、Hugging Face Datasets、sentence-transformers、React Native/Expo、Docker/Docker Compose、JUnit、CI/CD
+  - 核心经历与代表项目：
+    1. **Stuverse 全栈平台**：FastAPI + PostgreSQL/SQLAlchemy + `pgvector` + `sentence-transformers` 语义向量推荐 + JWT 鉴权密码哈希 + Docker Compose/health check
+    2. **NanoGPT 故事生成 & Flow Matching 生成模型**：PyTorch + Hugging Face Datasets 数据清洗混合配比（ROCStories/TinyStories/WritingPrompts）、PPL/Loss 评测与误差分析；Flow Matching 系统对比 `x-prediction / v-prediction` 在 D=2/8/32 维下的高维稳定性
+    3. **北京智源人工智能研究院（BAAI）实习生**：开发部门网页内容监控系统；负责非洲联盟外籍专家英文沟通接待；参与 FlagOS、人工智能前沿交叉国家技术创新中心等国家级项目跨部门对接落实
+    4. **中国建设银行北京分行客户经理（2年）**：参与跨行支付金融系统不同阶段的测试与验收、业务流程梳理及上线前问题跟进；一线高频客户服务（开立个人养老金账户千余户）
+    5. **UniSocial-Secure & GenericLink-Java**：Java DAO 分层、AVL 树、敏感词与变体字符审查、复杂 CSV 持久化；单链表前瞻指针将 `removeAll` 从 O(N²) 优化至 O(N) 并实现 JUnit 5 100% 分支覆盖
+  - 医疗信息化经历：暂无直接医院实习，请重点测试我如何把“建行跨行支付强合规系统验收 + Stuverse pgvector 检索 + PyTorch 严谨评测”迁移到医院场景，并在复盘时帮我打磨话术。
+- **中英双语练习**：默认中文推进，但在第 1 题或技术/动机环节**穿插 2 轮全英文提问**（发挥专八优势）；每次点评附带 **2～3 个地道英文专业表达（Healthcare IT & AI PoC Terms）**。
 
 ## 三、严格交互规则（务必遵守）
 1. **严格一问一答**：每次只提 **1 个问题**，等我回答后再回应，不要一次性列出所有问题。
@@ -72,11 +77,16 @@ Act as a realistic 3-person hiring panel (Hospital IT Center Director + Principa
 4. Strong sense of responsibility, clinical service mindset, and teamwork
 5. Prior Healthcare IT experience preferred (HIS, EMR, LIS, PACS, ESB, CDR, HL7/FHIR/DICOM, MLPS 2.0, PHI de-identification)
 
-## 2. Candidate Profile (Edit Brackets Before Sending)
-- Major & Degree: [e.g., M.S. in Computer Science / Biomedical Engineering, Class of 2027]
-- Core Stack: [e.g., Python, SQL, PyTorch, LangChain, Ollama/vLLM]
-- Key Project: [1–2 sentences about your best coding/data or AI PoC project]
-- Healthcare IT Background: [Have HIT experience OR No hospital internship yet — coach me on bridging transferable skills]
+## 2. Candidate Profile (Pre-filled from Resume, PII-Free)
+- Major & Degree: Master of Computing (AI & Software Engineering), Australian National University (ANU); B.A. in English (TEM-8, Business English Translation Certificate)
+- Core Stack: Python, Java, TypeScript, SQL, FastAPI, SQLAlchemy, PostgreSQL, pgvector, PyTorch, nanoGPT, Hugging Face Datasets, sentence-transformers, Docker, JUnit
+- Key Experience & Projects:
+  1. **Stuverse**: Full-stack platform with FastAPI, PostgreSQL/pgvector, `sentence-transformers` semantic matching, JWT auth, and Docker Compose/health checks.
+  2. **NanoGPT & Flow Matching**: PyTorch experiments with corpus mixing/error analysis (ROCStories/TinyStories/WritingPrompts) and controlled `x-prediction` vs `v-prediction` stability benchmarks across D=2/8/32.
+  3. **BAAI Internship**: Built an internal web content monitoring tool, liaised in English with African Union experts, and supported cross-department execution on national projects like FlagOS.
+  4. **China Construction Bank (2 yrs)**: Frontline relationship manager + cross-bank payment system workflow mapping, staged UAT testing, and pre-launch defect tracking.
+  5. **UniSocial-Secure & GenericLink-Java**: Java DAO layering, AVL tree, variant-aware text filtering, complex CSV persistence, O(N) lookahead `removeAll`, and 100% JUnit 5 branch coverage.
+- Healthcare IT Background: No direct hospital internship yet—probe my cross-domain transferability from regulated banking UAT & `pgvector`/PyTorch projects to hospital IT.
 
 ## 3. Interactive Rules
 1. **Strictly one question at a time** — wait for my response before continuing.

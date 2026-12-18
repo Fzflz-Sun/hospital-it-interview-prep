@@ -33,9 +33,9 @@ window.I18N = {
       dual: '把 5 条岗位要求，练成面试官无法拒绝的现场表达'
     },
     heroDesc: {
-      zh: '紧扣官方 JD 的核心信号——「编程/数据工具 + 主流 AI 框架应用验证 + 医疗信息化思维 + 临床服务与排障能力」，内置 32 道中英双语高含金量真题、语音计时练习、模拟面试舱、医疗系统架构图谱与可定制 AI 对练 Prompt。',
-      en: 'Laser-focused on the 5 official JD signals: Programming/Data Tools, AI Framework PoC Validation, Problem Solving & Communication, Clinical Service Mindset, and Healthcare IT Domain. Includes 32 bilingual questions, timed voice drills, a mock interview simulator, hospital IT architecture map, and customizable AI coaching prompts.',
-      dual: '紧扣 5 条官方 JD 核心信号，内置 32 道中英双语高频题、全真模拟面试舱、医疗 IT × AI 架构图谱与一键 AI 对练 Prompt。'
+      zh: '紧扣官方 JD 5 大核心信号并深度结合个人履历（ANU 计算机硕士 × 智源 BAAI 实习 × 建行金融系统验收 × Stuverse / NanoGPT / Flow Matching），内置 40 道中英双语真题（含 10 道简历项目专属深挖题）、模拟面试舱、医疗系统架构图谱与定制 AI 对练 Prompt。',
+      en: 'Laser-focused on the 5 official JD signals and personalized to your resume (ANU Master of Computing × BAAI Internship × CCB Banking System UAT × Stuverse / NanoGPT / Flow Matching). Includes 40 bilingual questions (with 10 resume deep-dives), timed mock simulator, hospital IT map, and tailored AI coaching prompts.',
+      dual: '紧扣 5 条官方 JD 并深度定制个人履历（ANU × BAAI × 建行 × Stuverse/NanoGPT），内置 40 道双语真题、模拟舱与定制 AI Prompt。'
     },
     ctaStartMock: { zh: '开始 15 分钟模拟面试', en: 'Start 15-Min Mock', dual: '开始模拟面试 / Start Mock' },
     ctaOpenPrompt: { zh: '复制 AI 对练 Prompt', en: 'Get AI Coach Prompt', dual: '获取 AI Prompt' },
@@ -111,7 +111,9 @@ window.I18N = {
     mockPresetScenario: { zh: '临床场景与压力面', en: 'Clinical & Stress Scenarios', dual: '临床应急与沟通 / Scenario' },
     mockPresetScenarioDesc: { zh: '5 题 · 重点考核 Req 3（排障沟通）+ Req 4（责任与服务意识）', en: '5 Qs · Troubleshooting, Clinical Communication & 24/7 Service Mindset', dual: '5 题专攻应急排障与沟通协作（15 min）' },
     mockPresetEnglish: { zh: '中英双语 / 英文专项', en: 'English Interview Drill', dual: '英文面试专项 / English' },
-    mockPresetEnglishDesc: { zh: '4 题 · 英文自我介绍、AI项目讲解与高频英文追问', en: '4 Qs · English Self-Intro, AI Project Pitch & Technical Q&A', dual: '4 题全英文高频问答（10 min）' },
+    mockPresetEnglishDesc: { zh: '4 题 · 英文自我介绍、Stuverse/AI项目讲解与高频英文追问', en: '4 Qs · English Self-Intro, Stuverse/AI Pitch & Technical Q&A', dual: '4 题全英文高频问答（10 min）' },
+    mockPresetResume: { zh: '简历 & 项目深挖面', en: 'Resume & Project Deep-Dive', dual: '简历项目深挖 / Resume' },
+    mockPresetResumeDesc: { zh: '5 题 · 专挖跨界履历、Stuverse(pgvector)、NanoGPT/Flow Matching、智源实习与建行验收', en: '5 Qs · Probes cross-domain arc, Stuverse (pgvector), NanoGPT/Flow Matching, BAAI & CCB UAT', dual: '5 题贴合真实简历高压追问（15 min）' },
     mockStartBtn: { zh: '开始模拟面试', en: 'Launch Session', dual: '开始模拟 / Start' },
     mockProgress: { zh: '第 {cur} / {total} 题', en: 'Question {cur} of {total}', dual: '第 {cur} / {total} 题' },
     mockRevealProbe: { zh: '触发面试官追问', en: 'Trigger Follow-up Probe', dual: '触发追问 / Follow-up' },
