@@ -21,10 +21,10 @@ window.JD_DATA = {
         en: 'Can you actually write production-ready scripts, query HIS/EMR databases, clean messy clinical datasets, build automated dashboards, or wire up APIs—rather than only talking theory? Hospital IT teams deal daily with SQL reporting, data quality, and system integration.'
       },
       strategy: {
-        zh: '重点打出你的主力组合「Python (FastAPI / SQLAlchemy) + SQL (PostgreSQL / pgvector) + Java (JUnit 100% 覆盖)」；用 Stuverse 全栈后端建模、智源网页内容监控系统和 UniSocial-Secure 复杂 CSV 持久化作为实打实的工程落地证据。',
-        en: 'Lead with your core stack—Python (FastAPI / SQLAlchemy), SQL (PostgreSQL / pgvector), and Java (JUnit 100% branch coverage)—backed by Stuverse, the BAAI web monitoring system, and UniSocial-Secure.'
+        zh: '重点打出你最稳的主力组合「Java（工程主力：DAO 分层、AVL/链表优化、JUnit 5 100% 覆盖）+ SQL（PostgreSQL 建模与查询）+ Python（AI 框架调用与快速原型）」；既深度契合医院既有 Java 后台生态，又能防住纯 Python 语法深挖。',
+        en: 'Lead with your strongest home-turf combo: Java (primary engineering: DAO layering, O(N) optimization, 100% JUnit 5 coverage) + SQL (PostgreSQL modeling) + Python (AI PoC & rapid prototyping)—matching hospital Java backends while staying 100% authentic.'
       },
-      keywords: ['Python / Java / SQL', 'FastAPI & PostgreSQL', 'pgvector', 'Docker / CI-CD', 'JUnit Testing']
+      keywords: ['Java (Primary) & SQL', 'PostgreSQL & pgvector', 'Python (AI PoC)', 'JUnit 100% Coverage', 'Docker / CI-CD']
     },
     {
       id: 'req2',
@@ -207,9 +207,9 @@ window.JD_DATA = {
     {
       id: 'set_b',
       badge: { zh: '套卷 B · 技术演示高压卷', en: 'Set B · Tech & Demo Deep-Dive' },
-      title: { zh: '60 秒可演示亮点 + SQL 慢查询 + 医疗幻觉抑制 + 边界压力题', en: '60s Demo Proof + Slow SQL + Hallucination Safety + Gap Probe' },
-      desc: { zh: '如果技术主任和架构骨干主导 6 分钟提问，这套高密度硬核追问专练你的抗压与精准度。', en: 'High-density technical drill for panels led by the IT Director and senior engineers.' },
-      qIds: ['q42', 'q03', 'q08', 'q40']
+      title: { zh: 'Java主力与AI辅助边界 + SQL慢查询 + 医疗幻觉抑制 + 边界压力题', en: 'Java/AI Coding Honesty + Slow SQL + Hallucination Safety + Gap Probe' },
+      desc: { zh: '如果技术主任和架构骨干主导 6 分钟提问，专练 Java 工程主场把控、坦诚应对 Python/AI 辅助追问与硬核技术防翻车。', en: 'High-density technical drill practicing Java home-turf strength, honest AI-assisted coding defense, and clinical guardrails.' },
+      qIds: ['q45', 'q03', 'q08', 'q40']
     },
     {
       id: 'set_c',

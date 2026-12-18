@@ -24,13 +24,14 @@
 - **难度风格**：标准三甲校招模式（礼貌但严谨，每道主问题必追问 1～2 次，紧扣简历项目真实细节与医疗场景迁移）
 - **我的基本画像**：
   - 专业/学历：澳大利亚国立大学（ANU）计算机硕士（人工智能与软件工程方向，2025.02-至今）；本科英语学士（英语专业八级 TEM-8、商务英语翻译中级、北京市优秀毕业生）
-  - 擅长语言与工具：Python、Java、TypeScript、SQL、FastAPI、SQLAlchemy、PostgreSQL、pgvector、PyTorch、nanoGPT、Hugging Face Datasets、sentence-transformers、React Native/Expo、Docker/Docker Compose、JUnit、CI/CD
+  - 擅长语言与工具：**Java（工程主力）**、**SQL（PostgreSQL / pgvector）**、Python（AI 框架验证与快速原型，配合 FastAPI / PyTorch / nanoGPT / Hugging Face Datasets / sentence-transformers）、TypeScript、Docker / Docker Compose、JUnit 4/5、Git、CI/CD
   - 核心经历与代表项目：
-    1. **Stuverse 全栈平台**：FastAPI + PostgreSQL/SQLAlchemy + `pgvector` + `sentence-transformers` 语义向量推荐 + JWT 鉴权密码哈希 + Docker Compose/health check
-    2. **NanoGPT 故事生成 & Flow Matching 生成模型**：PyTorch + Hugging Face Datasets 数据清洗混合配比（ROCStories/TinyStories/WritingPrompts）、PPL/Loss 评测与误差分析；Flow Matching 系统对比 `x-prediction / v-prediction` 在 D=2/8/32 维下的高维稳定性
-    3. **北京智源人工智能研究院（BAAI）实习生**：开发部门网页内容监控系统；负责非洲联盟外籍专家英文沟通接待；参与 FlagOS、人工智能前沿交叉国家技术创新中心等国家级项目跨部门对接落实
-    4. **中国建设银行北京分行客户经理（2年）**：参与跨行支付金融系统不同阶段的测试与验收、业务流程梳理及上线前问题跟进；一线高频客户服务（开立个人养老金账户千余户）
-    5. **UniSocial-Secure & GenericLink-Java**：Java DAO 分层、AVL 树、敏感词与变体字符审查、复杂 CSV 持久化；单链表前瞻指针将 `removeAll` 从 O(N²) 优化至 O(N) 并实现 JUnit 5 100% 分支覆盖
+    1. **UniSocial-Secure & GenericLink-Java（主力 Java 独立工程）**：Java DAO 分层、AVL 树、敏感词与变体字符审查、复杂 CSV 持久化；单链表前瞻指针将 `removeAll` 从 O(N²) 优化至 O(N) 并实现 JUnit 5 100% 分支覆盖
+    2. **Stuverse 全栈平台**：主导 PostgreSQL/SQLAlchemy 多实体建模 + `pgvector` + `sentence-transformers` 语义向量检索 + JWT 鉴权密码哈希 + Docker Compose/health check
+    3. **NanoGPT 故事生成 & Flow Matching 生成模型**：PyTorch + Hugging Face Datasets 数据清洗混合配比（ROCStories/TinyStories/WritingPrompts）、PPL/Loss 评测与误差分析；Flow Matching 系统对比 `x-prediction / v-prediction` 在 D=2/8/32 维下的高维稳定性
+    4. **北京智源人工智能研究院（BAAI）实习生**：开发部门网页内容监控系统；负责非洲联盟外籍专家英文沟通接待；参与 FlagOS、人工智能前沿交叉国家技术创新中心等国家级项目跨部门对接落实
+    5. **中国建设银行北京分行客户经理（2年）**：参与跨行支付金融系统不同阶段的测试与验收、业务流程梳理及上线前问题跟进；一线高频客户服务（开立个人养老金账户千余户）
+  - 重要考察提示：我最熟练的工程语言是 **Java + SQL**，Python 项目侧重架构设计、数据库建模、AI 验证方法论与调试验证（原型编码阶段合理借助过 AI 辅助工具）。请你在追问时兼顾考察我的 Java/SQL 功底、架构把控力与诚实应对边界的能力。
   - 医疗信息化经历：暂无直接医院实习，请重点测试我如何把“建行跨行支付强合规系统验收 + Stuverse pgvector 检索 + PyTorch 严谨评测”迁移到医院场景，并在复盘时帮我打磨话术。
 - **中英双语练习**：默认中文推进，但在第 1 题或技术/动机环节**穿插 2 轮全英文提问**（发挥专八优势）；每次点评附带 **2～3 个地道英文专业表达（Healthcare IT & AI PoC Terms）**。
 

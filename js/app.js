@@ -22,8 +22,8 @@
       mode: 'panel',
       level: 'standard',
       major: '澳大利亚国立大学（ANU）计算机硕士（AI与软件工程方向）；本科英语学士（专八 TEM-8、商务英语翻译中级）',
-      stack: 'Python, Java, TypeScript, SQL, FastAPI, SQLAlchemy, PostgreSQL, pgvector, PyTorch, nanoGPT, Hugging Face Datasets, sentence-transformers, Docker, JUnit',
-      project: '① Stuverse 全栈平台（FastAPI + PostgreSQL/pgvector + sentence-transformers 向量推荐 + JWT + Docker）；② NanoGPT 故事生成与 Flow Matching 多维对比实验；③ 北京智源研究院实习（网页内容监控系统 + FlagOS 等国家级项目跨部门对接 + 非洲联盟外籍专家英文接待）；④ 建行北京分行 2 年客户经理（跨行支付金融系统测试验收与流程梳理 + 一线客户服务）；⑤ UniSocial-Secure & GenericLink-Java（DAO/AVL/敏感词审查/O(N)去重/JUnit 5 100%覆盖）',
+      stack: 'Java（工程主力）, SQL (PostgreSQL / pgvector), Python（AI 框架验证与快速原型）, TypeScript, FastAPI, SQLAlchemy, PyTorch, nanoGPT, Hugging Face Datasets, sentence-transformers, Docker, JUnit 4/5',
+      project: '① UniSocial-Secure & GenericLink-Java（主力 Java：DAO/AVL/敏感词变体审查/复杂 CSV/O(N)去重/JUnit 5 100%覆盖）；② Stuverse 全栈平台（PostgreSQL/pgvector 建模 + JWT 鉴权 + sentence-transformers 向量推荐 + Docker）；③ NanoGPT & Flow Matching 多维对比实验；④ 智源 BAAI 实习（网页内容监控系统 + FlagOS 跨部门 + 非洲联盟外籍专家接待）；⑤ 建行北京分行 2 年（跨行支付金融系统测试验收 + 一线服务）',
       hitExp: 'no'
     }
   };
@@ -386,7 +386,7 @@
     const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
 
     if (setId === 'random') {
-      const q1 = shuffle(QUESTIONS.filter((q) => ['q41', 'q42', 'q36', 'q38'].includes(q.id)))[0];
+      const q1 = shuffle(QUESTIONS.filter((q) => ['q41', 'q42', 'q45', 'q36', 'q38'].includes(q.id)))[0];
       const q2 = shuffle(QUESTIONS.filter((q) => q.track === 'code_data'))[0];
       const q3 = shuffle(QUESTIONS.filter((q) => ['q32', 'q33', 'q34', 'q35', 'q40', 'q43', 'q07', 'q08'].includes(q.id)))[0];
       const q4 = shuffle(QUESTIONS.filter((q) => ['q31', 'q37', 'q39', 'q44', 'q18', 'q23'].includes(q.id)))[0];

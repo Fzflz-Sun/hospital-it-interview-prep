@@ -34,9 +34,9 @@ window.I18N = {
       dual: '把 5 条岗位要求，练成面试官无法拒绝的现场表达'
     },
     heroDesc: {
-      zh: '紧扣「4分钟 PPT 自我介绍 + 6分钟评委提问」最新考情与官方 5 大要求，深度结合个人履历（ANU 计算机硕士 × 智源 BAAI × 建行验收 × Stuverse / NanoGPT / Flow Matching），内置 44 道双语真题、6 分钟高压快问实战舱、全真模拟与定制 AI Prompt。',
-      en: 'Tailored to the exact 10-minute format (4-min PPT + 6-min Panel Q&A) and all 5 official JD signals, personalized to your resume (ANU Master of Computing × BAAI × CCB UAT × Stuverse / NanoGPT / Flow Matching). Includes 44 bilingual questions, a dedicated 6-minute Q&A sprint simulator, HIT hub, and AI prompts.',
-      dual: '紧扣「4分钟 PPT + 6分钟评委提问」最新考情与个人履历，内置 44 道双语真题、6 分钟高压快问舱与定制 AI Prompt。'
+      zh: '紧扣「4分钟 PPT 自我介绍 + 6分钟评委提问」最新考情与官方 5 大要求，深度结合个人履历（Java & SQL 工程主力 × Python AI 应用验证 × ANU 计算机硕士 × 智源 BAAI × 建行验收），内置 45 道双语真题、6 分钟高压快问实战舱、全真模拟与定制 AI Prompt。',
+      en: 'Tailored to the exact 10-minute format (4-min PPT + 6-min Panel Q&A) and all 5 official JD signals, personalized to your resume (Java & SQL primary × Python AI PoC × ANU MComp × BAAI × CCB UAT). Includes 45 bilingual questions, a dedicated 6-minute Q&A sprint simulator, HIT hub, and AI prompts.',
+      dual: '紧扣「4分钟 PPT + 6分钟评委提问」考情与 Java+SQL 主力 / Python AI 验证定位，内置 45 道双语真题、6 分钟快问舱与定制 Prompt。'
     },
     ctaStartSprint6: { zh: '🔥 进入 6 分钟快问实战舱', en: '🔥 Launch 6-Min Q&A Sprint', dual: '🔥 6分钟快问实战 / 6-Min Sprint' },
     ctaStartMock: { zh: '开始 15 分钟模拟面试', en: 'Start 15-Min Mock', dual: '开始模拟面试 / Start Mock' },
