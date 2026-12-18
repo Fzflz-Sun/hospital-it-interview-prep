@@ -21,10 +21,10 @@ window.JD_DATA = {
         en: 'Can you actually write production-ready scripts, query HIS/EMR databases, clean messy clinical datasets, build automated dashboards, or wire up APIs—rather than only talking theory? Hospital IT teams deal daily with SQL reporting, data quality, and system integration.'
       },
       strategy: {
-        zh: '重点打出真实顺手的组合「Java + SQL（工程主力与关系型建模）+ Python/TypeScript（团队全栈、监控脚本与实验验证）」：在 Stuverse 中亲手落地 PostgreSQL 多对多建表、Posts 逻辑软删除、60 秒 SHA-256 一次性 Ticket 的 WebSocket 实时通讯与 `test_realtime.py`；在智源独立开发网页内容监控系统（Java 课程作业作为简历备考底牌）。',
-        en: 'Lead with your authentic home-turf combo: Java + SQL (primary comfort & relational modeling) + Python/TypeScript (full-stack delivery, internal monitoring & experiments)—backed by real Stuverse PostgreSQL tables, soft-delete Posts, 60s SHA-256 ticket WebSocket + tests, and BAAI’s monitoring tool.'
+        zh: '紧扣简历技术栈，突出最稳的主力组合「Java + SQL（工程主力与关系型建模）+ Python/TypeScript（全栈接口、监控工具与实验验证）」：在 Stuverse 全栈平台（PostgreSQL/pgvector、FastAPI、JWT、Docker）中重点深耕多对多建表、Posts 软删除与 60 秒一次性 Ticket 的 WebSocket 实时推送及测试；并在智源开发网页内容监控系统（Java 课程作业作为简历备考底牌）。',
+        en: 'Align cleanly with your resume stack while leading with Java + SQL (primary comfort) + Python/TypeScript (full-stack, monitoring & experiments)—highlighting Stuverse (PostgreSQL/pgvector, FastAPI, JWT, Docker, plus your deepest work on many-to-many tables, soft-delete Posts & 60s-ticket WebSocket) and BAAI’s monitoring tool.'
       },
-      keywords: ['Java & SQL (Primary)', 'PostgreSQL & Soft Delete', 'WebSocket 60s Ticket', 'Python / TypeScript', 'Automated Testing']
+      keywords: ['Java & SQL (Primary)', 'PostgreSQL / pgvector', 'FastAPI · JWT · WS', 'Python / TypeScript', 'Docker & Testing']
     },
     {
       id: 'req2',
@@ -41,10 +41,10 @@ window.JD_DATA = {
         en: 'This is the sharpest differentiator in the JD! Hospitals do not need you to pre-train foundation models from scratch—they need engineers who use PyTorch, HuggingFace, LangChain, vLLM/Ollama to rapidly prototype, benchmark accuracy/hallucination/latency, enforce local data privacy, and prove clinical value.'
       },
       strategy: {
-        zh: '实事求是呈现 ANU 两项高强度 PyTorch 课程对比实验，突出“会控变量、会算算力账、不信抽样高分、做人工坏例归类”的严谨评估方法：① NanoGPT 17 组语料混合配比（~90h RTX 4080L，全量 PPL 26.34→21.23，4 类坏例审计）；② Flow Matching & MeanFlow 32 页对照报告（3 分布 × D=2/8/32 × 消融权衡）。',
-        en: 'Candidly present your two rigorous ANU PyTorch coursework studies to prove objective evaluation discipline: (1) NanoGPT 17-trial corpus mixing (~90h RTX 4080L, full-test PPL 26.34→21.23, 4-class error audit) and (2) Flow Matching & MeanFlow 32-page benchmark (3 distributions × D=2/8/32 × cost-quality ablations).'
+        zh: '以简历两大 AI 实践为根本，补充代码与报告里的真实一手数据：① ANU 生成模型实验——NanoGPT 17 组语料配比（`train.bin/val.bin`，~90h，全量 PPL 26.34→21.23，4 类误差分析）与 Flow Matching（sinusoidal time embedding + Euler ODE，D=2/8/32 稳定性与消融权衡）；② 团队项目 Stuverse 中的 `sentence-transformers + pgvector` 语义检索协同实践。',
+        en: 'Anchor in your resume’s AI work enriched with real numbers: (1) ANU generative benchmarks—NanoGPT 17-trial mixing (`train.bin/val.bin`, ~90h, full-test PPL 26.34→21.23, 4-class error analysis) & Flow Matching (sinusoidal time embedding + Euler ODE, D=2/8/32 stability & ablations); (2) Stuverse’s `sentence-transformers + pgvector` retrieval integration.'
       },
-      keywords: ['PyTorch & HF Datasets', 'NanoGPT (17 Trials)', 'Flow Matching / MeanFlow', 'Error Taxonomy', 'Controlled Eval']
+      keywords: ['PyTorch & HF Datasets', 'NanoGPT (17 Trials)', 'Flow Matching / ODE', 'pgvector & Embeddings', 'Controlled Eval']
     },
     {
       id: 'req3',

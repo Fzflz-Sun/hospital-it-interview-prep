@@ -22,8 +22,8 @@
       mode: 'panel',
       level: 'standard',
       major: '澳大利亚国立大学（ANU）计算机硕士（AI与软件工程方向）；本科英语学士（专八 TEM-8、商务英语翻译中级）',
-      stack: 'Java & SQL（最顺手的工程主力）, PostgreSQL, Python（团队全栈/监控脚本/课程实验）, TypeScript / React Native, FastAPI, SQLAlchemy, WebSocket, PyTorch, Hugging Face Datasets, Git / PR Review, JUnit 5',
-      project: '① Stuverse 跨校全栈团队平台（本人实担：PostgreSQL 多对多建表 + Posts 分页/屏蔽校验/逻辑软删除 + 60 秒 SHA-256 一次性 Ticket 的全栈 WebSocket 实时聊天与前端 ChatProvider 未读红点 + 自动化测试与核心 PR 合并；推荐与 Docker 为队友主写）；② ANU 高级机器学习课程实验（NanoGPT 17 组配比 ~90h RTX 4080L，全量 PPL 26.34→21.23 及 4 类坏例审计；Flow Matching / MeanFlow 32 页对照实验 D=2/8/32）；③ 智源 BAAI 实习（部门网页内容监控系统 + FlagOS 跨部门协调 + 非洲联盟外籍专家英文接待）；④ 建行北京分行 2 年（跨行支付金融系统测试验收与流程梳理 + 一线服务）；⑤ 简历备考 Java 课程作业（UniSocial-Secure & GenericLink-Java）',
+      stack: 'Java & SQL（最顺手的工程主力）, Python, TypeScript / JavaScript, PostgreSQL (含 pgvector), SQLAlchemy, FastAPI, RESTful API, JWT, WebSocket, PyTorch, nanoGPT, Hugging Face Datasets, sentence-transformers, React Native / Expo, Git, Docker / Compose, JUnit, CI/CD',
+      project: '① Stuverse 跨校全栈团队平台（以简历全栈为基：React Native + FastAPI + PostgreSQL/pgvector + JWT + Docker Compose；本人深耕最深：多对多建表 + Posts 分页/屏蔽校验/逻辑软删除 + 60s SHA-256 Ticket 全栈 WebSocket 实时推送与前端 ChatProvider 未读红点 + 核心 PR 联调集成）；② ANU 机器学习实验（NanoGPT `train.bin/val.bin` 17 组配比 ~90h，全量 PPL 26.34→21.23 及 4 类误差分析；Flow Matching sinusoidal time embedding + Euler ODE D=2/8/32 稳定性对比及 MeanFlow 延伸）；③ 智源 BAAI 实习（开发网页内容监控系统 + FlagOS/国创中心跨部门对接 + 非洲联盟外籍专家英文接待）；④ 建行北京分行 2 年（跨行支付金融系统测试验收与流程梳理 + 一线服务）；⑤ 简历 Java 课程作业备考（UniSocial-Secure & GenericLink-Java）',
       hitExp: 'no'
     }
   };
@@ -35,12 +35,17 @@
       const parsed = JSON.parse(raw);
       const mergedPromptCfg = { ...defaultState.promptCfg, ...(parsed.promptCfg || {}) };
       if (!mergedPromptCfg.major) mergedPromptCfg.major = defaultState.promptCfg.major;
-      if (!mergedPromptCfg.project || mergedPromptCfg.project.includes('JWT 鉴权 + sentence-transformers')) {
+      if (
+        !mergedPromptCfg.project ||
+        mergedPromptCfg.project.includes('JWT 鉴权 + sentence-transformers') ||
+        mergedPromptCfg.project.includes('推荐与 Docker 为队友主写')
+      ) {
         mergedPromptCfg.project = defaultState.promptCfg.project;
       }
       if (
         mergedPromptCfg.stack === 'Python, SQL, PyTorch, LangChain' ||
-        (mergedPromptCfg.stack && mergedPromptCfg.stack.includes('pgvector'))
+        mergedPromptCfg.stack === 'Java & SQL（最顺手的工程主力）, PostgreSQL, Python（团队全栈/监控脚本/课程实验）, TypeScript / React Native, FastAPI, SQLAlchemy, WebSocket, PyTorch, Hugging Face Datasets, Git / PR Review, JUnit 5' ||
+        (mergedPromptCfg.stack && mergedPromptCfg.stack.startsWith('Java（工程主力）'))
       ) {
         mergedPromptCfg.stack = defaultState.promptCfg.stack;
       }

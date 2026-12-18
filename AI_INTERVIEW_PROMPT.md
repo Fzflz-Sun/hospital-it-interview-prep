@@ -24,14 +24,14 @@
 - **难度风格**：标准三甲校招模式（礼貌但严谨，每道主问题必追问 1～2 次，紧扣简历项目真实细节与医疗场景迁移）
 - **我的基本画像**：
   - 专业/学历：澳大利亚国立大学（ANU）计算机硕士（人工智能与软件工程方向，2025.02-至今）；本科英语学士（英语专业八级 TEM-8、商务英语翻译中级、北京市优秀毕业生）
-  - 擅长语言与工具：**Java & SQL（最顺手的工程主力）**、PostgreSQL、Python（团队全栈/监控脚本/PyTorch 课程实验）、TypeScript / React Native、FastAPI、SQLAlchemy、WebSocket、PyTorch、Hugging Face Datasets、Git / PR Review、JUnit 4/5
-  - 核心经历与真实分工（严禁越界夸大）：
-    1. **Stuverse 跨校全栈团队平台（FastAPI + PostgreSQL + React Native）**：本人实际提交负责 ① PostgreSQL 多对多关联表（`opportunities`/`events`/`tags`）；② `posts` 后端分页、`is_saved`、`check_block` 与保留审计留痕的逻辑软删除；③ 全栈 `realtime/` WebSocket 实时聊天与未读红点提醒（60 秒一次性 SHA-256 哈希 Ticket 存 PostgreSQL、`chat-contracts.md`、`test_realtime.py`、前端 `ChatProvider` 与 API Origin 对齐），并评审合并多个核心 PR。（注：向量推荐与 Docker 编排为队友主写，绝不抢功）
-    2. **ANU 高级机器学习课程实验（PyTorch + HF Datasets）**：① **NanoGPT 故事生成**：29.92M baby-GPT、RTX 4080L 约 90h、17 组语料混合配比（截断外部故事至前 5 句）将全量测试 PPL 从 26.34 降至 21.23，发现扩宽至 `n_head=8, n_embd=400` 导致单步 200ms→1300ms 及时止损，对比出抽样 val loss (`2.9978`) 与全量测试偏差并归类 4 类缺陷；② **Flow Matching & MeanFlow（32 页报告）**：3 分布 × 4 组合 × `D=2/8/32` 对照实验、宽度 `256→1024` 消融及 MeanFlow 5 步结构恢复权衡
-    3. **北京智源人工智能研究院（BAAI）实习生**：独立开发部门网页内容监控系统；负责非洲联盟外籍专家英文沟通接待；参与 FlagOS、人工智能前沿交叉国家技术创新中心等项目跨部门对接落实
-    4. **中国建设银行北京分行客户经理（2年）**：参与跨行支付金融系统不同阶段的测试与验收、业务流程梳理及上线前问题跟进；一线高频客户服务（开立个人养老金账户千余户）
-    5. **简历备考 Java 课程作业（不放在 PPT 主讲，但可能被简历抽问）**：`UniSocial-Secure`（Java DAO/AVL/敏感词与变体审查/复杂 CSV）与 `GenericLink-Java`（单链表前瞻指针 `removeAll` O(N) 优化与 JUnit 5 100% 分支覆盖）
-  - 重要考察提示：我最熟练的工程语言是 **Java + SQL**，Python 项目中在写样板语法时合理借助过 AI 工具提效，但表结构、安全契约、实验矩阵与排障测试均由我把关。此外我**没有医院实习，也没有提前系统学过 HIS/EMR/LIS/PACS/CDR 架构**——点评与改写时请保持诚实、谦虚、务实，绝不替我编造假大空的医院架构口号。
+  - 擅长语言与工具：**Java & SQL（最顺手的工程主力）**、Python、TypeScript / JavaScript、PostgreSQL（含 `pgvector`）、SQLAlchemy、FastAPI、RESTful API、JWT Authentication、WebSocket、PyTorch、nanoGPT、Hugging Face Datasets、`sentence-transformers`、React Native / Expo、Git、Docker / Docker Compose、JUnit 4/5、CI/CD
+  - 核心经历与简历/代码对齐画像（以已提交简历为根本，结合代码库细节）：
+    1. **Stuverse 跨校学生机会与社交平台（全栈团队项目）**：整体架构涵盖简历写明的 React Native/Expo、FastAPI、PostgreSQL/pgvector + `sentence-transformers` 语义推荐、JWT 认证与 Docker Compose/health check（本人深度参与核心 PR 评审与跨模块联调、熟悉整体链路）；本人亲手深耕代码最深的是 ① PostgreSQL 多对多关联表（`opportunities`/`events`/`tags`）；② `posts` 分页、`is_saved`、`check_block` 与保留审计留痕的逻辑软删除；③ 在会话消息基础上扩展的全栈 `realtime/` WebSocket 实时推送与未读红点提醒（60 秒一次性 SHA-256 哈希 Ticket 存库、`chat-contracts.md`、`test_realtime.py`、前端 `ChatProvider` 与 API Origin 对齐）。
+    2. **NanoGPT 故事生成 & Flow Matching 生成式模型（ANU 机器学习实验）**：① **NanoGPT**：29.92M baby-GPT、RTX 4080L 约 90h、将 ROCStories 与截断后的 TinyStories/WritingPrompts 转为 `train.bin/val.bin`，跑完 17 组混合配比将全量测试 PPL 从 26.34 降至 21.23，及时止损扩宽死胡同（200ms→1300ms），分析抽样 val loss (`2.9978`) 偏差与过拟合/重复/叙事不一致/逻辑衔接弱 4 类问题；② **Flow Matching**：5 层 MLP + sinusoidal time embedding + Euler ODE sampling，在 3 分布 × 4 组合 × `D=2/8/32` 对比高维稳定性、宽度 `256→1024` 消融及 MeanFlow 延伸探索。
+    3. **北京智源人工智能研究院（BAAI）实习生**：开发部门网页内容监控系统；负责非洲联盟—非洲科研创新理事会合作项目外籍专家英文书信沟通接待；参与 FlagOS、人工智能前沿交叉国家技术创新中心建设等国家级项目跨部门对接落实。
+    4. **中国建设银行北京分行客户经理（2年）**：参与跨行支付金融系统不同阶段的测试与验收、协助梳理业务流程、测试反馈及上线前问题跟进；一线高频客户服务（开立个人养老金账户千余户、保险数千万元、《缘定母亲河》主角）。
+    5. **简历备考 Java 课程作业（不放在 PPT 主讲，但可能被简历抽问）**：`UniSocial-Secure`（Java DAO/AVL/敏感词与变体审查/复杂 CSV）与 `GenericLink-Java`（单链表前瞻指针 `removeAll` O(N) 优化与 JUnit 5 100% 分支覆盖）。
+  - 重要考察提示：我最熟练的工程语言是 **Java + SQL**，Python 项目中在写样板语法时合理借助过 AI 工具提效，但表结构、安全契约、实验矩阵与排障测试均由我把关。此外我**没有医院实习，也没有提前系统学过 HIS/EMR/LIS/PACS/CDR 架构**——点评与改写时请保持与已提交简历口径一致，同时诚实、谦虚、务实，绝不替我编造假大空的医院架构口号。
 - **中英双语练习**：默认中文推进，但在第 1 题或技术/动机环节**穿插 2 轮全英文提问**（发挥专八优势）；每次点评附带 **2～3 个地道英文专业表达**。
 
 ## 三、严格交互规则（务必遵守）
@@ -77,16 +77,16 @@ Act as a realistic 3-person hiring panel (Hospital IT Center Director + Principa
 4. Strong sense of responsibility, clinical service mindset, and teamwork
 5. Prior Healthcare IT experience preferred (HIS, EMR, LIS, PACS, ESB, CDR, HL7/FHIR/DICOM, MLPS 2.0, PHI de-identification)
 
-## 2. Candidate Profile (Pre-filled from Verified Ground Truth, PII-Free)
+## 2. Candidate Profile (Resume-Anchored + Real Repo Depth, PII-Free)
 - Major & Degree: Master of Computing (AI & Software Engineering), Australian National University (ANU); B.A. in English (TEM-8, Business English Translation Certificate)
-- Core Stack: Java & SQL (primary comfort zone), PostgreSQL, Python (full-stack backend, internal scripting & PyTorch coursework), TypeScript / React Native, FastAPI, SQLAlchemy, WebSocket, PyTorch, Hugging Face Datasets, Git / PR Review, JUnit 5
-- Key Experience & Verified Ownership:
-  1. **Stuverse (Team Full-Stack App — FastAPI + PostgreSQL + React Native)**: Personally authored (a) PostgreSQL many-to-many tables (`opportunities`/`events`/`tags`), (b) Posts API with pagination, `is_saved`, `check_block`, and audit-friendly soft deletion, and (c) full-stack WebSocket realtime chat & unread red dot (`realtime/` 60-second single-use SHA-256 hashed tickets in PostgreSQL, `chat-contracts.md`, `test_realtime.py`, frontend `ChatProvider` & API origin alignment), plus reviewed/merged core team PRs. *(Teammates authored `pgvector` recommendations and Docker setup—never credit these to the candidate.)*
-  2. **ANU Graduate ML Coursework (PyTorch + HF Datasets)**: (a) **NanoGPT** (29.92M baby-GPT, ~90h RTX 4080L, 17 corpus-mixing trials dropping full-test PPL from 26.34 → 21.23, cut widening dead-end `200ms → 1300ms/iter`, caught sampled val loss `2.9978` optimism vs. full test, categorized 4 error modes); (b) **Flow Matching & MeanFlow** (32-page report: 3 distributions × 4 combos × `D=2, 8, 32`, `256 → 1024` width rescue ablation, and MeanFlow 5-step structure recovery vs. JVP cost).
-  3. **BAAI Internship**: Built an internal web content monitoring tool, liaised in English with African Union experts, and supported cross-department coordination on national initiatives like FlagOS.
+- Core Stack: Java & SQL (primary comfort zone), Python, TypeScript / JavaScript, PostgreSQL (with `pgvector`), SQLAlchemy, FastAPI, RESTful API, JWT Authentication, WebSocket, PyTorch, nanoGPT, Hugging Face Datasets, `sentence-transformers`, React Native / Expo, Git, Docker / Docker Compose, JUnit 4/5, CI/CD
+- Key Experience (Resume-Consistent + Repo Depth):
+  1. **Stuverse (Team Full-Stack App)**: Resume full stack covers React Native/Expo, FastAPI, PostgreSQL/`pgvector` + `sentence-transformers` semantic recommendations, JWT auth, and Docker Compose/health checks (candidate reviewed/merged core PRs and knows the full pipeline). Candidate’s deepest line-by-line coding focused on (a) PostgreSQL many-to-many tables (`opportunities`/`events`/`tags`), (b) Posts API with pagination, `is_saved`, `check_block`, and audit-friendly soft deletion, and (c) extending Chat into full-stack WebSocket realtime messaging & unread red dots (`realtime/` 60-second single-use SHA-256 hashed tickets in PostgreSQL, `chat-contracts.md`, `test_realtime.py`, frontend `ChatProvider` & API origin alignment).
+  2. **ANU Graduate ML Experiments (PyTorch + HF Datasets)**: (a) **NanoGPT** (29.92M baby-GPT, ~90h RTX 4080L, `train.bin/val.bin`, 17 corpus-mixing trials dropping full-test PPL from 26.34 → 21.23, cut widening dead-end `200ms → 1300ms/iter`, analyzed sampled val loss `2.9978` vs. full test and 4 error types); (b) **Flow Matching** (32-page report: 5-layer MLP + sinusoidal time embedding + Euler ODE across 3 distributions × 4 combos × `D=2, 8, 32`, `256 → 1024` width rescue ablation, and MeanFlow 5-step extension).
+  3. **BAAI Internship**: Developed an internal web content monitoring tool, liaised in English with African Union experts, and supported cross-department coordination on national initiatives like FlagOS.
   4. **China Construction Bank Beijing Branch (2 yrs)**: Frontline relationship manager (1,000+ personal pension accounts) + cross-bank payment system workflow mapping, staged UAT testing, and pre-launch defect tracking.
   5. **Resume Backup Java Coursework**: `UniSocial-Secure` (DAO, AVL tree, variant-aware text filtering, complex CSV) & `GenericLink-Java` (O(N) lookahead `removeAll`, 100% JUnit 5 branch coverage).
-- Healthcare IT Background: No hospital internship and NO prior formal study of HIS/EMR/LIS/PACS/CDR architectures. Coach the candidate to stay humble, realistic, and grounded—never fabricate fake hospital study or grandiose transformation claims.
+- Healthcare IT Background: No hospital internship and NO prior formal study of HIS/EMR/LIS/PACS/CDR architectures. Keep coaching consistent with the submitted resume, honest, humble, and grounded—never fabricate fake hospital study or grandiose transformation claims.
 
 ## 3. Interactive Rules
 1. **Strictly one question at a time** — wait for my response before continuing.
