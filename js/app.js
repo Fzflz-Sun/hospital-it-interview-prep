@@ -622,6 +622,7 @@
             <div class="info-box intent">
               <div class="info-box-title">✨ ${esc(t('modelAnswerTitle'))}</div>
               <div class="model-answer-body" style="border-top:none;padding-top:4px;margin-top:0;">${bi(q.answer)}</div>
+              ${renderAltAnswers(q)}
             </div>
           ` : ''}
 
@@ -718,6 +719,17 @@
     });
   }
 
+  function renderAltAnswers(q) {
+    if (!Array.isArray(q.altAnswers) || q.altAnswers.length === 0) return '';
+    return q.altAnswers.map((alt) => `
+      <div class="alt-answer-block">
+        <div class="alt-answer-label">💡 ${bi(alt.label)}</div>
+        ${alt.note ? `<div class="alt-answer-note">${bi(alt.note)}</div>` : ''}
+        <div class="model-answer-body alt-answer-body">${bi({ zh: alt.zh, en: alt.en })}</div>
+      </div>
+    `).join('');
+  }
+
   // ================= VIEW 2: QUESTION BANK =================
   function getFilteredQuestions() {
     const q = ui.qSearch.trim().toLowerCase();
@@ -727,12 +739,17 @@
       const st = state.qStatus[item.id] || 'todo';
       if (ui.qStatusFilter !== 'all' && st !== ui.qStatusFilter) return false;
       if (q) {
-        const hay = [
+        const hayParts = [
           item.title.zh, item.title.en,
           item.intent.zh, item.intent.en,
           item.answer.zh, item.answer.en
-        ].join(' ').toLowerCase();
-        if (!hay.includes(q)) return false;
+        ];
+        if (Array.isArray(item.altAnswers)) {
+          item.altAnswers.forEach((a) => {
+            hayParts.push(a.label?.zh || '', a.label?.en || '', a.note?.zh || '', a.note?.en || '', a.zh || '', a.en || '');
+          });
+        }
+        if (!hayParts.join(' ').toLowerCase().includes(q)) return false;
       }
       return true;
     });
@@ -843,7 +860,7 @@
               ${esc(revealed ? t('toggleHideAnswer') : t('toggleShowAnswer'))}
             </button>
           </div>
-          ${revealed ? `<div class="model-answer-body">${bi(q.answer)}</div>` : ''}
+          ${revealed ? `<div class="model-answer-body">${bi(q.answer)}</div>${renderAltAnswers(q)}` : ''}
         </div>
 
         <div class="info-box">

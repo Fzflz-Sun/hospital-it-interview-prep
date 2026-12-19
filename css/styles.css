@@ -940,6 +940,37 @@ button { cursor: pointer; }
   border-top: 1px dashed var(--border-strong);
 }
 
+.alt-answer-block {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.alt-answer-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.alt-answer-note {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border-left: 3px solid var(--warning);
+}
+
+.alt-answer-body {
+  margin-top: 6px;
+  padding-top: 8px;
+}
+
 .followup-list {
   margin: 6px 0 0;
   padding-left: 20px;
