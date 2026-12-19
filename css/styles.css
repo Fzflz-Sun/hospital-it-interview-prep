@@ -980,6 +980,61 @@ button { cursor: pointer; }
   font-size: 13.8px;
 }
 
+.followup-qa-list {
+  gap: 12px;
+}
+
+.followup-item .followup-q {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.followup-ans-details {
+  margin-top: 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(15, 118, 110, 0.22);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.followup-ans-toggle {
+  cursor: pointer;
+  list-style: none;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--surface-tint);
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.followup-ans-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.followup-ans-toggle::after {
+  content: '▾';
+  font-size: 11px;
+  opacity: 0.75;
+  transition: transform 0.15s ease;
+}
+
+.followup-ans-details:not([open]) .followup-ans-toggle::after {
+  transform: rotate(-90deg);
+}
+
+.followup-ans-body {
+  padding: 9px 12px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border);
+  white-space: pre-line;
+}
+
 /* Practice Pad + Timer */
 .practice-pad {
   margin-top: 18px;

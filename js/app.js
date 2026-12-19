@@ -612,9 +612,7 @@
           ${sess.probeShown ? `
             <div class="info-box pitfall">
               <div class="info-box-title">🔍 ${esc(t('followUpsTitle'))}</div>
-              <ul class="followup-list">
-                ${q.followUps.map((fu) => `<li>${bi(fu)}</li>`).join('')}
-              </ul>
+              ${renderFollowUps(q, false)}
             </div>
           ` : ''}
 
@@ -719,6 +717,28 @@
     });
   }
 
+  function renderFollowUps(q, defaultOpen) {
+    if (!Array.isArray(q.followUps) || q.followUps.length === 0) return '';
+    const sumLabel = state.lang === 'en'
+      ? 'Reference Answer'
+      : (state.lang === 'zh' ? '参考回答' : '参考回答 / Reference Answer');
+    return `
+      <ul class="followup-list followup-qa-list">
+        ${q.followUps.map((fu) => `
+          <li class="followup-item">
+            <div class="followup-q">${bi(fu)}</div>
+            ${fu.answer ? `
+              <details class="followup-ans-details"${defaultOpen ? ' open' : ''}>
+                <summary class="followup-ans-toggle">💡 ${esc(sumLabel)}</summary>
+                <div class="followup-ans-body">${bi(fu.answer)}</div>
+              </details>
+            ` : ''}
+          </li>
+        `).join('')}
+      </ul>
+    `;
+  }
+
   function renderAltAnswers(q) {
     if (!Array.isArray(q.altAnswers) || q.altAnswers.length === 0) return '';
     return q.altAnswers.map((alt) => `
@@ -747,6 +767,11 @@
         if (Array.isArray(item.altAnswers)) {
           item.altAnswers.forEach((a) => {
             hayParts.push(a.label?.zh || '', a.label?.en || '', a.note?.zh || '', a.note?.en || '', a.zh || '', a.en || '');
+          });
+        }
+        if (Array.isArray(item.followUps)) {
+          item.followUps.forEach((fu) => {
+            hayParts.push(fu.zh || '', fu.en || '', fu.answer?.zh || '', fu.answer?.en || '');
           });
         }
         if (!hayParts.join(' ').toLowerCase().includes(q)) return false;
@@ -865,9 +890,7 @@
 
         <div class="info-box">
           <div class="info-box-title">🔍 ${esc(t('followUpsTitle'))}</div>
-          <ul class="followup-list">
-            ${q.followUps.map((fu) => `<li>${bi(fu)}</li>`).join('')}
-          </ul>
+          ${renderFollowUps(q, true)}
         </div>
 
         <div class="info-box pitfall">
@@ -1155,9 +1178,7 @@
           ${sess.probeShown ? `
             <div class="info-box pitfall">
               <div class="info-box-title">🔍 ${esc(t('followUpsTitle'))}</div>
-              <ul class="followup-list">
-                ${q.followUps.map((fu) => `<li>${bi(fu)}</li>`).join('')}
-              </ul>
+              ${renderFollowUps(q, false)}
             </div>
           ` : ''}
 
